@@ -1,0 +1,34 @@
+# Dados, planilhas e extrações (nunca versionar)
+*.xlsx
+*.xls
+*.csv
+*.parquet
+*.db
+*.sqlite
+
+# Credenciais e variáveis de ambiente
+.env
+.env.*
+*.pem
+*.key
+
+# Python / ambientes virtuais / cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Caches, logs e arquivos compactados
+cache/
+logs/
+*.log
+*.zip
+*.tar.gz
+
+# Temporários e sistema
+scratch/
+.system_generated/
+.DS_Store
+Thumbs.db
