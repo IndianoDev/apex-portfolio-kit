@@ -1,7 +1,7 @@
 /* ==========================================================================
    SOFIA-COASIS (App 219 · Oracle APEX 23.2.0) — Motor Global de Preferências
    Arquivo estático: #APP_FILES#sofia_tema_global.js
-   Sincroniza Institucional Claro, Modo Escuro, Alto Contraste, Escala de Fonte,
+   Sincroniza Institucional Claro, Modo Escuro, Escala de Fonte,
    Régua de Leitura e Modo Reunião em todas as páginas da SOFIA sem flash branco.
    ========================================================================== */
 (function () {
@@ -19,7 +19,7 @@
   var KEY_GLOBAL_BANNER = "sofia_global_banner_v1";
 
   var DEFAULTS = {
-    tema: "claro", // claro | escuro | contraste
+    tema: "claro", // claro | escuro
     escalaFonte: "padrao", // compacta | padrao | ampliada
     paginaInicial: "inicio",
     modoReuniao: false,
@@ -37,9 +37,84 @@
     _updatedAt: 0,
   };
 
+  // Lista central de painéis (dashboards) que permanecem sempre com visual claro,
+  // sem sobrescrever a preferência salva do usuário (data-sofia-theme-choice / cache / banco).
+  // Para incluir novos painéis no futuro, basta adicionar o número da página APEX em pageIds
+  // ou o seletor/classe raiz do painel em seletores.
+  var PAGINAS_SEMPRE_CLARAS = {
+    pageIds: ["20"],
+    seletores: [
+      "#coasis-opme-root",
+      "#coasis-opme-region",
+      ".page-sofia-sds-dashboards",
+      'link[href*="coasis_dash"]',
+      '[data-sofia-painel-claro="1"]',
+    ],
+  };
+
+  function obterPageIdAtual() {
+    try {
+      if (window.apex && window.apex.env && window.apex.env.APP_PAGE_ID) {
+        return String(window.apex.env.APP_PAGE_ID).trim();
+      }
+      var elStep = document.getElementById("pFlowStepId");
+      if (elStep && elStep.value) {
+        return String(elStep.value).trim();
+      }
+      if (document.body && document.body.className) {
+        var mCls = String(document.body.className).match(
+          /(?:^|\s)(?:apex-page-|page-)(\d+)(?:\s|$)/i
+        );
+        if (mCls && mCls[1]) return mCls[1];
+      }
+      var href = String((window.location && window.location.href) || "");
+      var mUrl = href.match(/[?&]p=[^:&]+:(\d+):/i);
+      if (mUrl && mUrl[1]) return mUrl[1];
+    } catch (e) {}
+    return "";
+  }
+
+  function ehPaginaSempreClara() {
+    try {
+      var rootHtml = document.documentElement;
+      if (
+        rootHtml &&
+        rootHtml.getAttribute("data-sofia-painel-claro") === "1"
+      ) {
+        return true;
+      }
+      var pid = obterPageIdAtual();
+      if (pid && PAGINAS_SEMPRE_CLARAS.pageIds.indexOf(pid) !== -1) {
+        return true;
+      }
+      if (
+        PAGINAS_SEMPRE_CLARAS.seletores.length &&
+        document.querySelector(PAGINAS_SEMPRE_CLARAS.seletores.join(", "))
+      ) {
+        return true;
+      }
+      if (
+        document.body &&
+        /\bpage-sofia-sds-dashboards\b/i.test(document.body.className || "")
+      ) {
+        return true;
+      }
+      // Suporte zero-flash para simulador HTML local do painel antes da leitura do <body>
+      var styles = document.querySelectorAll("head style");
+      for (var i = 0; i < styles.length; i++) {
+        if (
+          /#coasis-opme-root\s*\{/.test(String(styles[i].textContent || ""))
+        ) {
+          return true;
+        }
+      }
+    } catch (e) {}
+    return false;
+  }
+
   function resolverTemaEfetivo(temaEscolhido) {
     var t = String(temaEscolhido || "claro").toLowerCase();
-    if (t === "escuro" || t === "contraste" || t === "claro") {
+    if (t === "escuro" || t === "claro") {
       return t;
     }
     return "claro";
@@ -261,13 +336,13 @@
     var plots = document.querySelectorAll(".co-plot.js-plotly-plot");
     if (!plots || !plots.length) return;
 
-    var isDark = temaEfetivo === "escuro";
-    var isContrast = temaEfetivo === "contraste";
-    var corTexto = isDark ? "#E8F1FA" : isContrast ? "#000000" : "#07223B";
+    var ehPainel =
+      document.documentElement.getAttribute("data-sofia-painel") === "1" ||
+      ehPaginaSempreClara();
+    var isDark = !ehPainel && temaEfetivo === "escuro";
+    var corTexto = isDark ? "#E8F1FA" : "#07223B";
     var corGrade = isDark
       ? "rgba(125, 185, 235, 0.14)"
-      : isContrast
-      ? "rgba(7, 34, 59, 0.24)"
       : "rgba(1, 86, 133, 0.11)";
 
     for (var i = 0; i < plots.length; i++) {
@@ -484,7 +559,10 @@
     if (!document.body || typeof window.getComputedStyle !== "function") return;
     normalizarRodapeGlobal();
 
-    if (document.documentElement.getAttribute("data-sofia-sds") === "1") {
+    if (
+      document.documentElement.getAttribute("data-sofia-sds") === "1" ||
+      document.documentElement.getAttribute("data-sofia-painel") === "1"
+    ) {
       return;
     }
 
@@ -680,12 +758,21 @@
 
     var rootHtml = document.documentElement;
     var temaEfetivo = resolverTemaEfetivo(p.tema);
+    var ehPainel = ehPaginaSempreClara();
 
     if (detectarSalaSituacao()) {
       rootHtml.setAttribute("data-sofia-sds", "1");
     } else {
       rootHtml.removeAttribute("data-sofia-sds");
     }
+
+    if (ehPainel) {
+      rootHtml.setAttribute("data-sofia-painel", "1");
+    } else {
+      rootHtml.removeAttribute("data-sofia-painel");
+    }
+
+    var temaConteudo = ehPainel ? "claro" : temaEfetivo;
 
     rootHtml.setAttribute("data-sofia-theme-choice", temaEfetivo);
     rootHtml.setAttribute("data-sofia-theme", temaEfetivo);
@@ -699,8 +786,8 @@
 
     if (document.body) {
       sincronizarSeloModoReuniao(!!p.modoReuniao);
-      atualizarGraficosPlotlyNoTema(temaEfetivo);
-      marcarSuperficiesDinamicas(temaEfetivo);
+      atualizarGraficosPlotlyNoTema(temaConteudo);
+      marcarSuperficiesDinamicas(temaConteudo);
     }
 
     return temaEfetivo;
@@ -721,6 +808,8 @@
 
   window.SOFIA_TEMA = {
     DEFAULTS: DEFAULTS,
+    PAGINAS_SEMPRE_CLARAS: PAGINAS_SEMPRE_CLARAS,
+    ehPaginaSempreClara: ehPaginaSempreClara,
     lerPreferencias: lerPreferencias,
     lerCacheCliente: lerCacheCliente,
     salvarCacheLocal: salvarCacheLocal,

@@ -194,14 +194,6 @@
       '          <div class="cfg-theme-label"><span>Modo Escuro</span><span class="cfg-radio-dot"></span></div>' +
       '          <div class="cfg-theme-desc">Conforto visual noturno em telas, tabelas e gráficos</div>' +
       "        </div>" +
-      '        <div class="cfg-theme-card" data-theme="contraste">' +
-      '          <div class="cfg-theme-preview" style="background:#FFFFFF">' +
-      '            <div class="cfg-tp-side" style="background:#000000"></div>' +
-      '            <div class="cfg-tp-body"><div class="cfg-tp-bar" style="background:#003A63"></div><div class="cfg-tp-cards"><div class="cfg-tp-c" style="background:#F4F8FB;border:1.5px solid #000"></div><div class="cfg-tp-c" style="background:#F4F8FB;border:1.5px solid #000"></div></div></div>' +
-      "          </div>" +
-      '          <div class="cfg-theme-label"><span>Alto Contraste</span><span class="cfg-radio-dot"></span></div>' +
-      '          <div class="cfg-theme-desc">Bordas reforçadas para leitura prolongada e projetores</div>' +
-      "        </div>" +
       "      </div>" +
       '      <div class="cfg-fields-grid" style="margin-bottom:16px;">' +
       '        <div class="cfg-field full">' +
@@ -601,12 +593,11 @@
 
     function nomeAmigavelTema(t) {
       if (t === "escuro") return "Modo Escuro";
-      if (t === "contraste") return "Alto Contraste";
       return "Institucional Claro";
     }
 
     function normalizarTemaEscolhido(t) {
-      if (t === "escuro" || t === "contraste" || t === "claro") return t;
+      if (t === "escuro" || t === "claro") return t;
       return "claro";
     }
 
