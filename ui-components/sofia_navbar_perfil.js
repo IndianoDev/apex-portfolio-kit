@@ -9,6 +9,13 @@
 
   var isSyncing = false;
   var observerAtivo = false;
+  var callbacksReconstrucao = [];
+
+  function aoReconstruirNavbar(fn) {
+    if (typeof fn === "function" && callbacksReconstrucao.indexOf(fn) === -1) {
+      callbacksReconstrucao.push(fn);
+    }
+  }
 
   function injetarCssAvatar() {
     if (document.getElementById("sofia-nav-avatar-inline-css")) return;
@@ -93,6 +100,12 @@
         continue;
       }
       if (
+        el.id === "sofia-nav-tema-btn" ||
+        (el.getAttribute && el.getAttribute("data-sofia-tema-btn") === "1")
+      ) {
+        continue;
+      }
+      if (
         el.querySelector(
           ".fa-bell, .fa-bell-o, .fa-commenting-o, .fa-comments, .fa-comments-o, .fa-key, .fa-lock, .icon-bell"
         )
@@ -160,10 +173,17 @@
     if (!nav) return;
     observerAtivo = true;
     var obs = new MutationObserver(function () {
-      if (isSyncing || !window.__SOFIA_NAV_PREPAINTED) return;
-      var marcado = nav.querySelector('[data-sofia-user-btn="1"]');
-      if (!marcado) {
-        aplicarDadosNaNavbar(window.__SOFIA_NAV_PREPAINTED, true);
+      if (isSyncing) return;
+      if (window.__SOFIA_NAV_PREPAINTED) {
+        var marcado = nav.querySelector('[data-sofia-user-btn="1"]');
+        if (!marcado) {
+          aplicarDadosNaNavbar(window.__SOFIA_NAV_PREPAINTED, true);
+        }
+      }
+      for (var i = 0; i < callbacksReconstrucao.length; i++) {
+        try {
+          callbacksReconstrucao[i](nav);
+        } catch (eCb) {}
       }
     });
     obs.observe(nav, { childList: true, subtree: true });
@@ -245,6 +265,14 @@
       isSyncing = false;
     }
   }
+
+  window.SOFIA_NAVBAR_HELPERS = {
+    obterContainerNavbarTopo: obterContainerNavbarTopo,
+    igualarAlturaAoIrmaoNavbar: igualarAlturaAoIrmaoNavbar,
+    encontrarBotaoNavbar: encontrarBotaoNavbar,
+    observarReconstrucaoNavbar: observarReconstrucaoNavbar,
+    aoReconstruirNavbar: aoReconstruirNavbar,
+  };
 
   window.__SOFIA_NAV_APPLY = function (dados) {
     aplicarDadosNaNavbar(dados || window.__SOFIA_NAV_PREPAINTED, true);

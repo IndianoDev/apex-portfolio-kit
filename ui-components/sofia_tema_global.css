@@ -118,6 +118,60 @@ html[data-sofia-theme="escuro"] .sofia-header-reminders__alert {
   border-color: #071F36 !important;
 }
 
+/* Botão rápido de alternância de tema na navbar (🌙 / ☀️) */
+.sofia-nav-tema-item {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  list-style: none !important;
+  margin: 0 2px !important;
+  padding: 0 !important;
+}
+
+#sofia-nav-tema-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  min-width: 34px !important;
+  height: 34px;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: #FFFFFF !important;
+  cursor: pointer !important;
+  line-height: 1 !important;
+  vertical-align: middle !important;
+  transition: background-color 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+}
+
+#sofia-nav-tema-btn:hover {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  color: #FFFFFF !important;
+}
+
+#sofia-nav-tema-btn:active {
+  transform: scale(0.95);
+}
+
+#sofia-nav-tema-btn:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.92) !important;
+  outline-offset: 1px !important;
+  background-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+#sofia-nav-tema-btn svg {
+  width: 17px !important;
+  height: 17px !important;
+  display: block !important;
+  flex-shrink: 0 !important;
+  pointer-events: none !important;
+}
+
 html[data-sofia-theme="escuro"] .sofia-topbar-center,
 html[data-sofia-theme="escuro"] .sim-instituicao {
   color: #D6E8F8 !important;

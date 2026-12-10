@@ -630,6 +630,9 @@
     }
 
     function montarPayloadSalvarPrefs() {
+      if (motorTema && typeof motorTema.montarPayloadSalvarPrefs === "function") {
+        return motorTema.montarPayloadSalvarPrefs(prefs);
+      }
       var jsonExtras = JSON.stringify({
         periodoPadrao: prefs.periodoPadrao,
         moedaFormato: prefs.moedaFormato,
@@ -654,6 +657,17 @@
     }
 
     function persistirAparenciaImediata() {
+      if (motorTema && typeof motorTema.persistirPreferencias === "function") {
+        if (timerAutoSave) clearTimeout(timerAutoSave);
+        prefs = motorTema.persistirPreferencias(prefs, {
+          identificadorUsuario: loginAtual,
+          callbackName: callbackName,
+          salvarBanco: !isMockMode,
+          debounceMs: 300,
+        });
+        sincronizarVisualTema();
+        return;
+      }
       if (motorTema) {
         prefs = motorTema.salvarCacheLocal(prefs, loginAtual, false);
         motorTema.aplicar(prefs);
@@ -1462,6 +1476,25 @@
           }
         });
       });
+
+    window.__SOFIA_CFG_SYNC_EXTERNO = function () {
+      if (!motorTema) return;
+      var maisRecente = motorTema.lerPreferencias(loginAtual);
+      if (maisRecente && maisRecente.tema && maisRecente.tema !== prefs.tema) {
+        prefs.tema = maisRecente.tema;
+        prefs._updatedAt = maisRecente._updatedAt || prefs._updatedAt;
+        sincronizarVisualTema();
+      }
+    };
+
+    if (!window.__SOFIA_CFG_TEMA_LISTENER_BOUND) {
+      window.__SOFIA_CFG_TEMA_LISTENER_BOUND = true;
+      window.addEventListener("sofia:tema-alterado", function () {
+        if (typeof window.__SOFIA_CFG_SYNC_EXTERNO === "function") {
+          window.__SOFIA_CFG_SYNC_EXTERNO();
+        }
+      });
+    }
 
     sincronizarCamposComPrefs();
     requisitarAjax({ x01: "CARREGAR" }, aplicarDadosDoServidor);

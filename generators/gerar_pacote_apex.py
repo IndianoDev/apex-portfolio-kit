@@ -77,6 +77,7 @@ def empacotar_estaticos() -> tuple[Path, Path]:
         "sofia_meu_perfil.css",
         "sofia_meu_perfil.js",
         "sofia_navbar_perfil.js",
+        "sofia_navbar_tema.js",
         "sofia_tema_global.css",
         "sofia_tema_global.js",
         "sofia_configuracoes.css",
@@ -97,11 +98,14 @@ def empacotar_estaticos() -> tuple[Path, Path]:
             zfp.write(WEB_DIR / "sofia_meu_perfil.js", arcname="sofia_meu_perfil.js")
             if (WEB_DIR / "sofia_navbar_perfil.js").exists():
                 zfp.write(WEB_DIR / "sofia_navbar_perfil.js", arcname="sofia_navbar_perfil.js")
+            if (WEB_DIR / "sofia_navbar_tema.js").exists():
+                zfp.write(WEB_DIR / "sofia_navbar_tema.js", arcname="sofia_navbar_tema.js")
 
     destino_zip_cfg = SAIDA_DIR / "configuracoes_estaticos_apex.zip"
     arqs_cfg = [
         "sofia_tema_global.css",
         "sofia_tema_global.js",
+        "sofia_navbar_tema.js",
         "sofia_configuracoes.css",
         "sofia_configuracoes.js",
     ]
@@ -284,6 +288,7 @@ def gerar_preview_html(d: pd.DataFrame, plotly_js: Path) -> Path:
   </div>
   <div id="coasis-opme-root"></div>
   <script>{(WEB_DIR / "sofia_tema_global.js").read_text(encoding="utf-8") if (WEB_DIR / "sofia_tema_global.js").exists() else ""}</script>
+  <script>{(WEB_DIR / "sofia_navbar_tema.js").read_text(encoding="utf-8") if (WEB_DIR / "sofia_navbar_tema.js").exists() else ""}</script>
   <script src="{plotly_uri}"></script>
   <script>window.COASIS_INLINE_DATA = {payload_json};</script>
   <script>{js_txt}</script>
@@ -315,12 +320,12 @@ def injetar_pagina_20() -> Path | None:
     alvo_css = ",p_css_file_urls=>'#APP_FILES#sofia_sala_situacao.css?v=20261019_02'"
     novo_js_css = (
         ",p_javascript_file_urls=>wwv_flow_string.join(wwv_flow_t_varchar2(\n"
-        "'#APP_FILES#sofia_tema_global.js?v=20261204_01',\n"
+        "'#APP_FILES#sofia_tema_global.js?v=20261210_01',\n"
         "'#APP_FILES#plotly.min.js',\n"
         "'#APP_FILES#coasis_dash.js'))\n"
         ",p_css_file_urls=>wwv_flow_string.join(wwv_flow_t_varchar2(\n"
         "'#APP_FILES#sofia_sala_situacao.css?v=20261019_02',\n"
-        "'#APP_FILES#sofia_tema_global.css?v=20261204_01',\n"
+        "'#APP_FILES#sofia_tema_global.css?v=20261210_01',\n"
         "'#APP_FILES#coasis_dash.css'))"
     )
     assert alvo_css in txt, "p_css_file_urls original não encontrado em f219_page_20.sql"
@@ -420,12 +425,12 @@ def injetar_pagina_5() -> Path | None:
     if "sofia_meu_perfil.js" in txt:
         txt = re.sub(
             r",p_javascript_file_urls=>(?:wwv_flow_string\.join\(wwv_flow_t_varchar2\(\n[^\)]+\)\)|'[^']*sofia_meu_perfil\.js[^']*')",
-            ",p_javascript_file_urls=>wwv_flow_string.join(wwv_flow_t_varchar2(\n'#APP_FILES#sofia_tema_global.js?v=20261204_01',\n'#APP_FILES#sofia_meu_perfil.js?v=20261204_01'))",
+            ",p_javascript_file_urls=>wwv_flow_string.join(wwv_flow_t_varchar2(\n'#APP_FILES#sofia_tema_global.js?v=20261210_01',\n'#APP_FILES#sofia_meu_perfil.js?v=20261210_01'))",
             txt,
         )
         txt = re.sub(
             r",p_css_file_urls=>(?:wwv_flow_string\.join\(wwv_flow_t_varchar2\(\n[^\)]+\)\)|'[^']*sofia_meu_perfil\.css[^']*')",
-            ",p_css_file_urls=>wwv_flow_string.join(wwv_flow_t_varchar2(\n'#APP_FILES#sofia_tema_global.css?v=20261204_01',\n'#APP_FILES#sofia_meu_perfil.css?v=20261204_01'))",
+            ",p_css_file_urls=>wwv_flow_string.join(wwv_flow_t_varchar2(\n'#APP_FILES#sofia_tema_global.css?v=20261210_01',\n'#APP_FILES#sofia_meu_perfil.css?v=20261210_01'))",
             txt,
         )
         novo.write_bytes(txt.encode("utf-8"))
@@ -435,11 +440,11 @@ def injetar_pagina_5() -> Path | None:
     novo_page = (
         ",p_autocomplete_on_off=>'OFF'\n"
         ",p_javascript_file_urls=>wwv_flow_string.join(wwv_flow_t_varchar2(\n"
-        "'#APP_FILES#sofia_tema_global.js?v=20261204_01',\n"
-        "'#APP_FILES#sofia_meu_perfil.js?v=20261204_01'))\n"
+        "'#APP_FILES#sofia_tema_global.js?v=20261210_01',\n"
+        "'#APP_FILES#sofia_meu_perfil.js?v=20261210_01'))\n"
         ",p_css_file_urls=>wwv_flow_string.join(wwv_flow_t_varchar2(\n"
-        "'#APP_FILES#sofia_tema_global.css?v=20261204_01',\n"
-        "'#APP_FILES#sofia_meu_perfil.css?v=20261204_01'))\n"
+        "'#APP_FILES#sofia_tema_global.css?v=20261210_01',\n"
+        "'#APP_FILES#sofia_meu_perfil.css?v=20261210_01'))\n"
         ",p_inline_css=>wwv_flow_string.join(wwv_flow_t_varchar2(\n"
         "'.t-Body-contentInner,',\n"
         "'.t-Body-contentInner > .container {',\n"
@@ -591,11 +596,11 @@ BEGIN
           INTO l_tema, l_escala, l_reuniao, l_regua, l_mov, l_prefs_sub
          USING l_usr_id, l_usr_id, l_app_user, l_app_user, l_app_user, l_usr_id, l_usr_id;
 
-        IF l_tema NOT IN ('claro', 'escuro', 'contraste') THEN
+        IF l_tema NOT IN ('claro', 'escuro') THEN
             l_tema := 'claro';
         END IF;
 
-        IF l_prefs_sub IS NOT NULL OR l_tema IN ('escuro', 'contraste') THEN
+        IF l_prefs_sub IS NOT NULL OR l_tema = 'escuro' THEN
             l_db_saved := TRUE;
             l_db_ts := NVL(REGEXP_SUBSTR(l_prefs_sub, '"_updatedAt"\s*:\s*([0-9]+)', 1, 1, NULL, 1), '1');
         END IF;
@@ -666,8 +671,10 @@ BEGIN
         ',texto:' || APEX_JAVASCRIPT.ADD_VALUE(NVL(l_b_texto, ''), FALSE) || '};' ||
         'var ef=pf;try{var raw=(uk&&localStorage.getItem("sofia_prefs_v1_"+uk))||localStorage.getItem("sofia_prefs_v1_active")||sessionStorage.getItem("sofia_prefs_v1_active");' ||
         'if(raw){var lp=JSON.parse(raw);if(lp&&(!dbs||Number(lp._updatedAt||0)>=Number(pf._updatedAt||0)))ef=lp;}}catch(e){}' ||
-        'var rt=(ef.tema==="escuro"||ef.tema==="contraste")?ef.tema:"claro";' ||
+        'var rt=(ef.tema==="escuro")?"escuro":"claro";' ||
+        'var pid=' || APEX_JAVASCRIPT.ADD_VALUE(NVL(v('APP_PAGE_ID'), ''), FALSE) || ';' ||
         'var h=document.documentElement;h.setAttribute("data-sofia-theme-choice",rt);h.setAttribute("data-sofia-theme",rt);' ||
+        'if(pid==="20")h.setAttribute("data-sofia-painel","1");' ||
         'h.setAttribute("data-sofia-font",ef.escalaFonte||"padrao");' ||
         'h.setAttribute("data-sofia-regua",ef.reguaLeitura===false?"0":"1");h.setAttribute("data-sofia-reuniao",ef.modoReuniao?"1":"0");' ||
         'var d={appUser:' || APEX_JAVASCRIPT.ADD_VALUE(NVL(l_app_user, ''), FALSE) ||
@@ -712,6 +719,7 @@ BEGIN
         'lg=String(x.login||"").trim().toLowerCase(),els=nav.querySelectorAll("button,a");' ||
         'for(var i=0;i<els.length;i++){var el=els[i];' ||
         'if(el.closest&&el.closest(".t-NavigationBar-menu,.a-Menu,.sofia-header-reminders"))continue;' ||
+        'if(el.id==="sofia-nav-tema-btn"||(el.getAttribute&&el.getAttribute("data-sofia-tema-btn")==="1"))continue;' ||
         'if(el.classList&&el.classList.contains("sofia-header-reminders__link"))continue;' ||
         'if(el.querySelector(".fa-bell,.fa-bell-o,.fa-commenting-o,.fa-comments,.fa-comments-o,.fa-key,.fa-lock,.icon-bell"))continue;' ||
         'var tx=String(el.textContent||"").trim().toLowerCase();' ||
@@ -789,7 +797,7 @@ END;
         ",p_plug_template=>wwv_flow_imp.id(3478230096450883561)\n"
         ",p_plug_display_sequence=>34\n"
         ",p_plug_display_point=>'AFTER_NAVIGATION_BAR'\n"
-        ",p_plug_source=>'<link rel=\"stylesheet\" href=\"#APP_FILES#sofia_tema_global.css?v=20261204_01\"><script src=\"#APP_FILES#sofia_tema_global.js?v=20261204_01\"></script>'\n"
+        ",p_plug_source=>'<link rel=\"stylesheet\" href=\"#APP_FILES#sofia_tema_global.css?v=20261210_01\"><script src=\"#APP_FILES#sofia_tema_global.js?v=20261210_01\"></script><script src=\"#APP_FILES#sofia_navbar_tema.js?v=20261210_01\"></script>'\n"
         ",p_attribute_01=>'N'\n"
         ",p_attribute_02=>'HTML'\n"
         ");\n"
@@ -845,11 +853,11 @@ wwv_flow_imp_page.create_page(
 ,p_step_title=>unistr('Configura\\00E7\\00F5es')
 ,p_autocomplete_on_off=>'OFF'
 ,p_javascript_file_urls=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'#APP_FILES#sofia_tema_global.js?v=20261204_01',
-'#APP_FILES#sofia_configuracoes.js?v=20261204_01'))
+'#APP_FILES#sofia_tema_global.js?v=20261210_01',
+'#APP_FILES#sofia_configuracoes.js?v=20261210_01'))
 ,p_css_file_urls=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'#APP_FILES#sofia_tema_global.css?v=20261204_01',
-'#APP_FILES#sofia_configuracoes.css?v=20261204_01'))
+'#APP_FILES#sofia_tema_global.css?v=20261210_01',
+'#APP_FILES#sofia_configuracoes.css?v=20261210_01'))
 ,p_inline_css=>wwv_flow_string.join(wwv_flow_t_varchar2(
 '.t-Body-contentInner,',
 '.t-Body-contentInner > .container {',
@@ -872,7 +880,7 @@ wwv_flow_imp_page.create_page(
 ,p_page_template_options=>'#DEFAULT#'
 ,p_protection_level=>'C'
 ,p_page_component_map=>'11'
-,p_last_updated_by=>'07989065100'
+,p_last_updated_by=>'ADMIN'
 ,p_last_upd_yyyymmddhh24miss=>'20261203093000'
 );
 wwv_flow_imp_page.create_page_plug(
@@ -1021,6 +1029,7 @@ def gerar_preview_configuracoes_html() -> Path | None:
     </div>
   </div>
   <script>{tema_js}</script>
+  <script>{(WEB_DIR / "sofia_navbar_tema.js").read_text(encoding="utf-8") if (WEB_DIR / "sofia_navbar_tema.js").exists() else ""}</script>
   <script>
     (function() {{
       var BASE_GLOBAL = {{
@@ -1240,6 +1249,8 @@ def gerar_preview_meu_perfil_html() -> Path | None:
     }})();
   </script>
   <script>{(WEB_DIR / "sofia_tema_global.js").read_text(encoding="utf-8") if (WEB_DIR / "sofia_tema_global.js").exists() else ""}</script>
+  <script>{(WEB_DIR / "sofia_navbar_perfil.js").read_text(encoding="utf-8") if (WEB_DIR / "sofia_navbar_perfil.js").exists() else ""}</script>
+  <script>{(WEB_DIR / "sofia_navbar_tema.js").read_text(encoding="utf-8") if (WEB_DIR / "sofia_navbar_tema.js").exists() else ""}</script>
   <script>{js_txt}</script>
 </body>
 </html>

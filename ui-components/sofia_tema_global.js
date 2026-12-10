@@ -331,6 +331,126 @@
     return limpo;
   }
 
+  var timerPersistenciaBanco = null;
+
+  function dividirTextoEmChunks(str, tam) {
+    var s = String(str || "");
+    var tamanho = tam || 2000;
+    var res = [];
+    for (var i = 0; i < s.length; i += tamanho) {
+      res.push(s.slice(i, i + tamanho));
+    }
+    return res;
+  }
+
+  function montarPayloadSalvarPrefs(prefsEntrada) {
+    var p = mesclarComPadrao(prefsEntrada || lerPreferencias());
+    var jsonExtras = JSON.stringify({
+      periodoPadrao: p.periodoPadrao,
+      moedaFormato: p.moedaFormato,
+      csvFormato: p.csvFormato,
+      criteriosLocal: p.criteriosLocal,
+      alertaLembretes: !!p.alertaLembretes,
+      atalhosFavoritos: p.atalhosFavoritos,
+      _updatedAt: p._updatedAt || Date.now(),
+    });
+
+    return {
+      x01: "SALVAR_PREFS",
+      x02: p.tema,
+      x03: p.escalaFonte,
+      x04: "padrao",
+      x05: p.paginaInicial,
+      x06: p.modoReuniao ? "S" : "N",
+      x07: p.reguaLeitura ? "S" : "N",
+      x08: p.reduzirMovimento ? "S" : "N",
+      f01: dividirTextoEmChunks(jsonExtras, 2000),
+    };
+  }
+
+  function salvarPreferenciasBanco(prefsEntrada, opcoes) {
+    var opts = opcoes || {};
+    var callbackName = opts.callbackName || "AJAX_CONFIGURACOES";
+    if (
+      !window.apex ||
+      !window.apex.server ||
+      typeof window.apex.server.process !== "function"
+    ) {
+      if (typeof opts.onError === "function") {
+        opts.onError({ offline: true });
+      }
+      return;
+    }
+
+    try {
+      window.apex.server.process(
+        callbackName,
+        montarPayloadSalvarPrefs(prefsEntrada),
+        {
+          dataType: "json",
+          success: function (res) {
+            if (typeof opts.onSuccess === "function") opts.onSuccess(res);
+          },
+          error: function (jqXHR, textStatus, errorThrown) {
+            if (typeof opts.onError === "function") {
+              opts.onError(errorThrown || textStatus);
+            }
+          },
+        }
+      );
+    } catch (e) {
+      if (typeof opts.onError === "function") opts.onError(e);
+    }
+  }
+
+  function notificarAlteracaoTema(prefsAtuais) {
+    try {
+      var ev;
+      if (typeof window.CustomEvent === "function") {
+        ev = new CustomEvent("sofia:tema-alterado", {
+          detail: { tema: prefsAtuais.tema, prefs: prefsAtuais },
+        });
+      } else {
+        ev = document.createEvent("Event");
+        ev.initEvent("sofia:tema-alterado", true, true);
+      }
+      window.dispatchEvent(ev);
+    } catch (e) {}
+  }
+
+  function persistirPreferencias(prefsEntrada, opcoes) {
+    var opts = opcoes || {};
+    var limpo = salvarCacheLocal(
+      prefsEntrada || lerPreferencias(),
+      opts.identificadorUsuario,
+      false
+    );
+    aplicar(limpo);
+    notificarAlteracaoTema(limpo);
+
+    if (opts.salvarBanco !== false) {
+      var espera =
+        typeof opts.debounceMs === "number" ? opts.debounceMs : 280;
+      if (timerPersistenciaBanco) clearTimeout(timerPersistenciaBanco);
+      if (espera <= 0) {
+        salvarPreferenciasBanco(limpo, opts);
+      } else {
+        timerPersistenciaBanco = setTimeout(function () {
+          salvarPreferenciasBanco(limpo, opts);
+        }, espera);
+      }
+    }
+    return limpo;
+  }
+
+  function alternarTema(opcoes) {
+    window.__SOFIA_PREFS_CURRENT = null;
+    var atual = lerPreferencias();
+    atual.tema = atual.tema === "escuro" ? "claro" : "escuro";
+    var salvo = persistirPreferencias(atual, opcoes || { debounceMs: 250 });
+    return salvo.tema;
+  }
+
   function atualizarGraficosPlotlyNoTema(temaEfetivo) {
     if (!window.Plotly || typeof window.Plotly.relayout !== "function") return;
     var plots = document.querySelectorAll(".co-plot.js-plotly-plot");
@@ -797,7 +917,9 @@
   window.addEventListener("storage", function (ev) {
     if (!ev || !ev.key || ev.key.indexOf("sofia_prefs_v1") === 0) {
       window.__SOFIA_PREFS_CURRENT = null;
-      aplicar(lerPreferencias());
+      var pNovo = lerPreferencias();
+      aplicar(pNovo);
+      notificarAlteracaoTema(pNovo);
     }
   });
 
@@ -813,6 +935,10 @@
     lerPreferencias: lerPreferencias,
     lerCacheCliente: lerCacheCliente,
     salvarCacheLocal: salvarCacheLocal,
+    montarPayloadSalvarPrefs: montarPayloadSalvarPrefs,
+    salvarPreferenciasBanco: salvarPreferenciasBanco,
+    persistirPreferencias: persistirPreferencias,
+    alternarTema: alternarTema,
     resolverTemaEfetivo: resolverTemaEfetivo,
     aplicar: aplicar,
     salvarBannerGlobalCache: salvarBannerGlobalCache,
