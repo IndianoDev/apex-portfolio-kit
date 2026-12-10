@@ -576,7 +576,7 @@
         !el ||
         (el.closest &&
           el.closest(
-            "#sofia-config-root, #sofia-meu-perfil-root, #coasis-opme-root, .sofia-reminders-list, .sofia-reminders-header, .sofia-reminders-empty, header#t_Header, .t-Footer, .a-IRR-container, .t-DialogRegion"
+            "#sofia-config-root, #sofia-meu-perfil-root, #coasis-opme-root, .page-segunda-instancia, #segunda-instancia-sidebar, .segunda-instancia-sidebar, .si-dashboard-intro, .si-page-header, .si-home-dashboard, .si-home-dashboard-region, .si-guides-header-region, .si-kanban-region, .si-kanban-board, .si-projects, [data-sofia-modulo], .sofia-reminders-list, .sofia-reminders-header, .sofia-reminders-empty, header#t_Header, .t-Footer, .a-IRR-container, .t-DialogRegion"
           ))
       );
     }
