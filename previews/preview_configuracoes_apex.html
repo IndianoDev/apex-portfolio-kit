@@ -1,0 +1,4703 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preview SOFIA-COASIS (Página 6) — Configurações</title>
+  <style>
+    html, body { margin: 0; padding: 0; min-height: 100vh; background: #F4F7FA; font-family: "Segoe UI", system-ui, sans-serif; }
+    .sofia-shell { display: flex; flex-direction: column; min-height: 100vh; }
+    .sofia-topbar {
+      height: 48px; background: #005CA9; color: #FFF; display: flex;
+      align-items: center; justify-content: space-between; padding: 0 18px;
+      box-shadow: 0 2px 8px rgba(0, 38, 77, 0.2); z-index: 100;
+    }
+    .sofia-topbar-left { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; letter-spacing: 0.4px; }
+    .sofia-topbar-center { border: 1px solid rgba(255,255,255,0.65); padding: 3px 20px; font-size: 11px; font-weight: 700; color: #FFF; letter-spacing: 0.5px; }
+    .sofia-topbar-right { display: flex; align-items: center; gap: 12px; font-size: 12px; }
+    .rbac-select {
+      background: #FFF; color: #015685; border: none; border-radius: 999px;
+      padding: 4px 12px; font-size: 11.5px; font-weight: 700; cursor: pointer; outline: none;
+    }
+    .sofia-body { display: flex; flex: 1; }
+    .sofia-sidebar { width: 230px; background: #054F73; color: #FFF; display: flex; flex-direction: column; flex-shrink: 0; }
+    .sofia-nav-item {
+      display: flex; align-items: center; gap: 11px; padding: 13px 18px; font-size: 13px; font-weight: 600;
+      color: rgba(255,255,255,0.95); border-bottom: 1px solid rgba(0,25,45,0.26); text-decoration: none;
+    }
+    .sofia-nav-item:hover { background: rgba(0,30,52,0.35); }
+    .sofia-nav-item.active { background: #1C242B; color: #FFF; border-left: 4px solid #0294DB; padding-left: 14px; }
+    .sofia-content-col { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .t-Body-title { background: #FFFFFF; border-bottom: 1px solid #E5ECF3; padding: 14px 24px; }
+    .t-BreadcrumbRegion { display: flex; align-items: center; justify-content: space-between; }
+    .t-BreadcrumbRegion-titleText { margin: 0; font-size: 24px; font-weight: 700; color: #12202E; }
+    .sofia-main { flex: 1; min-width: 0; padding: 16px 20px; }
+    @media (max-width: 860px) { .sofia-sidebar { display: none; } }
+    /* ==========================================================================
+   SOFIA-COASIS (App 219 · Oracle APEX 23.2.0) — Motor Global de Aparência
+   Arquivo estático: #APP_FILES#sofia_tema_global.css
+   Atua via atributos no <html>:
+     - data-sofia-theme="claro | escuro | contraste"
+     - data-sofia-font="compacta | padrao | ampliada"
+     - data-sofia-regua="1 | 0"
+     - data-sofia-motion="reduzido | normal"
+     - data-sofia-reuniao="1 | 0"
+   Quando o tema é "claro" (padrão), não interfere nas cores nativas da SOFIA.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. MODO ESCURO (Noturno — Sala de Situação & Universal Theme 42)
+   -------------------------------------------------------------------------- */
+html[data-sofia-theme="escuro"] {
+  color-scheme: dark;
+  --bg-page: #0B1522;
+  --card-bg: #122235;
+  --card-bg-elevated: #172B42;
+  --border-soft: #223B57;
+  --text-main: #E8F1FA;
+  --text-sub: #B5CBE0;
+  --text-muted: #82A3C4;
+  --sofia-navy: #4AB8E8;
+  --sofia-blue: #0294DB;
+  --sofia-cyan: #5CC4F0;
+}
+
+/* Fundo padrão das páginas (exceto Sala de Situação, que preserva seu background original) */
+html[data-sofia-theme="escuro"]:not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])):not(:has([class*="page-sofia-sds"])),
+html[data-sofia-theme="escuro"]:not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])):not(:has([class*="page-sofia-sds"])) body,
+html[data-sofia-theme="escuro"]:not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])):not(:has([class*="page-sofia-sds"])) .t-PageBody,
+html[data-sofia-theme="escuro"]:not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])):not(:has([class*="page-sofia-sds"])) .t-Body,
+html[data-sofia-theme="escuro"]:not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])):not(:has([class*="page-sofia-sds"])) .t-Body-main,
+html[data-sofia-theme="escuro"]:not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])):not(:has([class*="page-sofia-sds"])) .t-Body-content,
+html[data-sofia-theme="escuro"] .sofia-shell,
+html[data-sofia-theme="escuro"] .sofia-main {
+  background-color: #0B1522 !important;
+  background-image: radial-gradient(circle at 18% 0%, rgba(2, 148, 219, 0.12) 0%, transparent 48%),
+                    radial-gradient(circle at 88% 100%, rgba(1, 86, 133, 0.16) 0%, transparent 52%) !important;
+  color: #E8F1FA !important;
+}
+
+/* Sala de Situação: mantém camadas estruturais transparentes sem fundo sólido sobreposto */
+html[data-sofia-theme="escuro"][data-sofia-sds="1"] .t-Body,
+html[data-sofia-theme="escuro"][data-sofia-sds="1"] .t-Body-main,
+html[data-sofia-theme="escuro"][data-sofia-sds="1"] .t-Body-content,
+html[data-sofia-theme="escuro"][data-sofia-sds="1"] .t-Body-contentInner,
+html[data-sofia-theme="escuro"][data-sofia-sds="1"] .t-Footer,
+html[data-sofia-theme="escuro"][data-sofia-sds="1"] .t-Region:not(.t-DialogRegion),
+html[data-sofia-theme="escuro"]:has(link[href*="sala_situacao"]) .t-Body,
+html[data-sofia-theme="escuro"]:has(link[href*="sala_situacao"]) .t-Body-main,
+html[data-sofia-theme="escuro"]:has(link[href*="sala_situacao"]) .t-Body-content,
+html[data-sofia-theme="escuro"]:has(link[href*="sala_situacao"]) .t-Body-contentInner,
+html[data-sofia-theme="escuro"]:has(link[href*="sala_situacao"]) .t-Footer,
+html[data-sofia-theme="escuro"]:has(link[href*="sala_situacao"]) .t-Region:not(.t-DialogRegion),
+html[data-sofia-theme="escuro"] body[class*="page-sofia-sds"] .t-Body,
+html[data-sofia-theme="escuro"] body[class*="page-sofia-sds"] .t-Body-main,
+html[data-sofia-theme="escuro"] body[class*="page-sofia-sds"] .t-Body-content,
+html[data-sofia-theme="escuro"] body[class*="page-sofia-sds"] .t-Footer,
+html[data-sofia-theme="escuro"] body[class*="page-sofia-sds"] .t-Region:not(.t-DialogRegion) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Header Superior unificado em camada única (igual ao Modo Claro, sem caixa interna extra) */
+html[data-sofia-theme="escuro"] header#t_Header,
+html[data-sofia-theme="escuro"] header#t_Header .t-Header-branding,
+html[data-sofia-theme="escuro"] header#t_Header.t-Header-navBar,
+html[data-sofia-theme="escuro"] .apex-sim-bar.t-Header-navBar,
+html[data-sofia-theme="escuro"] .sofia-topbar {
+  background: #071F36 !important;
+  background-color: #071F36 !important;
+  background-image: none !important;
+  border-bottom: 1px solid #1B3652 !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.32) !important;
+}
+
+html[data-sofia-theme="escuro"] header#t_Header .t-Header-branding .t-Header-navBar,
+html[data-sofia-theme="escuro"] header#t_Header .t-Header-navBar--center,
+html[data-sofia-theme="escuro"] header#t_Header .t-Header-logo,
+html[data-sofia-theme="escuro"] header#t_Header .t-Header-controls,
+html[data-sofia-theme="escuro"] header#t_Header .t-NavigationBar,
+html[data-sofia-theme="escuro"] header#t_Header .t-NavigationBar-item,
+html[data-sofia-theme="escuro"] header#t_Header .a-MenuBar,
+html[data-sofia-theme="escuro"] header#t_Header .a-MenuBar-list,
+html[data-sofia-theme="escuro"] header#t_Header .a-MenuBar-item,
+html[data-sofia-theme="escuro"] header#t_Header .t-Button--header,
+html[data-sofia-theme="escuro"] header#t_Header .t-Button--navBar,
+html[data-sofia-theme="escuro"] header#t_Header #t_Button_navControl {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-sofia-theme="escuro"] header#t_Header .t-Button--header:hover,
+html[data-sofia-theme="escuro"] header#t_Header .t-Button--navBar:hover,
+html[data-sofia-theme="escuro"] header#t_Header .a-MenuBar-item:hover > .a-MenuBar-label,
+html[data-sofia-theme="escuro"] header#t_Header #t_Button_navControl:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html[data-sofia-theme="escuro"] .sofia-header-reminders__alert {
+  border-color: #071F36 !important;
+}
+
+html[data-sofia-theme="escuro"] .sofia-topbar-center,
+html[data-sofia-theme="escuro"] .sim-instituicao {
+  color: #D6E8F8 !important;
+  border-color: rgba(120, 185, 235, 0.4) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+html[data-sofia-theme="escuro"] #t_TreeNav,
+html[data-sofia-theme="escuro"] .t-Body-nav,
+html[data-sofia-theme="escuro"] .sofia-sidebar,
+html[data-sofia-theme="escuro"] .segunda-instancia-sidebar {
+  background: #08121E !important;
+  border-right: 1px solid #193048 !important;
+}
+
+html[data-sofia-theme="escuro"] .a-TreeView-node,
+html[data-sofia-theme="escuro"] .a-TreeView-content,
+html[data-sofia-theme="escuro"] .sofia-nav-item,
+html[data-sofia-theme="escuro"] .segunda-instancia-links a {
+  color: #CFE2F4 !important;
+  border-bottom-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+html[data-sofia-theme="escuro"] .a-TreeView-content:hover,
+html[data-sofia-theme="escuro"] .sofia-nav-item:hover,
+html[data-sofia-theme="escuro"] .segunda-instancia-links a:hover {
+  background: rgba(2, 148, 219, 0.14) !important;
+}
+
+html[data-sofia-theme="escuro"] .a-TreeView-content.is-current,
+html[data-sofia-theme="escuro"] .a-TreeView-content.is-selected,
+html[data-sofia-theme="escuro"] .sofia-nav-item.active {
+  background: #12263C !important;
+  color: #FFFFFF !important;
+  border-left-color: #38BDF8 !important;
+}
+
+html[data-sofia-theme="escuro"] .t-Body-title,
+html[data-sofia-theme="escuro"] .t-BreadcrumbRegion,
+html[data-sofia-theme="escuro"] .sofia-breadcrumb,
+html[data-sofia-theme="escuro"] .sofia-sds-page__hero {
+  background: #0F1D2E !important;
+  border-color: #1E3650 !important;
+  color: #E8F1FA !important;
+}
+
+html[data-sofia-theme="escuro"] .t-Breadcrumb-label,
+html[data-sofia-theme="escuro"] .sofia-breadcrumb h1,
+html[data-sofia-theme="escuro"] .sofia-sds-page__heading h1 {
+  color: #F0F6FC !important;
+}
+
+html[data-sofia-theme="escuro"] .sofia-sds-page__heading p,
+html[data-sofia-theme="escuro"] .sofia-sds-page__eyebrow {
+  color: #B5CBE0 !important;
+}
+
+/* Regiões, Relatórios, Cards e Formulários padrão do APEX 23.2 */
+html[data-sofia-theme="escuro"]:not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])) .t-Region:not(#coasis-opme-region):not(#sofia-meu-perfil-region):not(#sofia-config-region):not(#sofia-dashboard-content):not(#sofia-sds-dashboard-main):not(#sofia-perfil-header-sync):not(#sofia-tema-global-assets):not(#senado-header-logo):not(.t-Region--noUI):not(.t-Region--noBg),
+html[data-sofia-theme="escuro"] .t-Region--scrollBody:not(.segunda-instancia-sidebar),
+html[data-sofia-theme="escuro"] .t-Card-wrap,
+html[data-sofia-theme="escuro"] .t-Card,
+html[data-sofia-theme="escuro"] .a-CardView,
+html[data-sofia-theme="escuro"] .a-IRR-container,
+html[data-sofia-theme="escuro"] .t-DialogRegion {
+  background-color: #122235 !important;
+  border-color: #223B57 !important;
+  color: #E8F1FA !important;
+}
+
+html[data-sofia-theme="escuro"] .t-Card-title,
+html[data-sofia-theme="escuro"] .a-CardView-title,
+html[data-sofia-theme="escuro"] .t-Form-label {
+  color: #CFE2F4 !important;
+}
+
+html[data-sofia-theme="escuro"] .t-Card-desc,
+html[data-sofia-theme="escuro"] .t-Card-info,
+html[data-sofia-theme="escuro"] .a-CardView-mainContent,
+html[data-sofia-theme="escuro"] .a-CardView-subTitle {
+  color: #B5CBE0 !important;
+}
+
+/* Página Inicial SOFIA: Hero e Cards de Módulos com contraste nas cores originais */
+html[data-sofia-theme="escuro"] [data-sofia-surface="hero"] {
+  background: linear-gradient(135deg, #0E2338 0%, #0B2E4E 56%, #0E3B63 100%) !important;
+  border: 1px solid rgba(74, 184, 232, 0.3) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34) !important;
+  color: #E8F3FC !important;
+}
+
+html[data-sofia-theme="escuro"] [data-sofia-surface="hero"] h1,
+html[data-sofia-theme="escuro"] [data-sofia-surface="hero"] h2 {
+  color: #F2F9FF !important;
+}
+
+html[data-sofia-theme="escuro"] [data-sofia-surface="hero"] p {
+  color: #C2D8EC !important;
+}
+
+html[data-sofia-theme="escuro"] [data-sofia-hero-eyebrow="1"] {
+  color: #4AB8E8 !important;
+}
+
+html[data-sofia-theme="escuro"] [data-sofia-hero-logo="1"] {
+  background: #F2F8FD !important;
+  border: 1px solid rgba(74, 184, 232, 0.36) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22) !important;
+}
+
+html[data-sofia-theme="escuro"] [data-sofia-surface="card"] {
+  background-color: #13273E !important;
+  background-image: none !important;
+  border: 1px solid rgba(2, 148, 219, 0.32) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32) !important;
+  color: #E4F0FB !important;
+}
+
+html[data-sofia-theme="escuro"] [data-sofia-surface="card"][data-sofia-bg-grad="1"] {
+  background-image: linear-gradient(180deg, #142B44 0%, #0F2034 100%) !important;
+}
+
+html[data-sofia-theme="escuro"] [data-sofia-surface="card"]:hover {
+  background-color: #17304C !important;
+  border-color: #4AB8E8 !important;
+  box-shadow: 0 10px 26px rgba(2, 148, 219, 0.22) !important;
+}
+
+html[data-sofia-theme="escuro"] [data-sofia-surface="card"] h2,
+html[data-sofia-theme="escuro"] [data-sofia-surface="card"] h3,
+html[data-sofia-theme="escuro"] [data-sofia-surface="card"] h4,
+html[data-sofia-theme="escuro"] [data-sofia-surface="card"] [data-sofia-card-title="1"] {
+  color: #7DD3FC !important;
+}
+
+html[data-sofia-theme="escuro"] [data-sofia-surface="card"] p,
+html[data-sofia-theme="escuro"] [data-sofia-surface="card"] [data-sofia-card-desc="1"] {
+  color: #BFD4E8 !important;
+}
+
+html[data-sofia-theme="escuro"] [data-sofia-badge="coral"] {
+  background-color: rgba(248, 123, 104, 0.18) !important;
+  border: 1px solid rgba(248, 123, 104, 0.38) !important;
+  color: #FECACA !important;
+}
+
+html[data-sofia-theme="escuro"] [data-sofia-badge="blue"] {
+  background-color: rgba(2, 148, 219, 0.22) !important;
+  border: 1px solid rgba(74, 184, 232, 0.38) !important;
+  color: #BAE6FD !important;
+}
+
+/* Central de Lembretes (Página 24) — adapta degradê azul dos itens NOVO e cards LIDO */
+html[data-sofia-theme="escuro"] .sofia-reminders-kicker {
+  color: #4AB8E8 !important;
+}
+
+html[data-sofia-theme="escuro"] .sofia-reminders-header h1 {
+  color: #F0F6FC !important;
+}
+
+html[data-sofia-theme="escuro"] .sofia-reminders-header p {
+  color: #B5CBE0 !important;
+}
+
+html[data-sofia-theme="escuro"] .sofia-reminder-card {
+  background-color: #13273E !important;
+  background-image: none !important;
+  border: 1px solid rgba(74, 184, 232, 0.26) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28) !important;
+  color: #E8F1FA !important;
+}
+
+html[data-sofia-theme="escuro"] .sofia-reminder-card:hover {
+  background-color: #17304C !important;
+  border-color: rgba(74, 184, 232, 0.48) !important;
+  box-shadow: 0 8px 22px rgba(2, 148, 219, 0.18) !important;
+}
+
+html[data-sofia-theme="escuro"] .sofia-reminder-card.is-new {
+  border-left: 4px solid #38BDF8 !important;
+  background-color: #13273E !important;
+  background-image: linear-gradient(
+    90deg,
+    rgba(2, 148, 219, 0.24) 0%,
+    rgba(20, 44, 70, 0.96) 22%,
+    #13273E 58%
+  ) !important;
+}
+
+html[data-sofia-theme="escuro"] .sofia-reminder-card.is-new:hover {
+  border-left-color: #5CC4F0 !important;
+  background-image: linear-gradient(
+    90deg,
+    rgba(2, 148, 219, 0.32) 0%,
+    #183454 24%,
+    #17304C 60%
+  ) !important;
+}
+
+html[data-sofia-theme="escuro"] .sofia-reminder-card.is-read {
+  background-color: #0F1E30 !important;
+  background-image: none !important;
+  border-color: #1F3752 !important;
+  opacity: 0.9 !important;
+}
+
+html[data-sofia-theme="escuro"] .sofia-reminder-card.is-read:hover {
+  background-color: #13263C !important;
+  border-color: #2B4B6E !important;
+  opacity: 0.98 !important;
+}
+
+html[data-sofia-theme="escuro"] .sofia-reminder-card__status {
+  background-color: #0294DB !important;
+  color: #FFFFFF !important;
+}
+
+html[data-sofia-theme="escuro"] .is-read .sofia-reminder-card__status {
+  background-color: rgba(146, 180, 202, 0.2) !important;
+  border: 1px solid rgba(146, 180, 202, 0.36) !important;
+  color: #C2D6E8 !important;
+}
+
+html[data-sofia-theme="escuro"] .sofia-reminder-card__module {
+  color: #9FB8D0 !important;
+}
+
+html[data-sofia-theme="escuro"] .sofia-reminder-card__title {
+  color: #F0F7FF !important;
+}
+
+html[data-sofia-theme="escuro"] .is-read .sofia-reminder-card__title {
+  color: #CFE2F4 !important;
+}
+
+html[data-sofia-theme="escuro"] .sofia-reminder-card__message {
+  color: #BFD4E8 !important;
+}
+
+html[data-sofia-theme="escuro"] .sofia-reminder-card__date {
+  color: #8CAACE !important;
+}
+
+html[data-sofia-theme="escuro"] .sofia-reminders-empty {
+  background-color: rgba(15, 30, 48, 0.65) !important;
+  border-color: #274463 !important;
+  color: #9FB8D0 !important;
+}
+
+html[data-sofia-theme="escuro"] .sofia-reminders-empty > .fa {
+  color: #4AB8E8 !important;
+}
+
+html[data-sofia-theme="escuro"] .sofia-reminders-empty__title {
+  color: #E8F3FC !important;
+}
+
+html[data-sofia-theme="escuro"] .sofia-reminders-empty__text {
+  color: #9FB8D0 !important;
+}
+
+/* Rodapé Global (.t-Footer) no Modo Escuro — remove faixa branca e torna "Release 1.0" legível */
+html[data-sofia-theme="escuro"]:not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])) .t-Footer {
+  background-color: #08121E !important;
+  background-image: none !important;
+  border-top: 1px solid #193048 !important;
+  color: #94B2CE !important;
+}
+
+html[data-sofia-theme="escuro"] .t-Footer-body,
+html[data-sofia-theme="escuro"] .t-Footer-content,
+html[data-sofia-theme="escuro"] .t-Footer-apex,
+html[data-sofia-theme="escuro"] .t-Footer-version,
+html[data-sofia-theme="escuro"] .t-Footer-customize,
+html[data-sofia-theme="escuro"] .t-Footer-srMode,
+html[data-sofia-theme="escuro"] .t-Footer a:not(.t-Footer-topButton) {
+  background: transparent !important;
+  color: #94B2CE !important;
+}
+
+html[data-sofia-theme="escuro"] .t-Footer-topButton {
+  background-color: #13263B !important;
+  border: 1px solid #244260 !important;
+  color: #CFE2F4 !important;
+  box-shadow: none !important;
+}
+
+/* Abas, Seletor de Modo, Upload de Anexos e Textos Escuros (ex.: Solicitação de Tecnologia) */
+html[data-sofia-theme="escuro"] .apex-rds,
+html[data-sofia-theme="escuro"] .t-TabsRegion-items,
+html[data-sofia-theme="escuro"] .t-Tabs,
+html[data-sofia-theme="escuro"] .t-NavTabs {
+  border-bottom-color: #223B57 !important;
+}
+
+html[data-sofia-theme="escuro"] .apex-rds a,
+html[data-sofia-theme="escuro"] .apex-rds .apex-rds-item a,
+html[data-sofia-theme="escuro"] .apex-rds .apex-rds-item span,
+html[data-sofia-theme="escuro"] .t-Tabs .t-Tabs-link,
+html[data-sofia-theme="escuro"] .t-Tabs .t-Tabs-label,
+html[data-sofia-theme="escuro"] .t-NavTabs .t-NavTabs-link,
+html[data-sofia-theme="escuro"] .t-NavTabs .t-NavTabs-label,
+html[data-sofia-theme="escuro"] [role="tablist"] [role="tab"] {
+  color: #9FB6CC !important;
+}
+
+html[data-sofia-theme="escuro"] .apex-rds .apex-rds-item.apex-rds-selected a,
+html[data-sofia-theme="escuro"] .apex-rds .apex-rds-item.apex-rds-selected span,
+html[data-sofia-theme="escuro"] .t-Tabs .t-Tabs-item.is-active .t-Tabs-link,
+html[data-sofia-theme="escuro"] .t-Tabs .t-Tabs-item.is-active .t-Tabs-label,
+html[data-sofia-theme="escuro"] .t-NavTabs .t-NavTabs-item.is-active .t-NavTabs-link,
+html[data-sofia-theme="escuro"] [role="tablist"] [role="tab"][aria-selected="true"] {
+  color: #38BDF8 !important;
+}
+
+html[data-sofia-theme="escuro"] .apex-rds .apex-rds-item a:hover,
+html[data-sofia-theme="escuro"] .t-Tabs .t-Tabs-link:hover,
+html[data-sofia-theme="escuro"] .t-NavTabs .t-NavTabs-link:hover,
+html[data-sofia-theme="escuro"] [role="tablist"] [role="tab"]:hover {
+  color: #DCEEFF !important;
+}
+
+html[data-sofia-theme="escuro"] a-filedrop,
+html[data-sofia-theme="escuro"] .a-FileDrop,
+html[data-sofia-theme="escuro"] .apex-item-filedrop {
+  background-color: #0D1A29 !important;
+  border-color: #294766 !important;
+  color: #AABFD4 !important;
+}
+
+html[data-sofia-theme="escuro"] .a-FileDrop-heading,
+html[data-sofia-theme="escuro"] .a-FileDrop-description,
+html[data-sofia-theme="escuro"] .a-FileDrop-action,
+html[data-sofia-theme="escuro"] .a-FileDrop-action-choose,
+html[data-sofia-theme="escuro"] .a-FileDrop-icon,
+html[data-sofia-theme="escuro"] .a-FileDrop-filename,
+html[data-sofia-theme="escuro"] .a-FileDrop-size,
+html[data-sofia-theme="escuro"] .a-FileDrop-progressbar,
+html[data-sofia-theme="escuro"] .apex-item-file,
+html[data-sofia-theme="escuro"] .t-Form-itemText,
+html[data-sofia-theme="escuro"] .t-Form-helpText,
+html[data-sofia-theme="escuro"] .t-Form-value,
+html[data-sofia-theme="escuro"] .apex-item-display-only,
+html[data-sofia-theme="escuro"] .a-IRR-noDataMsg-text,
+html[data-sofia-theme="escuro"] .nodatafound {
+  color: #AABFD4 !important;
+}
+
+html[data-sofia-theme="escuro"] input::placeholder,
+html[data-sofia-theme="escuro"] textarea::placeholder {
+  color: #8CA6C0 !important;
+  opacity: 1;
+}
+
+html[data-sofia-theme="escuro"] input[type="file"]::file-selector-button {
+  background-color: #172C44 !important;
+  border: 1px solid #2C4E72 !important;
+  color: #C7DAEC !important;
+  border-radius: 6px;
+}
+
+html[data-sofia-theme="escuro"] [data-sofia-dark-fix="muted"] {
+  color: #AABFD4 !important;
+}
+
+html[data-sofia-theme="escuro"] [data-sofia-dark-fix="heading"] {
+  color: #7DD3FC !important;
+}
+
+html[data-sofia-theme="escuro"] .t-Region-header {
+  background-color: #15283E !important;
+  border-bottom-color: #223B57 !important;
+  color: #E8F1FA !important;
+}
+
+html[data-sofia-theme="escuro"] .a-IRR-toolbar,
+html[data-sofia-theme="escuro"] .a-IRR-controlsContainer {
+  background-color: #15283E !important;
+  border-color: #223B57 !important;
+  color: #CFE2F4 !important;
+}
+
+html[data-sofia-theme="escuro"] .a-IRR-table th,
+html[data-sofia-theme="escuro"] .t-Report-colHead {
+  background-color: #172C44 !important;
+  color: #B5CBE0 !important;
+  border-color: #25415F !important;
+}
+
+html[data-sofia-theme="escuro"] .a-IRR-table td,
+html[data-sofia-theme="escuro"] .t-Report-cell {
+  background-color: #122235 !important;
+  color: #E8F1FA !important;
+  border-color: #1D334C !important;
+}
+
+html[data-sofia-theme="escuro"] .apex-item-text,
+html[data-sofia-theme="escuro"] .apex-item-select,
+html[data-sofia-theme="escuro"] .apex-item-textarea,
+html[data-sofia-theme="escuro"] .apex-item-popup-lov {
+  background-color: #0D1A29 !important;
+  border-color: #294766 !important;
+  color: #F0F6FC !important;
+}
+
+/* Suporte ao Modo Escuro na Página 5 (Meu Perfil) */
+html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-header-bar,
+html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-card,
+html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-section,
+html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-actions-bar,
+html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-alert-modal,
+html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-banner-popover {
+  background: #122235 !important;
+  border-color: #223B57 !important;
+  color: #E8F1FA !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32) !important;
+}
+
+html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-header-left h1,
+html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-user-name,
+html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-section-title,
+html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-alert-title,
+html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-toggle-info strong {
+  color: #F0F6FC !important;
+}
+
+html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-section-head,
+html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-divider {
+  border-color: #1F3752 !important;
+  background-color: transparent !important;
+}
+
+html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-input,
+html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-textarea {
+  background: #0D1A29 !important;
+  border-color: #294766 !important;
+  color: #F0F6FC !important;
+}
+
+html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-input[readonly] {
+  background: #101E2F !important;
+  color: #8EAECF !important;
+}
+
+html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-toggle-row,
+html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-perm-box,
+html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-completion-box {
+  background: #0F1D2E !important;
+  border-color: #203954 !important;
+}
+
+html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-btn-outline,
+html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-perm-more-btn,
+html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .lock-tag,
+html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .rbac-mode-banner.operacional {
+  background: #172B42 !important;
+  border-color: #2B4B6E !important;
+  color: #D5E8FA !important;
+}
+
+html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-perm-chip {
+  background: rgba(2, 148, 219, 0.18) !important;
+  border-color: rgba(74, 184, 232, 0.35) !important;
+  color: #E2F1FF !important;
+}
+
+/* Suporte ao Modo Escuro na Página 20 (Painel de Controle de OPME) */
+html[data-sofia-theme="escuro"] #coasis-opme-root {
+  --glass-bg: rgba(18, 34, 53, 0.92);
+  --glass-bg-strong: rgba(15, 29, 46, 0.96);
+  --glass-border: rgba(74, 184, 232, 0.22);
+  --glass-line: rgba(125, 185, 235, 0.16);
+  --glass-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+  --bg-input: rgba(11, 22, 35, 0.95);
+  --bg-hover: rgba(2, 148, 219, 0.18);
+  --text-main: #E8F1FA;
+  --text-muted: #AFC7DF;
+  --text-dim: #7E9DBC;
+  --sofia-blue: #38BDF8;
+  --sofia-navy: #7DD3FC;
+}
+
+html[data-sofia-theme="escuro"] #coasis-opme-root input[type="date"],
+html[data-sofia-theme="escuro"] #coasis-opme-root input[type="text"],
+html[data-sofia-theme="escuro"] #coasis-opme-root select {
+  color-scheme: dark;
+  border-color: rgba(74, 184, 232, 0.28);
+}
+
+html[data-sofia-theme="escuro"] #coasis-opme-root .co-multipop,
+html[data-sofia-theme="escuro"] #coasis-opme-root .co-help-pop,
+html[data-sofia-theme="escuro"] #coasis-opme-root .co-hover-card {
+  background: #13253A !important;
+  border-color: #2B4C6F !important;
+  color: #E8F1FA !important;
+}
+
+html[data-sofia-theme="escuro"] #coasis-opme-root .co-btn,
+html[data-sofia-theme="escuro"] #coasis-opme-root .co-tool-btn {
+  background: #172C44;
+  border-color: #2C4E72;
+  color: #7DD3FC;
+}
+
+html[data-sofia-theme="escuro"] #coasis-opme-root .co-tbl thead th {
+  background: #162A40 !important;
+  color: #B8CFE6 !important;
+  border-bottom-color: #284666 !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. ALTO CONTRASTE (Acessibilidade e Projeção em Reuniões — Global)
+   -------------------------------------------------------------------------- */
+html[data-sofia-theme="contraste"] {
+  color-scheme: light;
+  --bg-page: #E6EDF5;
+  --card-bg: #FFFFFF;
+  --border-soft: #07223B;
+  --text-main: #000000;
+  --text-sub: #07223B;
+  --text-muted: #16324F;
+  --sofia-navy: #003A63;
+  --sofia-blue: #005CA9;
+}
+
+html[data-sofia-theme="contraste"]:not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])):not(:has([class*="page-sofia-sds"])),
+html[data-sofia-theme="contraste"]:not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])):not(:has([class*="page-sofia-sds"])) body,
+html[data-sofia-theme="contraste"]:not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])):not(:has([class*="page-sofia-sds"])) .t-PageBody,
+html[data-sofia-theme="contraste"]:not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])):not(:has([class*="page-sofia-sds"])) .t-Body,
+html[data-sofia-theme="contraste"]:not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])):not(:has([class*="page-sofia-sds"])) .t-Body-main,
+html[data-sofia-theme="contraste"]:not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])):not(:has([class*="page-sofia-sds"])) .t-Body-content,
+html[data-sofia-theme="contraste"] .sofia-shell,
+html[data-sofia-theme="contraste"] .sofia-main {
+  background-color: #E6EDF5 !important;
+  background-image: none !important;
+  color: #000000 !important;
+}
+
+html[data-sofia-theme="contraste"][data-sofia-sds="1"] .t-Body,
+html[data-sofia-theme="contraste"][data-sofia-sds="1"] .t-Body-main,
+html[data-sofia-theme="contraste"][data-sofia-sds="1"] .t-Body-content,
+html[data-sofia-theme="contraste"][data-sofia-sds="1"] .t-Body-contentInner,
+html[data-sofia-theme="contraste"][data-sofia-sds="1"] .t-Footer,
+html[data-sofia-theme="contraste"][data-sofia-sds="1"] .t-Region:not(.t-DialogRegion),
+html[data-sofia-theme="contraste"]:has(link[href*="sala_situacao"]) .t-Body,
+html[data-sofia-theme="contraste"]:has(link[href*="sala_situacao"]) .t-Body-main,
+html[data-sofia-theme="contraste"]:has(link[href*="sala_situacao"]) .t-Body-content,
+html[data-sofia-theme="contraste"]:has(link[href*="sala_situacao"]) .t-Body-contentInner,
+html[data-sofia-theme="contraste"]:has(link[href*="sala_situacao"]) .t-Footer,
+html[data-sofia-theme="contraste"]:has(link[href*="sala_situacao"]) .t-Region:not(.t-DialogRegion),
+html[data-sofia-theme="contraste"] body[class*="page-sofia-sds"] .t-Body,
+html[data-sofia-theme="contraste"] body[class*="page-sofia-sds"] .t-Body-main,
+html[data-sofia-theme="contraste"] body[class*="page-sofia-sds"] .t-Body-content,
+html[data-sofia-theme="contraste"] body[class*="page-sofia-sds"] .t-Footer,
+html[data-sofia-theme="contraste"] body[class*="page-sofia-sds"] .t-Region:not(.t-DialogRegion) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-sofia-theme="contraste"] header#t_Header,
+html[data-sofia-theme="contraste"] header#t_Header .t-Header-branding,
+html[data-sofia-theme="contraste"] header#t_Header.t-Header-navBar,
+html[data-sofia-theme="contraste"] .apex-sim-bar.t-Header-navBar,
+html[data-sofia-theme="contraste"] .sofia-topbar {
+  background: #002B49 !important;
+  background-color: #002B49 !important;
+  background-image: none !important;
+  border-bottom: 2px solid #000000 !important;
+  box-shadow: none !important;
+}
+
+html[data-sofia-theme="contraste"] header#t_Header .t-Header-branding .t-Header-navBar,
+html[data-sofia-theme="contraste"] header#t_Header .t-Header-navBar--center,
+html[data-sofia-theme="contraste"] header#t_Header .t-Header-logo,
+html[data-sofia-theme="contraste"] header#t_Header .t-Header-controls,
+html[data-sofia-theme="contraste"] header#t_Header .t-NavigationBar,
+html[data-sofia-theme="contraste"] header#t_Header .t-NavigationBar-item,
+html[data-sofia-theme="contraste"] header#t_Header .a-MenuBar,
+html[data-sofia-theme="contraste"] header#t_Header .a-MenuBar-list,
+html[data-sofia-theme="contraste"] header#t_Header .a-MenuBar-item,
+html[data-sofia-theme="contraste"] header#t_Header .t-Button--header,
+html[data-sofia-theme="contraste"] header#t_Header .t-Button--navBar,
+html[data-sofia-theme="contraste"] header#t_Header #t_Button_navControl {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-sofia-theme="contraste"] .sofia-header-reminders__alert {
+  border-color: #002B49 !important;
+}
+
+html[data-sofia-theme="contraste"] .sofia-topbar-center,
+html[data-sofia-theme="contraste"] .sim-instituicao {
+  color: #FFFFFF !important;
+  border: 1.5px solid #FFFFFF !important;
+  background: #001B30 !important;
+}
+
+html[data-sofia-theme="contraste"] #t_TreeNav,
+html[data-sofia-theme="contraste"] .t-Body-nav,
+html[data-sofia-theme="contraste"] .sofia-sidebar,
+html[data-sofia-theme="contraste"] .segunda-instancia-sidebar {
+  background: #001B30 !important;
+  border-right: 2px solid #000000 !important;
+}
+
+html[data-sofia-theme="contraste"] #coasis-opme-root {
+  --glass-bg: #FFFFFF;
+  --glass-bg-strong: #FFFFFF;
+  --glass-border: #07223B;
+  --glass-line: #07223B;
+  --glass-shadow: none;
+  --bg-input: #FFFFFF;
+  --bg-hover: rgba(0, 92, 169, 0.14);
+  --text-main: #000000;
+  --text-muted: #07223B;
+  --text-dim: #16324F;
+  --sofia-blue: #004A87;
+  --sofia-navy: #002B49;
+}
+
+html[data-sofia-theme="contraste"] .cfg-header-bar,
+html[data-sofia-theme="contraste"] .cfg-card,
+html[data-sofia-theme="contraste"] .cfg-section,
+html[data-sofia-theme="contraste"] .cfg-actions-bar,
+html[data-sofia-theme="contraste"] #sofia-meu-perfil-root .pf-header-bar,
+html[data-sofia-theme="contraste"] #sofia-meu-perfil-root .pf-card,
+html[data-sofia-theme="contraste"] #sofia-meu-perfil-root .pf-section,
+html[data-sofia-theme="contraste"] #sofia-meu-perfil-root .pf-actions-bar,
+html[data-sofia-theme="contraste"] #coasis-opme-root .co-card,
+html[data-sofia-theme="contraste"] #coasis-opme-root .co-kpi,
+html[data-sofia-theme="contraste"] #coasis-opme-root .co-topbar,
+html[data-sofia-theme="contraste"] .sofia-sds-page__hero,
+html[data-sofia-theme="contraste"]:not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])) .t-Region:not(#coasis-opme-region):not(#sofia-meu-perfil-region):not(#sofia-config-region):not(#sofia-dashboard-content):not(#sofia-sds-dashboard-main):not(#sofia-perfil-header-sync):not(#sofia-tema-global-assets):not(#senado-header-logo):not(.t-Region--noUI):not(.t-Region--noBg),
+html[data-sofia-theme="contraste"] .t-Card-wrap,
+html[data-sofia-theme="contraste"] .t-Card,
+html[data-sofia-theme="contraste"] .a-CardView,
+html[data-sofia-theme="contraste"] [data-sofia-surface="hero"],
+html[data-sofia-theme="contraste"] [data-sofia-surface="card"],
+html[data-sofia-theme="contraste"] .sofia-reminder-card,
+html[data-sofia-theme="contraste"] .sofia-reminder-card.is-new,
+html[data-sofia-theme="contraste"] .sofia-reminder-card.is-read,
+html[data-sofia-theme="contraste"] .sofia-reminders-empty,
+html[data-sofia-theme="contraste"] .a-IRR-container {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border: 2px solid #07223B !important;
+  box-shadow: none !important;
+  color: #000000 !important;
+  opacity: 1 !important;
+}
+
+html[data-sofia-theme="contraste"] .sofia-reminder-card.is-new {
+  border-left: 6px solid #005CA9 !important;
+}
+
+html[data-sofia-theme="contraste"] .sofia-reminders-header h1,
+html[data-sofia-theme="contraste"] .sofia-reminder-card__title,
+html[data-sofia-theme="contraste"] .sofia-reminders-empty__title {
+  color: #000000 !important;
+}
+
+html[data-sofia-theme="contraste"] .sofia-reminders-kicker,
+html[data-sofia-theme="contraste"] .sofia-reminders-header p,
+html[data-sofia-theme="contraste"] .sofia-reminder-card__module,
+html[data-sofia-theme="contraste"] .sofia-reminder-card__message,
+html[data-sofia-theme="contraste"] .sofia-reminder-card__date,
+html[data-sofia-theme="contraste"] .sofia-reminders-empty__text {
+  color: #07223B !important;
+}
+
+html[data-sofia-theme="contraste"]:not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])) .t-Footer {
+  background-color: #DCE7F3 !important;
+  background-image: none !important;
+  border-top: 2px solid #07223B !important;
+  color: #000000 !important;
+}
+
+html[data-sofia-theme="contraste"] .t-Footer-body,
+html[data-sofia-theme="contraste"] .t-Footer-content,
+html[data-sofia-theme="contraste"] .t-Footer-apex,
+html[data-sofia-theme="contraste"] .t-Footer-version,
+html[data-sofia-theme="contraste"] .t-Footer a:not(.t-Footer-topButton) {
+  background: transparent !important;
+  color: #000000 !important;
+  font-weight: 600;
+}
+
+html[data-sofia-theme="contraste"] .t-Footer-topButton {
+  background-color: #FFFFFF !important;
+  border: 2px solid #07223B !important;
+  color: #000000 !important;
+}
+
+html[data-sofia-theme="contraste"] .a-IRR-table th,
+html[data-sofia-theme="contraste"] .t-Report-colHead,
+html[data-sofia-theme="contraste"] #coasis-opme-root .co-tbl thead th,
+html[data-sofia-theme="contraste"] .cfg-audit-tbl th {
+  background: #DCE7F3 !important;
+  color: #000000 !important;
+  border-bottom: 2px solid #07223B !important;
+}
+
+html[data-sofia-theme="contraste"] .a-IRR-table td,
+html[data-sofia-theme="contraste"] .t-Report-cell,
+html[data-sofia-theme="contraste"] #coasis-opme-root .co-tbl td,
+html[data-sofia-theme="contraste"] .cfg-audit-tbl td {
+  border-color: #4A6580 !important;
+  color: #000000 !important;
+}
+
+html[data-sofia-theme="contraste"] input,
+html[data-sofia-theme="contraste"] select,
+html[data-sofia-theme="contraste"] textarea {
+  background: #FFFFFF !important;
+  border: 1.5px solid #07223B !important;
+  color: #000000 !important;
+}
+
+html[data-sofia-theme="contraste"] *:focus-visible {
+  outline: 3px solid #005CA9 !important;
+  outline-offset: 2px !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. ESCALA DE FONTE (Leitura Compacta / Padrão / Ampliada)
+   -------------------------------------------------------------------------- */
+html[data-sofia-font="compacta"] .t-Body-contentInner,
+html[data-sofia-font="compacta"] #sofia-config-root,
+html[data-sofia-font="compacta"] #sofia-meu-perfil-root,
+html[data-sofia-font="compacta"] #coasis-opme-root {
+  zoom: 0.94;
+}
+
+html[data-sofia-font="ampliada"] .t-Body-contentInner,
+html[data-sofia-font="ampliada"] #sofia-config-root,
+html[data-sofia-font="ampliada"] #sofia-meu-perfil-root,
+html[data-sofia-font="ampliada"] #coasis-opme-root {
+  zoom: 1.07;
+}
+
+/* --------------------------------------------------------------------------
+   4. RÉGUA DE LEITURA EM TABELAS (Destaca linha inteira na triagem)
+   -------------------------------------------------------------------------- */
+html[data-sofia-regua="1"] .a-IRR-table tbody tr:hover td,
+html[data-sofia-regua="1"] .t-Report-report tbody tr:hover td,
+html[data-sofia-regua="1"] #coasis-opme-root .co-tbl tbody tr:hover td,
+html[data-sofia-regua="1"] .cfg-audit-tbl tbody tr:hover td {
+  background-color: rgba(2, 148, 219, 0.12) !important;
+}
+
+html[data-sofia-regua="1"] .a-IRR-table tbody tr:hover td:first-child,
+html[data-sofia-regua="1"] .t-Report-report tbody tr:hover td:first-child,
+html[data-sofia-regua="1"] #coasis-opme-root .co-tbl tbody tr:hover td:first-child,
+html[data-sofia-regua="1"] .cfg-audit-tbl tbody tr:hover td:first-child {
+  box-shadow: inset 3px 0 0 #0294DB !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. MOVIMENTO REDUZIDO
+   -------------------------------------------------------------------------- */
+html[data-sofia-motion="reduzido"] *,
+html[data-sofia-motion="reduzido"] *::before,
+html[data-sofia-motion="reduzido"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. MODO REUNIÃO / APRESENTAÇÃO (Protege números de guias e contatos em tela)
+   -------------------------------------------------------------------------- */
+html[data-sofia-reuniao="1"] #coasis-opme-root .co-tbl tbody td:first-child,
+html[data-sofia-reuniao="1"] #sofia-meu-perfil-root #card-wpp,
+html[data-sofia-theme][data-sofia-reuniao="1"] #sofia-meu-perfil-root #card-nasc,
+html[data-sofia-reuniao="1"] [data-sofia-mask-reuniao="1"] {
+  filter: blur(5px);
+  transition: filter 0.18s ease;
+  user-select: none;
+}
+
+html[data-sofia-reuniao="1"] #coasis-opme-root .co-tbl tbody td:first-child:hover,
+html[data-sofia-reuniao="1"] #sofia-meu-perfil-root #card-wpp:hover,
+html[data-sofia-theme][data-sofia-reuniao="1"] #sofia-meu-perfil-root #card-nasc:hover,
+html[data-sofia-reuniao="1"] [data-sofia-mask-reuniao="1"]:hover {
+  filter: none;
+}
+
+.sofia-reuniao-pill {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 99990;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #07223B;
+  color: #FFFFFF;
+  border: 1px solid rgba(74, 184, 232, 0.55);
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+}
+
+.sofia-reuniao-pill button {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sofia-reuniao-pill button:hover {
+  background: #0294DB;
+  border-color: #0294DB;
+}
+
+/* --------------------------------------------------------------------------
+   7. BANNER DE COMUNICADO INSTITUCIONAL (Gerido por Admin / Coordenação)
+   -------------------------------------------------------------------------- */
+.sofia-global-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 18px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(1, 86, 133, 0.18);
+  background: linear-gradient(90deg, #E6F3FC 0%, #F2F9FF 100%);
+  color: #07223B;
+}
+
+.sofia-global-banner.aviso {
+  background: linear-gradient(90deg, #FEF3C7 0%, #FFFBEB 100%);
+  color: #78350F;
+  border-bottom-color: rgba(217, 119, 6, 0.3);
+}
+
+.sofia-global-banner.sucesso {
+  background: linear-gradient(90deg, #D1FAE5 0%, #ECFDF5 100%);
+  color: #064E3B;
+  border-bottom-color: rgba(16, 185, 129, 0.3);
+}
+
+html[data-sofia-theme="escuro"] .sofia-global-banner {
+  background: linear-gradient(90deg, #0E2A47 0%, #112338 100%);
+  color: #E2F1FF;
+  border-bottom-color: #23496D;
+}
+
+html[data-sofia-theme="escuro"] .sofia-global-banner.aviso {
+  background: linear-gradient(90deg, #3B2508 0%, #291A06 100%);
+  color: #FDE68A;
+  border-bottom-color: #784B12;
+}
+
+html[data-sofia-theme="escuro"] .sofia-global-banner.sucesso {
+  background: linear-gradient(90deg, #083326 0%, #07261C 100%);
+  color: #A7F3D0;
+  border-bottom-color: #136248;
+}
+
+html[data-sofia-theme="contraste"] .sofia-global-banner {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+  border-bottom: 2px solid #000000 !important;
+}
+
+.sofia-global-banner-close {
+  background: transparent;
+  border: none;
+  color: inherit;
+  opacity: 0.72;
+  font-size: 15px;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.sofia-global-banner-close:hover {
+  opacity: 1;
+}
+
+    /* ==========================================================================
+   SOFIA-COASIS (App 219) — Estilos da Página "Configurações"
+   Arquivo estático: #APP_FILES#sofia_configuracoes.css
+   Isolado em #sofia-config-root e compatível com Claro, Escuro e Contraste.
+   ========================================================================== */
+
+:root {
+  --sofia-navy: #015685;
+  --sofia-blue: #0294DB;
+  --sofia-header: #005CA9;
+  --sofia-cyan: #4AB8E8;
+  --sofia-ice: #9BBAD1;
+  --sofia-coral: #F87B68;
+  --sofia-ruby: #A91E0D;
+  --sofia-emerald: #0D7A52;
+  --sofia-emerald-bright: #10B981;
+  --text-main: #07223B;
+  --text-sub: #3A5A78;
+  --text-muted: #6987A3;
+  --bg-page: #F4F7FA;
+  --card-bg: #FFFFFF;
+  --border-soft: #DCE7F1;
+}
+
+.t-Body-contentInner,
+.t-Body-contentInner > .container,
+#sofia-config-region {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+#sofia-config-root,
+#sofia-config-root * {
+  box-sizing: border-box;
+}
+
+#sofia-config-root {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--text-main);
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 4px 6px 32px 6px;
+}
+
+#sofia-config-root a,
+#sofia-config-root button,
+#sofia-config-root select,
+#sofia-config-root .cfg-theme-card,
+#sofia-config-root .cfg-seg-btn,
+#sofia-config-root .cfg-fav-chip,
+#sofia-config-root .cfg-fav-more-btn,
+#sofia-config-root .cfg-slider,
+#sofia-config-root .cfg-nav-link {
+  cursor: pointer;
+}
+
+#sofia-config-root .ico {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+#sofia-config-root .ico-sm {
+  width: 15px;
+  height: 15px;
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+#sofia-config-root .ico-lg {
+  width: 20px;
+  height: 20px;
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+@keyframes cfgSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#sofia-config-root .cfg-spin {
+  animation: cfgSpin 0.8s linear infinite;
+}
+
+/* Acoplamento da Pílula "Perfil Ativo" à direita do Título Padrão do APEX */
+.sofia-cfg-has-pill,
+.sofia-cfg-has-pill .t-BreadcrumbRegion-top {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+}
+
+.sofia-cfg-has-pill .t-BreadcrumbRegion-buttons--start:empty {
+  display: none !important;
+}
+
+.sofia-cfg-has-pill .t-BreadcrumbRegion-body {
+  flex: 1 1 auto !important;
+}
+
+.sofia-cfg-title-slot {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  margin-left: auto !important;
+  padding-right: 12px;
+  flex-shrink: 0;
+}
+
+.sofia-cfg-title-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sofia-cfg-has-pill > .cfg-rbac-pill,
+.sofia-cfg-title-bar > .cfg-rbac-pill {
+  margin-left: auto !important;
+  margin-right: 16px;
+}
+
+#sofia-config-root .cfg-top-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-bottom: 14px;
+}
+
+.cfg-rbac-pill,
+#sofia-config-root .cfg-rbac-pill {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.cfg-rbac-pill .ico-sm {
+  width: 15px;
+  height: 15px;
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.cfg-rbac-pill.admin,
+#sofia-config-root .cfg-rbac-pill.admin {
+  background: rgba(2, 148, 219, 0.12);
+  color: var(--sofia-navy);
+  border: 1px solid rgba(2, 148, 219, 0.32);
+}
+
+.cfg-rbac-pill.colab,
+#sofia-config-root .cfg-rbac-pill.colab {
+  background: rgba(16, 185, 129, 0.1);
+  color: #0D7A52;
+  border: 1px solid rgba(16, 185, 129, 0.28);
+}
+
+html[data-sofia-theme="escuro"] .cfg-rbac-pill.admin,
+html[data-sofia-theme="escuro"] #sofia-config-root .cfg-rbac-pill.admin {
+  background: rgba(56, 189, 248, 0.16);
+  color: #7DD3FC;
+  border-color: rgba(56, 189, 248, 0.36);
+}
+
+html[data-sofia-theme="escuro"] .cfg-rbac-pill.colab,
+html[data-sofia-theme="escuro"] #sofia-config-root .cfg-rbac-pill.colab {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6EE7B7;
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+html[data-sofia-theme="contraste"] .cfg-rbac-pill,
+html[data-sofia-theme="contraste"] #sofia-config-root .cfg-rbac-pill {
+  background: #FFFFFF;
+  color: #000000;
+  border: 2px solid #000000;
+}
+
+/* Grid Principal */
+#sofia-config-root .cfg-grid {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 1020px) {
+  #sofia-config-root .cfg-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+#sofia-config-root .cfg-side-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;
+  top: 16px;
+}
+
+@media (max-width: 1020px) {
+  #sofia-config-root .cfg-side-col {
+    position: static;
+  }
+}
+
+#sofia-config-root .cfg-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(1, 86, 133, 0.05);
+  overflow: hidden;
+}
+
+#sofia-config-root .cfg-nav-head {
+  padding: 15px 18px 11px 18px;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--text-muted);
+}
+
+#sofia-config-root .cfg-nav-list {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  gap: 4px;
+}
+
+#sofia-config-root .cfg-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--text-sub);
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+
+#sofia-config-root .cfg-nav-link-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+#sofia-config-root .cfg-nav-link:hover {
+  background: rgba(2, 148, 219, 0.08);
+  color: var(--sofia-navy);
+}
+
+#sofia-config-root .cfg-nav-link.active {
+  background: rgba(2, 148, 219, 0.14);
+  color: var(--sofia-navy);
+}
+
+#sofia-config-root .cfg-nav-ico {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: rgba(2, 148, 219, 0.1);
+  color: var(--sofia-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+#sofia-config-root .cfg-nav-link.active .cfg-nav-ico {
+  background: var(--sofia-blue);
+  color: #FFFFFF;
+}
+
+#sofia-config-root .cfg-mini-pill {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(1, 86, 133, 0.1);
+  color: var(--sofia-navy);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  flex-shrink: 0;
+}
+
+#sofia-config-root .cfg-mini-pill.colab {
+  background: rgba(16, 185, 129, 0.13);
+  color: #0D7A52;
+}
+
+html[data-sofia-theme="escuro"] #sofia-config-root .cfg-mini-pill.colab {
+  color: #6EE7B7;
+}
+
+/* Cards Laterais: Espaço do Colaborador vs Diagnóstico Admin */
+#sofia-config-root .cfg-side-box {
+  padding: 18px;
+}
+
+#sofia-config-root .cfg-side-box.admin-box {
+  border: 1px dashed rgba(2, 148, 219, 0.42);
+}
+
+#sofia-config-root .cfg-side-box.colab-box {
+  border-top: 3.5px solid #10B981;
+}
+
+#sofia-config-root .cfg-side-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 13px;
+}
+
+#sofia-config-root .cfg-side-title-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#sofia-config-root .cfg-side-title-left svg {
+  color: var(--sofia-blue);
+}
+
+#sofia-config-root .cfg-kv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 14px;
+}
+
+#sofia-config-root .cfg-kv-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+#sofia-config-root .cfg-kv-label {
+  color: var(--text-muted);
+}
+
+#sofia-config-root .cfg-kv-val {
+  color: var(--text-main);
+  font-weight: 600;
+  text-align: right;
+}
+
+#sofia-config-root .cfg-badge-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(16, 185, 129, 0.14);
+  color: #0D7A52;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+html[data-sofia-theme="escuro"] #sofia-config-root .cfg-badge-ok {
+  color: #6EE7B7;
+}
+
+#sofia-config-root .cfg-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10B981;
+}
+
+#sofia-config-root .cfg-quick-favs {
+  margin: 12px 0 14px 0;
+  padding: 10px 11px;
+  border-radius: 10px;
+  background: rgba(2, 148, 219, 0.06);
+  border: 1px solid var(--border-soft);
+}
+
+#sofia-config-root .cfg-quick-favs-tit {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  margin-bottom: 7px;
+}
+
+#sofia-config-root .cfg-quick-favs-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#sofia-config-root .cfg-quick-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  color: var(--sofia-navy);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.14s;
+}
+
+#sofia-config-root .cfg-quick-link:hover {
+  border-color: var(--sofia-blue);
+  background: rgba(2, 148, 219, 0.1);
+}
+
+#sofia-config-root .cfg-side-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Coluna Direita e Seções */
+#sofia-config-root .cfg-main-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+#sofia-config-root .cfg-section {
+  background: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 22px 24px;
+  box-shadow: 0 6px 20px rgba(1, 86, 133, 0.05);
+  scroll-margin-top: 18px;
+}
+
+#sofia-config-root .cfg-section.admin-section {
+  border: 1.5px dashed rgba(2, 148, 219, 0.42);
+}
+
+#sofia-config-root .cfg-section.colab-highlight {
+  border-left: 4px solid #10B981;
+}
+
+#sofia-config-root .cfg-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-soft);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#sofia-config-root .cfg-section-title-group {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+#sofia-config-root .cfg-section-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: rgba(2, 148, 219, 0.12);
+  color: var(--sofia-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+#sofia-config-root .cfg-section-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0;
+}
+
+#sofia-config-root .cfg-section-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 2px 0 0 0;
+}
+
+#sofia-config-root .cfg-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.45px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(2, 148, 219, 0.12);
+  color: var(--sofia-navy);
+  border: 1px solid rgba(2, 148, 219, 0.25);
+}
+
+#sofia-config-root .cfg-tag.colab {
+  background: rgba(16, 185, 129, 0.12);
+  color: #0D7A52;
+  border-color: rgba(16, 185, 129, 0.28);
+}
+
+html[data-sofia-theme="escuro"] #sofia-config-root .cfg-tag.colab {
+  color: #6EE7B7;
+}
+
+/* Seletor Visual de 3 Temas (Claro, Escuro, Contraste) */
+#sofia-config-root .cfg-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 900px) {
+  #sofia-config-root .cfg-theme-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+#sofia-config-root .cfg-theme-card {
+  border: 2px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 11px;
+  transition: all 0.16s ease;
+  background: rgba(2, 148, 219, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#sofia-config-root .cfg-theme-card:hover {
+  border-color: var(--sofia-cyan);
+  transform: translateY(-1px);
+}
+
+#sofia-config-root .cfg-theme-card.selected {
+  border-color: var(--sofia-blue);
+  background: rgba(2, 148, 219, 0.1);
+  box-shadow: 0 4px 14px rgba(2, 148, 219, 0.16);
+}
+
+#sofia-config-root .cfg-theme-preview {
+  height: 52px;
+  border-radius: 8px;
+  display: flex;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  position: relative;
+}
+
+#sofia-config-root .cfg-tp-side {
+  width: 25%;
+}
+
+#sofia-config-root .cfg-tp-body {
+  flex: 1;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#sofia-config-root .cfg-tp-bar {
+  height: 7px;
+  width: 66%;
+  border-radius: 3px;
+}
+
+#sofia-config-root .cfg-tp-cards {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+}
+
+#sofia-config-root .cfg-tp-c {
+  flex: 1;
+  border-radius: 3px;
+}
+
+/* Preview dividido Meio-Claro / Meio-Escuro para "Seguir Navegador" */
+#sofia-config-root .cfg-tp-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  height: 100%;
+}
+
+#sofia-config-root .cfg-theme-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+#sofia-config-root .cfg-theme-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+#sofia-config-root .cfg-radio-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+#sofia-config-root .cfg-theme-card.selected .cfg-radio-dot {
+  border-color: var(--sofia-blue);
+  background: var(--sofia-blue);
+}
+
+#sofia-config-root .cfg-theme-card.selected .cfg-radio-dot::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FFFFFF;
+}
+
+/* Controles Segmentados (Escala de Fonte / Densidade) */
+#sofia-config-root .cfg-seg-group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  background: rgba(1, 86, 133, 0.06);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 4px;
+}
+
+#sofia-config-root .cfg-seg-btn {
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-sub);
+  font-family: inherit;
+  transition: all 0.14s;
+}
+
+#sofia-config-root .cfg-seg-btn:hover {
+  color: var(--sofia-navy);
+}
+
+#sofia-config-root .cfg-seg-btn.active {
+  background: var(--sofia-blue);
+  color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(2, 148, 219, 0.28);
+}
+
+/* Campos e Selects */
+#sofia-config-root .cfg-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 18px;
+}
+
+@media (max-width: 700px) {
+  #sofia-config-root .cfg-fields-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+#sofia-config-root .cfg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+#sofia-config-root .cfg-field.full {
+  grid-column: 1 / -1;
+}
+
+#sofia-config-root .cfg-field label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-sub);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#sofia-config-root .cfg-field label svg {
+  color: var(--sofia-blue);
+}
+
+#sofia-config-root .cfg-select,
+#sofia-config-root .cfg-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 13px;
+  border-radius: 9px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+#sofia-config-root .cfg-select:focus,
+#sofia-config-root .cfg-input:focus {
+  background: var(--card-bg);
+  border-color: var(--sofia-blue);
+  box-shadow: 0 0 0 3px rgba(2, 148, 219, 0.15);
+}
+
+#sofia-config-root .cfg-select:disabled,
+#sofia-config-root .cfg-input:disabled {
+  opacity: 0.72;
+  cursor: not-allowed !important;
+}
+
+#sofia-config-root .cfg-field-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+/* Seletor de Atalhos Favoritos do Colaborador */
+#sofia-config-root .cfg-favs-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--bg-page);
+  border: 1px solid var(--border-soft);
+}
+
+#sofia-config-root .cfg-fav-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: var(--card-bg);
+  color: var(--text-sub);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  transition: all 0.14s;
+}
+
+#sofia-config-root .cfg-fav-chip:hover {
+  border-color: var(--sofia-blue);
+}
+
+#sofia-config-root .cfg-fav-chip.selected {
+  background: rgba(2, 148, 219, 0.14);
+  border-color: var(--sofia-blue);
+  color: var(--sofia-navy);
+}
+
+html[data-sofia-theme="escuro"] #sofia-config-root .cfg-fav-chip.selected {
+  background: rgba(56, 189, 248, 0.2);
+  color: #FFFFFF;
+}
+
+#sofia-config-root .cfg-fav-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px dashed var(--sofia-blue);
+  background: rgba(2, 148, 219, 0.08);
+  color: var(--sofia-navy);
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  transition: all 0.14s;
+}
+
+#sofia-config-root .cfg-fav-more-btn:hover {
+  background: rgba(2, 148, 219, 0.16);
+  border-style: solid;
+}
+
+html[data-sofia-theme="escuro"] #sofia-config-root .cfg-fav-more-btn {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(74, 184, 232, 0.55);
+  color: #D5E8FA;
+}
+
+/* Switches / Toggles */
+#sofia-config-root .cfg-toggle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#sofia-config-root .cfg-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--bg-page);
+  border: 1px solid var(--border-soft);
+  gap: 14px;
+}
+
+#sofia-config-root .cfg-toggle-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+#sofia-config-root .cfg-toggle-ico {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(2, 148, 219, 0.1);
+  color: var(--sofia-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+#sofia-config-root .cfg-toggle-info strong {
+  display: block;
+  font-size: 13px;
+  color: var(--text-main);
+  margin-bottom: 2px;
+}
+
+#sofia-config-root .cfg-toggle-info span {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  line-height: 1.35;
+  display: block;
+}
+
+#sofia-config-root .cfg-switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+#sofia-config-root .cfg-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+#sofia-config-root .cfg-slider {
+  position: absolute;
+  inset: 0;
+  background-color: #B9CDE0;
+  transition: 0.2s;
+  border-radius: 999px;
+}
+
+html[data-sofia-theme="escuro"] #sofia-config-root .cfg-slider {
+  background-color: #2B4562;
+}
+
+#sofia-config-root .cfg-slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: #FFFFFF;
+  transition: 0.2s;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.24);
+}
+
+#sofia-config-root .cfg-switch input:checked + .cfg-slider {
+  background-color: var(--sofia-blue);
+}
+
+#sofia-config-root .cfg-switch input:checked + .cfg-slider:before {
+  transform: translateX(20px);
+}
+
+/* Tabelas de Histórico Pessoal (Colaborador) e Auditoria Global (Admin) */
+#sofia-config-root .cfg-audit-wrap {
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  overflow-x: auto;
+  margin-top: 12px;
+}
+
+#sofia-config-root .cfg-audit-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+#sofia-config-root .cfg-audit-tbl th {
+  text-align: left;
+  padding: 9px 12px;
+  background: var(--bg-page);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+#sofia-config-root .cfg-audit-tbl td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--text-main);
+  vertical-align: middle;
+}
+
+#sofia-config-root .cfg-audit-tbl tbody tr:last-child td {
+  border-bottom: none;
+}
+
+#sofia-config-root .cfg-acao-chip {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  background: rgba(2, 148, 219, 0.12);
+  color: var(--sofia-navy);
+}
+
+/* Callouts e Banner LGPD */
+#sofia-config-root .cfg-gov-banner {
+  margin-top: 14px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: rgba(2, 148, 219, 0.06);
+  border-left: 4px solid var(--sofia-blue);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--text-sub);
+  line-height: 1.45;
+}
+
+#sofia-config-root .cfg-gov-banner svg {
+  color: var(--sofia-blue);
+  margin-top: 2px;
+}
+
+#sofia-config-root .cfg-colab-request-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: 11px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.26);
+  margin-bottom: 14px;
+}
+
+#sofia-config-root .cfg-colab-request-bar strong {
+  display: block;
+  font-size: 13px;
+  color: var(--text-main);
+}
+
+#sofia-config-root .cfg-colab-request-bar span {
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+/* Botões e Barra de Ações */
+#sofia-config-root .cfg-btn-outline {
+  background: var(--bg-page);
+  border: 1px solid var(--border-soft);
+  color: var(--sofia-navy);
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: inherit;
+  padding: 8px 14px;
+  border-radius: 9px;
+  transition: all 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+}
+
+#sofia-config-root .cfg-btn-outline:hover {
+  background: rgba(2, 148, 219, 0.1);
+  border-color: var(--sofia-blue);
+}
+
+#sofia-config-root .cfg-btn-full {
+  width: 100%;
+  justify-content: center;
+}
+
+#sofia-config-root .cfg-btn-primary {
+  background: linear-gradient(135deg, #015685, #0294DB);
+  color: #FFFFFF;
+  border: none;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: inherit;
+  padding: 10px 18px;
+  border-radius: 9px;
+  box-shadow: 0 4px 12px rgba(2, 148, 219, 0.26);
+  transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#sofia-config-root .cfg-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(2, 148, 219, 0.36);
+}
+
+#sofia-config-root .cfg-btn-primary.is-saved {
+  background: linear-gradient(135deg, #0D7A52, #10B981);
+}
+
+#sofia-config-root .cfg-actions-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 14px 20px;
+  box-shadow: 0 4px 14px rgba(1, 86, 133, 0.05);
+}
+
+#sofia-config-root .cfg-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #0D7A52;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.32);
+  padding: 7px 13px;
+  border-radius: 8px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.22s, transform 0.22s;
+  pointer-events: none;
+}
+
+html[data-sofia-theme="escuro"] #sofia-config-root .cfg-toast {
+  color: #6EE7B7;
+}
+
+#sofia-config-root .cfg-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#sofia-config-root .cfg-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Modal (Solicitação de Módulo Colaborador / Inspetor JSON Dev / Confirmação) */
+#sofia-config-root .cfg-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99995;
+  background: rgba(5, 20, 38, 0.56);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+#sofia-config-root .cfg-modal-backdrop.open {
+  display: flex;
+}
+
+#sofia-config-root .cfg-modal {
+  background: var(--card-bg);
+  color: var(--text-main);
+  border: 1px solid var(--border-soft);
+  border-radius: 15px;
+  max-width: 540px;
+  width: 100%;
+  padding: 22px 24px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+}
+
+#sofia-config-root .cfg-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+#sofia-config-root .cfg-modal-head h3 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text-main);
+}
+
+#sofia-config-root .cfg-modal-body {
+  font-size: 13px;
+  color: var(--text-sub);
+  line-height: 1.48;
+  max-height: 62vh;
+  overflow-y: auto;
+}
+
+#sofia-config-root .cfg-modal-foot {
+  margin-top: 18px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+#sofia-config-root .cfg-mod-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 8px 0 14px 0;
+}
+
+#sofia-config-root .cfg-mod-pill {
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-page);
+  color: var(--text-main);
+}
+
+#sofia-config-root .cfg-mod-pill.active-mod {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #0D7A52;
+}
+
+html[data-sofia-theme="escuro"] #sofia-config-root .cfg-mod-pill.active-mod {
+  color: #6EE7B7;
+}
+
+#sofia-config-root .cfg-code-pre {
+  background: #0B1522;
+  color: #CFE6FF;
+  padding: 12px;
+  border-radius: 9px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 11.5px;
+  overflow-x: auto;
+  border: 1px solid #233E5B;
+}
+
+  </style>
+</head>
+<body>
+  <div class="sofia-shell">
+    <header class="sofia-topbar">
+      <div class="sofia-topbar-left">☰ &nbsp;SOFIA-COASIS</div>
+      <div class="sofia-topbar-center">INSTITUIÇÃO</div>
+      <div class="sofia-topbar-right">
+        <label for="sim-rbac-select" style="font-weight:600;font-size:11.5px;">Simular papel (:G_USUARIO_PAPEL):</label>
+        <select id="sim-rbac-select" class="rbac-select">
+          <option value="COLABORADOR">Colaborador (Operacional)</option>
+          <option value="CHEFE_SERVICO">Chefe de Serviço (Setor + Pág. 91)</option>
+          <option value="COORDENADOR">Coordenador (Governança Admin)</option>
+          <option value="DESENVOLVEDOR" selected>Desenvolvedor (Admin + Engenharia)</option>
+          <option value="EXTERNO_COASIS">Externo COASIS (Consulta)</option>
+        </select>
+      </div>
+    </header>
+    <div class="sofia-body">
+      <aside class="sofia-sidebar">
+        <a class="sofia-nav-item" href="preview_painel_apex.html">📊 Sala de Situação (OPME)</a>
+        <a class="sofia-nav-item" href="preview_meu_perfil_apex.html">👤 Meu Perfil (Página 5)</a>
+        <a class="sofia-nav-item active" href="#">⚙️ Configurações (Página 6)</a>
+      </aside>
+      <div class="sofia-content-col">
+        <div class="t-Body-title" id="t_Body_title">
+          <div class="t-BreadcrumbRegion">
+            <div class="t-BreadcrumbRegion-top">
+              <div class="t-BreadcrumbRegion-buttons t-BreadcrumbRegion-buttons--start"></div>
+              <div class="t-BreadcrumbRegion-body">
+                <h1 class="t-BreadcrumbRegion-titleText">Configurações</h1>
+              </div>
+              <div class="t-BreadcrumbRegion-buttons t-BreadcrumbRegion-buttons--end"></div>
+            </div>
+          </div>
+        </div>
+        <main class="sofia-main">
+          <div id="sofia-config-root"></div>
+        </main>
+      </div>
+    </div>
+  </div>
+  <script>/* ==========================================================================
+   SOFIA-COASIS (App 219 · Oracle APEX 23.2.0) — Motor Global de Preferências
+   Arquivo estático: #APP_FILES#sofia_tema_global.js
+   Sincroniza Institucional Claro, Modo Escuro, Alto Contraste, Escala de Fonte,
+   Régua de Leitura e Modo Reunião em todas as páginas da SOFIA sem flash branco.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  if (window.__SOFIA_TEMA_LOADED && window.SOFIA_TEMA) {
+    window.SOFIA_TEMA.aplicar(window.SOFIA_TEMA.lerPreferencias());
+    return;
+  }
+  window.__SOFIA_TEMA_LOADED = true;
+
+  var KEY_PREFIX = "sofia_prefs_v1_";
+  var KEY_ACTIVE = "sofia_prefs_v1_active";
+  var COOKIE_KEY = "sofia_prefs_v1";
+  var KEY_GLOBAL_BANNER = "sofia_global_banner_v1";
+
+  var DEFAULTS = {
+    tema: "claro", // claro | escuro | contraste
+    escalaFonte: "padrao", // compacta | padrao | ampliada
+    paginaInicial: "inicio",
+    modoReuniao: false,
+    reguaLeitura: true,
+    reduzirMovimento: false,
+    periodoPadrao: "tudo",
+    moedaFormato: "curto",
+    csvFormato: "ptbr",
+    criteriosLocal: "2",
+    alertaOpme: true,
+    alertaProcessos: true,
+    alertaLembretes: true,
+    avisoSessaoMin: "5",
+    atalhosFavoritos: ["Painel de Controle de OPME", "Central de Lembretes"],
+    _updatedAt: 0,
+  };
+
+  function resolverTemaEfetivo(temaEscolhido) {
+    var t = String(temaEscolhido || "claro").toLowerCase();
+    if (t === "escuro" || t === "contraste" || t === "claro") {
+      return t;
+    }
+    return "claro";
+  }
+
+  function mesclarComPadrao(obj) {
+    var res = {};
+    var k;
+    for (k in DEFAULTS) {
+      if (Object.prototype.hasOwnProperty.call(DEFAULTS, k)) {
+        res[k] =
+          obj && obj[k] !== undefined && obj[k] !== null ? obj[k] : DEFAULTS[k];
+      }
+    }
+    res.tema = resolverTemaEfetivo(res.tema);
+    res._updatedAt = Number(res._updatedAt || 0) || 0;
+    if (!Array.isArray(res.atalhosFavoritos)) {
+      res.atalhosFavoritos = DEFAULTS.atalhosFavoritos.slice();
+    }
+    return res;
+  }
+
+  function obterUsuarioAtivoStorage() {
+    try {
+      if (
+        window.__SOFIA_PREFS_PREPAINTED &&
+        window.__SOFIA_PREFS_PREPAINTED.userKey
+      ) {
+        return String(window.__SOFIA_PREFS_PREPAINTED.userKey).toLowerCase();
+      }
+      var navUser = sessionStorage.getItem("sofia_nav_active_user");
+      if (navUser) return String(navUser).toLowerCase();
+    } catch (e) {}
+    return "";
+  }
+
+  function lerCookiePrefs() {
+    try {
+      var partes = String(document.cookie || "").split(";");
+      for (var i = 0; i < partes.length; i++) {
+        var c = partes[i].trim();
+        if (c.indexOf(COOKIE_KEY + "=") === 0) {
+          var raw = decodeURIComponent(c.slice(COOKIE_KEY.length + 1));
+          return JSON.parse(raw);
+        }
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function gravarCookiePrefs(limpo) {
+    try {
+      // Cookie enxuto com campos visuais globais para caber folgado no limite de 4KB
+      var resumo = {
+        tema: limpo.tema,
+        escalaFonte: limpo.escalaFonte,
+        modoReuniao: !!limpo.modoReuniao,
+        reguaLeitura: !!limpo.reguaLeitura,
+        reduzirMovimento: !!limpo.reduzirMovimento,
+        _updatedAt: limpo._updatedAt || 0,
+      };
+      document.cookie =
+        COOKIE_KEY +
+        "=" +
+        encodeURIComponent(JSON.stringify(resumo)) +
+        "; path=/; max-age=31536000; SameSite=Lax";
+    } catch (e) {}
+  }
+
+  function lerWindowNamePrefs() {
+    try {
+      var wn = String(window.name || "");
+      if (!wn || wn.charAt(0) !== "{") return null;
+      var parsed = JSON.parse(wn);
+      if (parsed && parsed.__sofiaPrefs) {
+        return parsed.__sofiaPrefs;
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function gravarWindowNamePrefs(limpo) {
+    try {
+      var wn = String(window.name || "");
+      var container = {};
+      if (wn && wn.charAt(0) === "{") {
+        try {
+          var existente = JSON.parse(wn);
+          if (existente && typeof existente === "object") {
+            container = existente;
+          }
+        } catch (eIn) {}
+      } else if (wn) {
+        // Nao sobrescreve window.name se o APEX / popup definiu nome proprio
+        return;
+      }
+      container.__sofiaPrefs = limpo;
+      window.name = JSON.stringify(container);
+    } catch (e) {}
+  }
+
+  function lerCacheCliente(identificadorOpcional) {
+    var candidatos = [];
+    var idKey = String(
+      identificadorOpcional || obterUsuarioAtivoStorage() || ""
+    )
+      .trim()
+      .toLowerCase();
+
+    try {
+      if (idKey) {
+        var rUser = localStorage.getItem(KEY_PREFIX + idKey);
+        if (rUser) candidatos.push(JSON.parse(rUser));
+      }
+    } catch (e1) {}
+
+    try {
+      var rAct = localStorage.getItem(KEY_ACTIVE);
+      if (rAct) candidatos.push(JSON.parse(rAct));
+    } catch (e2) {}
+
+    try {
+      var rSess = sessionStorage.getItem(KEY_ACTIVE);
+      if (rSess) candidatos.push(JSON.parse(rSess));
+    } catch (e3) {}
+
+    var rWn = lerWindowNamePrefs();
+    if (rWn) candidatos.push(rWn);
+
+    var rCk = lerCookiePrefs();
+    if (rCk) candidatos.push(rCk);
+
+    if (!candidatos.length) return null;
+
+    var melhor = candidatos[0];
+    var melhorTs = Number((melhor && melhor._updatedAt) || 0);
+    for (var i = 1; i < candidatos.length; i++) {
+      var ts = Number((candidatos[i] && candidatos[i]._updatedAt) || 0);
+      if (ts > melhorTs) {
+        melhor = candidatos[i];
+        melhorTs = ts;
+      }
+    }
+    return melhor;
+  }
+
+  function lerPreferencias(identificadorOpcional) {
+    var localCand = lerCacheCliente(identificadorOpcional);
+    var prepaint =
+      window.__SOFIA_PREFS_PREPAINTED && window.__SOFIA_PREFS_PREPAINTED.prefs
+        ? window.__SOFIA_PREFS_PREPAINTED
+        : null;
+
+    if (window.__SOFIA_PREFS_CURRENT) {
+      return mesclarComPadrao(window.__SOFIA_PREFS_CURRENT);
+    }
+
+    if (prepaint && prepaint.dbSaved) {
+      var dbPrefs = mesclarComPadrao(prepaint.prefs);
+      if (localCand) {
+        var locPrefs = mesclarComPadrao(localCand);
+        // Se o cache do navegador tem alteracao mais recente que o banco, preserva o navegador
+        if ((locPrefs._updatedAt || 0) > (dbPrefs._updatedAt || 0)) {
+          return locPrefs;
+        }
+      }
+      return dbPrefs;
+    }
+
+    if (localCand) {
+      return mesclarComPadrao(localCand);
+    }
+
+    if (prepaint && prepaint.prefs) {
+      return mesclarComPadrao(prepaint.prefs);
+    }
+
+    return mesclarComPadrao(null);
+  }
+
+  function salvarCacheLocal(prefs, identificadorUsuario, manterTimestamp) {
+    var entrada = prefs || {};
+    if (!manterTimestamp) {
+      entrada._updatedAt = Date.now();
+    } else if (!entrada._updatedAt) {
+      entrada._updatedAt = Date.now();
+    }
+    var limpo = mesclarComPadrao(entrada);
+    window.__SOFIA_PREFS_CURRENT = limpo;
+
+    var json = JSON.stringify(limpo);
+    var idKey = String(
+      identificadorUsuario || obterUsuarioAtivoStorage() || ""
+    )
+      .trim()
+      .toLowerCase();
+
+    try {
+      localStorage.setItem(KEY_ACTIVE, json);
+      if (idKey) {
+        localStorage.setItem(KEY_PREFIX + idKey, json);
+      }
+    } catch (eLs) {}
+
+    try {
+      sessionStorage.setItem(KEY_ACTIVE, json);
+      if (idKey) {
+        sessionStorage.setItem("sofia_nav_active_user", idKey);
+      }
+    } catch (eSs) {}
+
+    gravarCookiePrefs(limpo);
+    gravarWindowNamePrefs(limpo);
+    return limpo;
+  }
+
+  function atualizarGraficosPlotlyNoTema(temaEfetivo) {
+    if (!window.Plotly || typeof window.Plotly.relayout !== "function") return;
+    var plots = document.querySelectorAll(".co-plot.js-plotly-plot");
+    if (!plots || !plots.length) return;
+
+    var isDark = temaEfetivo === "escuro";
+    var isContrast = temaEfetivo === "contraste";
+    var corTexto = isDark ? "#E8F1FA" : isContrast ? "#000000" : "#07223B";
+    var corGrade = isDark
+      ? "rgba(125, 185, 235, 0.14)"
+      : isContrast
+      ? "rgba(7, 34, 59, 0.24)"
+      : "rgba(1, 86, 133, 0.11)";
+
+    for (var i = 0; i < plots.length; i++) {
+      try {
+        window.Plotly.relayout(plots[i], {
+          "font.color": corTexto,
+          "xaxis.gridcolor": corGrade,
+          "yaxis.gridcolor": corGrade,
+        });
+      } catch (e) {}
+    }
+  }
+
+  function sincronizarSeloModoReuniao(ativo) {
+    if (!document.body) return;
+    var pill = document.getElementById("sofia-reuniao-pill");
+    if (!ativo) {
+      if (pill && pill.parentNode) pill.parentNode.removeChild(pill);
+      return;
+    }
+    if (!pill) {
+      pill = document.createElement("div");
+      pill.id = "sofia-reuniao-pill";
+      pill.className = "sofia-reuniao-pill";
+      pill.innerHTML =
+        "<span>👁️ Modo Reunião ativo (guias protegidas)</span>" +
+        '<button type="button" id="btn-sair-modo-reuniao">Desativar</button>';
+      document.body.appendChild(pill);
+
+      var btn = document.getElementById("btn-sair-modo-reuniao");
+      if (btn) {
+        btn.addEventListener("click", function () {
+          window.__SOFIA_PREFS_CURRENT = null;
+          var atual = lerPreferencias();
+          atual.modoReuniao = false;
+          salvarCacheLocal(atual);
+          aplicar(atual);
+          var chkReuniao = document.getElementById("cfg-reuniao-chk");
+          if (chkReuniao) {
+            chkReuniao.checked = false;
+            chkReuniao.dispatchEvent(new Event("change"));
+          }
+        });
+      }
+    }
+  }
+
+  function renderizarBannerGlobal(bannerObj) {
+    if (!document.body) return;
+    var existente = document.getElementById("sofia-global-banner");
+    if (
+      !bannerObj ||
+      !bannerObj.ativo ||
+      !String(bannerObj.texto || "").trim()
+    ) {
+      if (existente && existente.parentNode) {
+        existente.parentNode.removeChild(existente);
+      }
+      return;
+    }
+
+    var texto = String(bannerObj.texto).trim();
+    var hashDisp = "sofia_banner_dismiss_" + texto.slice(0, 40);
+    try {
+      if (sessionStorage.getItem(hashDisp) === "1") return;
+    } catch (e) {}
+
+    var tipo = bannerObj.tipo || "info";
+    if (!existente) {
+      existente = document.createElement("div");
+      existente.id = "sofia-global-banner";
+      var alvo =
+        document.querySelector(".t-Body-main") ||
+        document.querySelector(".sofia-main") ||
+        document.querySelector(".sim-wrap") ||
+        document.body;
+      if (alvo && alvo.firstChild) {
+        alvo.insertBefore(existente, alvo.firstChild);
+      } else if (alvo) {
+        alvo.appendChild(existente);
+      }
+    }
+
+    existente.className = "sofia-global-banner " + tipo;
+    existente.innerHTML =
+      "<span>📢 " +
+      texto
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;") +
+      "</span>" +
+      '<button type="button" class="sofia-global-banner-close" title="Ocultar nesta sessão">✕</button>';
+
+    var btnClose = existente.querySelector(".sofia-global-banner-close");
+    if (btnClose) {
+      btnClose.onclick = function () {
+        try {
+          sessionStorage.setItem(hashDisp, "1");
+        } catch (e) {}
+        if (existente.parentNode) existente.parentNode.removeChild(existente);
+      };
+    }
+  }
+
+  function salvarBannerGlobalCache(bannerObj) {
+    try {
+      if (bannerObj) {
+        localStorage.setItem(KEY_GLOBAL_BANNER, JSON.stringify(bannerObj));
+      }
+    } catch (e) {}
+    renderizarBannerGlobal(bannerObj);
+  }
+
+  function detectarSalaSituacao() {
+    try {
+      if (
+        document.querySelector(
+          'link[href*="sala_situacao"], link[href*="sofia_sds"], #coasis-opme-root, [class*="page-sofia-sds"], [class*="sofia-sds"], [id*="sofia-sds"], [class*="sala-situacao"]'
+        )
+      ) {
+        return true;
+      }
+      if (
+        document.body &&
+        /page-sofia-sds|sofia-sds|sala-situacao/i.test(
+          document.body.className || ""
+        )
+      ) {
+        return true;
+      }
+      if (/sala\s+de\s+situa/i.test(String(document.title || ""))) {
+        return true;
+      }
+      var styles = document.querySelectorAll("style");
+      for (var i = 0; i < styles.length; i++) {
+        if (styles[i].id === "sofia-nav-avatar-inline-css") continue;
+        var cssTxt = String(styles[i].textContent || "");
+        if (
+          /sofia-sds|sala[_-]situacao|fundo_sofia/i.test(cssTxt) ||
+          /(body|\.t-PageBody|#t_PageBody|#wwvFlowForm)[^{]*\{[^}]*url\s*\(/i.test(
+            cssTxt
+          )
+        ) {
+          return true;
+        }
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function parseRgb(cor) {
+    if (!cor) return null;
+    var m = String(cor).match(
+      /rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([0-9.]+))?/i
+    );
+    if (!m) return null;
+    return [
+      Number(m[1]),
+      Number(m[2]),
+      Number(m[3]),
+      m[4] !== undefined ? Number(m[4]) : 1,
+    ];
+  }
+
+  function temTextoDireto(el) {
+    for (var i = 0; i < el.childNodes.length; i++) {
+      if (
+        el.childNodes[i].nodeType === 3 &&
+        String(el.childNodes[i].nodeValue || "").trim().length > 0
+      ) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function emFundoClaroAncestral(el, limite) {
+    var cur = el;
+    while (cur && cur !== limite && cur !== document.body) {
+      if (cur.getAttribute && cur.getAttribute("data-sofia-hero-logo") === "1") {
+        return true;
+      }
+      if (
+        cur.getAttribute &&
+        (cur.getAttribute("data-sofia-surface") === "card" ||
+          cur.getAttribute("data-sofia-surface") === "hero")
+      ) {
+        return false;
+      }
+      var cs = window.getComputedStyle(cur);
+      var bg = parseRgb(cs.backgroundColor);
+      if (bg && bg[3] > 0.55) {
+        var lum = (bg[0] * 299 + bg[1] * 587 + bg[2] * 114) / 1000;
+        return lum > 175;
+      }
+      cur = cur.parentElement;
+    }
+    return false;
+  }
+
+  function normalizarRodapeGlobal() {
+    try {
+      var vers = document.querySelectorAll(".t-Footer-version");
+      for (var i = 0; i < vers.length; i++) {
+        var txt = String(vers[i].textContent || "").trim();
+        if (!txt || /^release\s*1\.0$/i.test(txt) || txt === "1.0") {
+          vers[i].textContent = "Release 1.0";
+        }
+      }
+    } catch (e) {}
+  }
+
+  function marcarSuperficiesDinamicas(temaEfetivo) {
+    if (!document.body || typeof window.getComputedStyle !== "function") return;
+    normalizarRodapeGlobal();
+
+    if (document.documentElement.getAttribute("data-sofia-sds") === "1") {
+      return;
+    }
+
+    var area =
+      document.querySelector(".t-Body-contentInner") ||
+      document.querySelector(".t-Body-content");
+    if (!area) return;
+
+    function ignorar(el) {
+      return !!(
+        !el ||
+        (el.closest &&
+          el.closest(
+            "#sofia-config-root, #sofia-meu-perfil-root, #coasis-opme-root, .sofia-reminders-list, .sofia-reminders-header, .sofia-reminders-empty, header#t_Header, .t-Footer, .a-IRR-container, .t-DialogRegion"
+          ))
+      );
+    }
+
+    // 1. Detecta Hero e Cards brancos customizados (ex.: Página Inicial SOFIA)
+    var blocos = area.querySelectorAll("section, article, a, div");
+    for (var i = 0; i < blocos.length; i++) {
+      var el = blocos[i];
+      if (ignorar(el) || el.hasAttribute("data-sofia-surface")) continue;
+      var cls = String(el.className || "");
+      if (
+        /\b(t-Region|t-Region-body|t-Region-bodyWrap|t-Body-contentInner|t-Form-fieldContainer|t-Form-inputContainer|a-FileDrop|container|row)\b/.test(
+          cls
+        )
+      ) {
+        continue;
+      }
+
+      var rect = el.getBoundingClientRect();
+      if (!rect || rect.width < 160 || rect.height < 64) continue;
+
+      if (el.closest && el.closest('[data-sofia-surface="hero"]')) {
+        if (
+          el.querySelector("img") &&
+          !el.querySelector("h1, h2, p") &&
+          rect.width <= 360
+        ) {
+          el.setAttribute("data-sofia-hero-logo", "1");
+        }
+        continue;
+      }
+
+      var cs = window.getComputedStyle(el);
+      var rad = parseFloat(cs.borderRadius) || 0;
+      if (rad < 8) continue;
+
+      var bg = parseRgb(cs.backgroundColor);
+      var temBgClaro =
+        bg && bg[3] > 0.45 && bg[0] > 220 && bg[1] > 228 && bg[2] > 234;
+      var bgImg = String(cs.backgroundImage || "none");
+      var temGradClaro =
+        bgImg.indexOf("gradient") !== -1 &&
+        /rgba?\(\s*2[2-5]\d\s*,\s*2[3-5]\d\s*,\s*2[3-5]\d|#fff|#f[8-9a-f]/i.test(
+          bgImg
+        );
+
+      if (!temBgClaro && !temGradClaro) continue;
+
+      var ehHero =
+        rect.width >= 500 &&
+        !!(
+          el.querySelector("h1") ||
+          (el.querySelector("img") &&
+            /SOFIA-COASIS/i.test(String(el.textContent || "")))
+        );
+
+      if (ehHero) {
+        el.setAttribute("data-sofia-surface", "hero");
+        var h1 = el.querySelector("h1, h2");
+        if (h1 && h1.parentElement) {
+          var filhos = h1.parentElement.children;
+          for (var f = 0; f < filhos.length; f++) {
+            if (filhos[f] === h1) break;
+            var tEyebrow = String(filhos[f].textContent || "").trim();
+            if (tEyebrow.length > 0 && tEyebrow.length <= 45) {
+              filhos[f].setAttribute("data-sofia-hero-eyebrow", "1");
+            }
+          }
+        }
+        var imgs = el.querySelectorAll("img");
+        for (var im = 0; im < imgs.length; im++) {
+          var boxLogo = imgs[im].parentElement;
+          if (
+            boxLogo &&
+            boxLogo !== el &&
+            !boxLogo.querySelector("h1, h2, p")
+          ) {
+            boxLogo.setAttribute("data-sofia-hero-logo", "1");
+          }
+        }
+      } else if (
+        (rect.width <= 680 || rect.height <= 200) &&
+        rect.height <= 420 &&
+        !el.closest('[data-sofia-surface="card"]')
+      ) {
+        el.setAttribute("data-sofia-surface", "card");
+        if (
+          temGradClaro &&
+          String(cs.backgroundRepeat || "").indexOf("no-repeat") === -1
+        ) {
+          el.setAttribute("data-sofia-bg-grad", "1");
+        }
+        var subEls = el.querySelectorAll("h2, h3, h4, strong, span, small, p, div");
+        for (var s = 0; s < subEls.length; s++) {
+          var sub = subEls[s];
+          var sTxt = String(sub.textContent || "").trim();
+          if (!sTxt) continue;
+          var sCls = String(sub.className || "");
+          var sCs = window.getComputedStyle(sub);
+
+          // 1º: Badges / Tags curtas (ex.: MVP)
+          if (temTextoDireto(sub) && sTxt.length >= 2 && sTxt.length <= 16) {
+            var sRect = sub.getBoundingClientRect();
+            if (
+              sRect.height > 0 &&
+              sRect.height <= 32 &&
+              sRect.width <= 120 &&
+              (parseFloat(sCs.borderRadius) || 0) >= 4
+            ) {
+              var sTc = parseRgb(sCs.color);
+              var sBc = parseRgb(sCs.backgroundColor);
+              if (
+                (sTc && sTc[0] > sTc[2] + 25) ||
+                (sBc && sBc[3] > 0.05 && sBc[0] > sBc[2] + 15)
+              ) {
+                sub.setAttribute("data-sofia-badge", "coral");
+                continue;
+              } else if (sBc && sBc[3] > 0.05) {
+                sub.setAttribute("data-sofia-badge", "blue");
+                continue;
+              }
+            }
+          }
+
+          // 2º: Título e descrição do card
+          if (
+            (/^(H2|H3|H4|STRONG)$/.test(sub.tagName) ||
+              /title|titulo|heading/i.test(sCls) ||
+              (temTextoDireto(sub) &&
+                (parseFloat(sCs.fontWeight) || 400) >= 600 &&
+                sTxt.length > 3)) &&
+            sTxt.length <= 65
+          ) {
+            sub.setAttribute("data-sofia-card-title", "1");
+          } else if (
+            sub.tagName === "P" ||
+            /desc|resumo|sub/i.test(sCls) ||
+            (temTextoDireto(sub) && sTxt.length > 45)
+          ) {
+            sub.setAttribute("data-sofia-card-desc", "1");
+          }
+        }
+      }
+    }
+
+    // 2. Corrige palavras pretas / azul-escuro sobre fundo escuro (ex.: Solicitação de Tecnologia e títulos)
+    if (temaEfetivo !== "escuro") return;
+
+    var textos = area.querySelectorAll(
+      "h1, h2, h3, h4, a, button, label, span, p, div, li"
+    );
+    for (var t = 0; t < textos.length; t++) {
+      var node = textos[t];
+      if (ignorar(node) || node.hasAttribute("data-sofia-dark-fix")) continue;
+      if (!temTextoDireto(node)) continue;
+      if (emFundoClaroAncestral(node, area)) continue;
+
+      var nCs = window.getComputedStyle(node);
+      var tc = parseRgb(nCs.color);
+      if (!tc) continue;
+      var lum = (tc[0] * 299 + tc[1] * 587 + tc[2] * 114) / 1000;
+      if (lum < 88) {
+        var ehTituloAzul =
+          tc[2] > tc[0] + 35 &&
+          (/^H[1-4]$/.test(node.tagName) ||
+            ((parseFloat(nCs.fontWeight) || 400) >= 600 &&
+              (parseFloat(nCs.fontSize) || 14) >= 15.5));
+        node.setAttribute(
+          "data-sofia-dark-fix",
+          ehTituloAzul ? "heading" : "muted"
+        );
+      }
+    }
+  }
+
+  function aplicar(prefsEntrada) {
+    var p = mesclarComPadrao(prefsEntrada || lerPreferencias());
+    window.__SOFIA_PREFS_CURRENT = p;
+
+    var rootHtml = document.documentElement;
+    var temaEfetivo = resolverTemaEfetivo(p.tema);
+
+    if (detectarSalaSituacao()) {
+      rootHtml.setAttribute("data-sofia-sds", "1");
+    } else {
+      rootHtml.removeAttribute("data-sofia-sds");
+    }
+
+    rootHtml.setAttribute("data-sofia-theme-choice", temaEfetivo);
+    rootHtml.setAttribute("data-sofia-theme", temaEfetivo);
+    rootHtml.setAttribute("data-sofia-font", p.escalaFonte || "padrao");
+    rootHtml.setAttribute("data-sofia-regua", p.reguaLeitura ? "1" : "0");
+    rootHtml.setAttribute(
+      "data-sofia-motion",
+      p.reduzirMovimento ? "reduzido" : "normal"
+    );
+    rootHtml.setAttribute("data-sofia-reuniao", p.modoReuniao ? "1" : "0");
+
+    if (document.body) {
+      sincronizarSeloModoReuniao(!!p.modoReuniao);
+      atualizarGraficosPlotlyNoTema(temaEfetivo);
+      marcarSuperficiesDinamicas(temaEfetivo);
+    }
+
+    return temaEfetivo;
+  }
+
+  // Sincroniza abas abertas e navegação Voltar/Avançar (bfcache)
+  window.addEventListener("storage", function (ev) {
+    if (!ev || !ev.key || ev.key.indexOf("sofia_prefs_v1") === 0) {
+      window.__SOFIA_PREFS_CURRENT = null;
+      aplicar(lerPreferencias());
+    }
+  });
+
+  window.addEventListener("pageshow", function () {
+    window.__SOFIA_PREFS_CURRENT = null;
+    aplicar(lerPreferencias());
+  });
+
+  window.SOFIA_TEMA = {
+    DEFAULTS: DEFAULTS,
+    lerPreferencias: lerPreferencias,
+    lerCacheCliente: lerCacheCliente,
+    salvarCacheLocal: salvarCacheLocal,
+    resolverTemaEfetivo: resolverTemaEfetivo,
+    aplicar: aplicar,
+    salvarBannerGlobalCache: salvarBannerGlobalCache,
+    renderizarBannerGlobal: renderizarBannerGlobal,
+  };
+
+  // Aplicação imediata antes da pintura (Zero Flash)
+  aplicar(lerPreferencias());
+
+  function aoCarregarDom() {
+    window.__SOFIA_PREFS_CURRENT = null;
+    var pFinal = lerPreferencias();
+    var temaAtivo = aplicar(pFinal);
+    // Reavalia após renderização de componentes assíncronos do APEX (ex.: a-filedrop, abas RDS)
+    if (window.jQuery) {
+      window.jQuery(document).on("apexreadyend", function () {
+        marcarSuperficiesDinamicas(
+          document.documentElement.getAttribute("data-sofia-theme") || temaAtivo
+        );
+      });
+    }
+    document.addEventListener("click", function (ev) {
+      var t = ev && ev.target;
+      if (
+        t &&
+        t.closest &&
+        t.closest('.apex-rds, .t-Tabs, .t-NavTabs, [role="tablist"], .t-Region-body a, .t-Region-body button')
+      ) {
+        setTimeout(function () {
+          var th = document.documentElement.getAttribute("data-sofia-theme") || "claro";
+          if (th === "escuro") {
+            var fixados = document.querySelectorAll('[data-sofia-dark-fix="muted"]');
+            for (var k = 0; k < fixados.length; k++) {
+              fixados[k].removeAttribute("data-sofia-dark-fix");
+            }
+          }
+          marcarSuperficiesDinamicas(th);
+        }, 60);
+      }
+    });
+    // Se veio do servidor e ainda não estava no cache local, sincroniza sem alterar _updatedAt
+    if (
+      window.__SOFIA_PREFS_PREPAINTED &&
+      window.__SOFIA_PREFS_PREPAINTED.dbSaved
+    ) {
+      salvarCacheLocal(
+        pFinal,
+        window.__SOFIA_PREFS_PREPAINTED.userKey,
+        true
+      );
+    }
+    try {
+      var bRaw =
+        window.__SOFIA_BANNER_PREPAINTED ||
+        JSON.parse(localStorage.getItem(KEY_GLOBAL_BANNER) || "null");
+      if (bRaw) renderizarBannerGlobal(bRaw);
+    } catch (eB) {}
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", aoCarregarDom);
+  } else {
+    aoCarregarDom();
+  }
+})();
+</script>
+  <script>
+    (function() {
+      var BASE_GLOBAL = {
+        criteriosPadrao: "2",
+        travarCriteriosColab: true,
+        bannerAtivo: false,
+        bannerTipo: "info",
+        bannerTexto: "Base oficial de OPME atualizada (jan/2024 a nov/2026) na Sala de Situação.",
+        cacheVersao: "1",
+        fonteDados: "AUTO",
+        toleranciaK: "1.10",
+        telemetriaAjax: true
+      };
+      var MOCKS = {
+        COLABORADOR: {
+          ok: true, usuarioId: 42, nome: "Servidor Colaborador", cracha: "Colaborador",
+          login: "colaborador@exemplo.com", email: "colaborador@exemplo.com",
+          papelCodigo: "COLABORADOR", papelNome: "Colaborador", isAdmin: false, isDev: false, gerenciaAcessos: false,
+          lembretesNovos: 2, qtdSolicitacoesPendentes: 0,
+          urls: { inicio: "#", meuPerfil: "preview_meu_perfil_apex.html", painelOpme: "preview_painel_apex.html", lembretes: "#", solicitarAcesso: "#" },
+          modulosAutorizados: ["Sala de Situação COASIS", "Segunda Instância"],
+          modulosDisponiveisSolicitar: ["Biblioteca Virtual COASIS", "Solicitação de Tecnologia"],
+          recursosAutorizados: ["Segunda Instância — Guias de 2ª Instância", "Segunda Instância — Processos CORA"],
+          configGlobal: BASE_GLOBAL,
+          meuHistorico: [
+            { acao: "ATUALIZAR_PERFIL", entidade: "SOFIA_USUARIOS", detalhes: "Atualização de ramal e foto no Meu Perfil.", quando: "02/12/2026 15:40" },
+            { acao: "ACESSO_APROVADO", entidade: "SOFIA_USUARIO_MODULOS", detalhes: "Liberação do módulo Sala de Situação COASIS.", quando: "28/11/2026 10:15" }
+          ]
+        },
+        CHEFE_SERVICO: {
+          ok: true, usuarioId: 43, nome: "Chefe de Serviço COASIS", cracha: "Chefia",
+          login: "chefia@exemplo.com", email: "chefia@exemplo.com",
+          papelCodigo: "CHEFE_SERVICO", papelNome: "Chefe de Serviço", isAdmin: false, isDev: false, gerenciaAcessos: true,
+          lembretesNovos: 1, qtdSolicitacoesPendentes: 3,
+          urls: { inicio: "#", meuPerfil: "preview_meu_perfil_apex.html", painelOpme: "preview_painel_apex.html", lembretes: "#", solicitarAcesso: "#", centralAcessos: "#" },
+          modulosAutorizados: ["Sala de Situação COASIS", "Segunda Instância", "Solicitação de Tecnologia"],
+          modulosDisponiveisSolicitar: ["Biblioteca Virtual COASIS"],
+          recursosAutorizados: ["Segunda Instância — Guias de 2ª Instância", "Solicitação de Tecnologia — Pareceres"],
+          configGlobal: BASE_GLOBAL,
+          meuHistorico: [
+            { acao: "APROVAR_SOLICITACAO", entidade: "SOFIA_SOLICITACOES_ACESSO", detalhes: "Análise de acesso de colaborador externo.", quando: "02/12/2026 17:10" }
+          ]
+        },
+        COORDENADOR: {
+          ok: true, usuarioId: 44, nome: "Coordenador COASIS", cracha: "Coordenação",
+          login: "coordenacao@exemplo.com", email: "coordenacao@exemplo.com",
+          papelCodigo: "COORDENADOR", papelNome: "Coordenador", isAdmin: true, isDev: false, gerenciaAcessos: true,
+          lembretesNovos: 0, qtdSolicitacoesPendentes: 3,
+          urls: { inicio: "#", meuPerfil: "preview_meu_perfil_apex.html", painelOpme: "preview_painel_apex.html", lembretes: "#", centralAcessos: "#", gestaoPermissoes: "#" },
+          modulosAutorizados: ["Sala de Situação COASIS", "Biblioteca Virtual COASIS", "Solicitação de Tecnologia", "Segunda Instância", "Configurações"],
+          modulosDisponiveisSolicitar: [],
+          recursosAutorizados: ["Segunda Instância — Processos CORA", "Gestão de Permissões (Pág. 93)"],
+          configGlobal: BASE_GLOBAL,
+          diagnostico: { pkgOpmeStatus: "ONLINE", tabelaOpmeAtiva: "TABELA_ORIGEM_EXEMPLO", opmeTotalItens: 27246, opmeTotalGuias: 6322, usuariosAtivos: 28 },
+          meuHistorico: [
+            { acao: "ATUALIZAR_CONFIG_GLOBAL", entidade: "SOFIA_CONFIG_SISTEMA", detalhes: "Padronização de ≥ 2 critérios na triagem OPME.", quando: "02/12/2026 18:05" }
+          ],
+          auditoriaGlobal: [
+            { ator: "Demo", acao: "ATUALIZAR_PERFIL", detalhes: "Foto e crachá sincronizados na Página 5.", quando: "02/12/2026 21:50" },
+            { ator: "Coordenação", acao: "CONCEDER_MODULO", detalhes: "Acesso liberado para Sala de Situação COASIS.", quando: "02/12/2026 16:22" },
+            { ator: "Demo", acao: "INVALIDAR_CACHE_GLOBAL", detalhes: "Recarga de base OPME V2 (N itens).", quando: "01/12/2026 21:45" }
+          ]
+        },
+        DESENVOLVEDOR: {
+          ok: true, usuarioId: 41, nome: "Usuário Demo", cracha: "Demo",
+          login: "usuario.demo@exemplo.com", email: "usuario.demo@exemplo.com",
+          papelCodigo: "DESENVOLVEDOR", papelNome: "Desenvolvedor", isAdmin: true, isDev: true, gerenciaAcessos: true,
+          lembretesNovos: 1, qtdSolicitacoesPendentes: 2,
+          urls: { inicio: "#", meuPerfil: "preview_meu_perfil_apex.html", painelOpme: "preview_painel_apex.html", lembretes: "#", centralAcessos: "#", gestaoPermissoes: "#" },
+          modulosAutorizados: ["Sala de Situação COASIS", "Biblioteca Virtual COASIS", "Solicitação de Tecnologia", "Segunda Instância", "Configurações"],
+          modulosDisponiveisSolicitar: [],
+          recursosAutorizados: ["Segunda Instância — Guias de 2ª Instância", "Segunda Instância — Processos CORA", "Gestão de Permissões (Pág. 93)"],
+          configGlobal: BASE_GLOBAL,
+          diagnostico: { pkgOpmeStatus: "ONLINE", tabelaOpmeAtiva: "TABELA_ORIGEM_EXEMPLO", opmeTotalItens: 27246, opmeTotalGuias: 6322, usuariosAtivos: 28 },
+          meuHistorico: [
+            { acao: "ATUALIZAR_PREFERENCIAS", entidade: "SOFIA_USUARIOS", detalhes: "Configuração de aparência do navegador.", quando: "03/12/2026 09:15" },
+            { acao: "ATUALIZAR_PERFIL", entidade: "SOFIA_USUARIOS", detalhes: "Cadastro atualizado na Página 5 - Meu Perfil.", quando: "01/12/2026 21:50" }
+          ],
+          auditoriaGlobal: [
+            { ator: "Demo", acao: "ATUALIZAR_CONFIG_GLOBAL", detalhes: "Fonte OPME AUTO (TABELA_ORIGEM_EXEMPLO).", quando: "03/12/2026 09:10" },
+            { ator: "Coordenação", acao: "CONCEDER_MODULO", detalhes: "Permissão concedida na Página 93.", quando: "02/12/2026 16:22" },
+            { ator: "Chefia", acao: "APROVAR_SOLICITACAO", detalhes: "Solicitação aprovada na Central de Acessos.", quando: "02/12/2026 14:08" }
+          ]
+        },
+        EXTERNO_COASIS: {
+          ok: true, usuarioId: 49, nome: "Consultor Externo", cracha: "Externo",
+          login: "externo@exemplo.com", email: "externo@exemplo.com",
+          papelCodigo: "EXTERNO_COASIS", papelNome: "Externo COASIS", isAdmin: false, isDev: false, gerenciaAcessos: false,
+          lembretesNovos: 0, qtdSolicitacoesPendentes: 0,
+          urls: { inicio: "#", meuPerfil: "preview_meu_perfil_apex.html", painelOpme: "preview_painel_apex.html", lembretes: "#", solicitarAcesso: "#" },
+          modulosAutorizados: ["Biblioteca Virtual COASIS"],
+          modulosDisponiveisSolicitar: ["Sala de Situação COASIS", "Solicitação de Tecnologia"],
+          recursosAutorizados: ["Biblioteca Virtual — Acervo Técnico"],
+          configGlobal: BASE_GLOBAL,
+          meuHistorico: [
+            { acao: "PRIMEIRO_ACESSO", entidade: "SOFIA_USUARIOS", detalhes: "Credencial externa habilitada via Página 92.", quando: "30/11/2026 11:00" }
+          ]
+        }
+      };
+
+      window.SOFIA_MOCK_CONFIG_DATA = MOCKS.DESENVOLVEDOR;
+      window.addEventListener("DOMContentLoaded", function() {
+        var sel = document.getElementById("sim-rbac-select");
+        sel.addEventListener("change", function() {
+          window.SOFIA_MOCK_CONFIG_DATA = MOCKS[sel.value] || MOCKS.COLABORADOR;
+          window.SOFIA_CONFIGURACOES.init("AJAX_CONFIGURACOES", true);
+        });
+      });
+    })();
+  </script>
+  <script>/* ==========================================================================
+   SOFIA-COASIS (App 219) — Componente JS da Página "Configurações"
+   Arquivo estático: #APP_FILES#sofia_configuracoes.js
+   Inicialização no APEX:
+     window.SOFIA_CONFIGURACOES.init('AJAX_CONFIGURACOES');
+   Diferencia acessos e recursos de Colaborador, Chefe de Serviço, Coordenador
+   e Desenvolvedor, integrando-se ao motor global window.SOFIA_TEMA.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var LIMITE_FAVORITOS = 4;
+  var LIMITE_ATALHOS_VISIVEIS = 4;
+
+  var CATALOGO_ATALHOS_PADRAO = [
+    { nome: "Painel de Controle de OPME", paginaKey: "painelOpme" },
+    { nome: "Central de Lembretes", paginaKey: "lembretes" },
+    { nome: "Meu Perfil Institucional", paginaKey: "meuPerfil" },
+    { nome: "Início SOFIA-COASIS", paginaKey: "inicio" },
+    { nome: "Solicitar Acesso a Módulos", paginaKey: "solicitarAcesso" },
+  ];
+
+  var ICO_SAVE =
+    '<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>';
+  var ICO_SPIN =
+    '<svg class="ico-sm cfg-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.22-8.56"/></svg>';
+  var ICO_CHECK =
+    '<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function nBr(v) {
+    var n = Number(v || 0);
+    return isFinite(n) ? n.toLocaleString("pt-BR") : "0";
+  }
+
+  function dividirEmChunks(str, tam) {
+    var out = [];
+    var s = String(str || "");
+    for (var i = 0; i < s.length; i += tam) {
+      out.push(s.slice(i, i + tam));
+    }
+    return out;
+  }
+
+  function montarTemplateHTML() {
+    return (
+      '<div class="cfg-top-status-row" id="cfg-top-status-row">' +
+      '  <div class="cfg-rbac-pill colab" id="cfg-rbac-pill">' +
+      '    <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' +
+      '    <span id="cfg-rbac-pill-txt">Perfil Ativo: Carregando...</span>' +
+      "  </div>" +
+      "</div>" +
+      '<div class="cfg-grid">' +
+      "  <!-- COLUNA LATERAL -->" +
+      '  <aside class="cfg-side-col">' +
+      '    <div class="cfg-card">' +
+      '      <div class="cfg-nav-head">Categorias de Configuração</div>' +
+      '      <nav class="cfg-nav-list">' +
+      '        <a href="#sec-aparencia" class="cfg-nav-link active">' +
+      '          <span class="cfg-nav-link-left">' +
+      '            <span class="cfg-nav-ico"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>' +
+      "            <span>Aparência & Leitura</span>" +
+      "          </span>" +
+      "        </a>" +
+      '        <a href="#sec-rotina" class="cfg-nav-link">' +
+      '          <span class="cfg-nav-link-left">' +
+      '            <span class="cfg-nav-ico"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>' +
+      '            <span id="nav-lbl-rotina">Minha Rotina & Atalhos</span>' +
+      "          </span>" +
+      '          <span class="cfg-mini-pill colab" id="nav-pill-rotina">Pessoal</span>' +
+      "        </a>" +
+      '        <a href="#sec-alertas" class="cfg-nav-link">' +
+      '          <span class="cfg-nav-link-left">' +
+      '            <span class="cfg-nav-ico"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>' +
+      "            <span>Alertas & Modo Reunião</span>" +
+      "          </span>" +
+      "        </a>" +
+      '        <a href="#sec-governanca-admin" class="cfg-nav-link" id="nav-link-gov-admin" style="display:none">' +
+      '          <span class="cfg-nav-link-left">' +
+      '            <span class="cfg-nav-ico"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg></span>' +
+      "            <span>Governança COASIS</span>" +
+      "          </span>" +
+      '          <span class="cfg-mini-pill">Admin</span>' +
+      "        </a>" +
+      '        <a href="#sec-engenharia-dev" class="cfg-nav-link" id="nav-link-eng-dev" style="display:none">' +
+      '          <span class="cfg-nav-link-left">' +
+      '            <span class="cfg-nav-ico"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>' +
+      "            <span>Engenharia & Banco</span>" +
+      "          </span>" +
+      '          <span class="cfg-mini-pill">Dev</span>' +
+      "        </a>" +
+      "      </nav>" +
+      "    </div>" +
+      "    <!-- CARD LATERAL EXCLUSIVO DO COLABORADOR / OPERACIONAL -->" +
+      '    <div class="cfg-card cfg-side-box colab-box" id="card-espaco-colaborador">' +
+      '      <div class="cfg-side-title">' +
+      '        <span class="cfg-side-title-left">' +
+      '          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' +
+      "          <span>Meu Espaço Operacional</span>" +
+      "        </span>" +
+      '        <span class="cfg-mini-pill colab" id="side-colab-role">Colaborador</span>' +
+      "      </div>" +
+      '      <div class="cfg-kv-list">' +
+      '        <div class="cfg-kv-row"><span class="cfg-kv-label">Módulos liberados</span><span class="cfg-kv-val" id="colab-qtd-modulos">—</span></div>' +
+      '        <div class="cfg-kv-row"><span class="cfg-kv-label">Lembretes novos</span><span class="cfg-kv-val" id="colab-qtd-lembretes">0</span></div>' +
+      '        <div class="cfg-kv-row"><span class="cfg-kv-label">Tema em uso</span><span class="cfg-badge-ok" id="colab-tema-ativo"><span class="cfg-badge-dot"></span> Claro</span></div>' +
+      "      </div>" +
+      '      <div class="cfg-quick-favs">' +
+      '        <div class="cfg-quick-favs-tit">Meus Atalhos Rápidos</div>' +
+      '        <div class="cfg-quick-favs-list" id="side-favs-links"></div>' +
+      "      </div>" +
+      '      <div class="cfg-side-actions">' +
+      '        <button type="button" class="cfg-btn-outline cfg-btn-full" id="btn-abrir-modal-modulo">' +
+      '          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>' +
+      "          <span>Solicitar Novo Módulo</span>" +
+      "        </button>" +
+      '        <a href="#" class="cfg-btn-outline cfg-btn-full" id="btn-chefe-p91" style="display:none">' +
+      '          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>' +
+      '          <span id="lbl-chefe-p91">Analisar Solicitações (Pág. 91)</span>' +
+      "        </a>" +
+      '        <button type="button" class="cfg-btn-outline cfg-btn-full" id="btn-limpar-filtros-locais">' +
+      '          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>' +
+      "          <span>Limpar Meus Filtros Salvos</span>" +
+      "        </button>" +
+      "      </div>" +
+      "    </div>" +
+      "    <!-- CARD LATERAL EXCLUSIVO DO ADMINISTRADOR (COORDENADOR / DEV) -->" +
+      '    <div class="cfg-card cfg-side-box admin-box" id="card-diagnostico-admin" style="display:none">' +
+      '      <div class="cfg-side-title">' +
+      '        <span class="cfg-side-title-left">' +
+      '          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>' +
+      "          <span>Diagnóstico & Governança</span>" +
+      "        </span>" +
+      '        <span class="cfg-mini-pill">Admin</span>' +
+      "      </div>" +
+      '      <div class="cfg-kv-list">' +
+      '        <div class="cfg-kv-row"><span class="cfg-kv-label">Plataforma</span><span class="cfg-kv-val">Oracle APEX 23.2.0</span></div>' +
+      '        <div class="cfg-kv-row"><span class="cfg-kv-label">Pacote OPME</span><span class="cfg-badge-ok"><span class="cfg-badge-dot"></span> <span id="adm-pkg-status">ONLINE</span></span></div>' +
+      '        <div class="cfg-kv-row"><span class="cfg-kv-label">Tabela Ativa</span><span class="cfg-kv-val" id="adm-tab-ativa">TABELA_ORIGEM_EXEMPLO</span></div>' +
+      '        <div class="cfg-kv-row"><span class="cfg-kv-label">Base Carregada</span><span class="cfg-kv-val" id="adm-base-volume">—</span></div>' +
+      '        <div class="cfg-kv-row"><span class="cfg-kv-label">Usuários Ativos</span><span class="cfg-kv-val" id="adm-usr-ativos">—</span></div>' +
+      '        <div class="cfg-kv-row" id="row-telemetria-ms" style="display:none"><span class="cfg-kv-label">Último AJAX PL/SQL</span><span class="cfg-kv-val" id="adm-ajax-ms">— ms</span></div>' +
+      "      </div>" +
+      '      <div class="cfg-side-actions">' +
+      '        <a href="#" class="cfg-btn-outline cfg-btn-full" id="btn-adm-p91">' +
+      '          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>' +
+      '          <span id="lbl-adm-p91">Central de Acessos</span>' +
+      "        </a>" +
+      '        <a href="#" class="cfg-btn-outline cfg-btn-full" id="btn-adm-p93">' +
+      '          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>' +
+      "          <span>Gestão de Permissões (Pág. 93)</span>" +
+      "        </a>" +
+      '        <button type="button" class="cfg-btn-outline cfg-btn-full" id="btn-invalidar-cache-global">' +
+      '          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>' +
+      '          <span id="lbl-cache-global">Invalidar Cache Global (v1)</span>' +
+      "        </button>" +
+      "      </div>" +
+      "    </div>" +
+      "  </aside>" +
+      "  <!-- COLUNA PRINCIPAL -->" +
+      '  <div class="cfg-main-col">' +
+      "    <!-- SEÇÃO 1: APARÊNCIA, MODO ESCURO & LEITURA (TODOS) -->" +
+      '    <section class="cfg-section" id="sec-aparencia">' +
+      '      <div class="cfg-section-head">' +
+      '        <div class="cfg-section-title-group">' +
+      '          <div class="cfg-section-icon"><svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>' +
+      "          <div>" +
+      '            <h3 class="cfg-section-title">Aparência, Modo Escuro & Leitura</h3>' +
+      '            <p class="cfg-section-sub">Clique em um tema para ativar na hora. A escolha acompanha você automaticamente em todas as páginas da SOFIA</p>' +
+      "          </div>" +
+      "        </div>" +
+      "      </div>" +
+      '      <div class="cfg-theme-grid" id="cfg-theme-grid">' +
+      '        <div class="cfg-theme-card selected" data-theme="claro">' +
+      '          <div class="cfg-theme-preview" style="background:#F0F6FC">' +
+      '            <div class="cfg-tp-side" style="background:#054F73"></div>' +
+      '            <div class="cfg-tp-body"><div class="cfg-tp-bar" style="background:#005CA9"></div><div class="cfg-tp-cards"><div class="cfg-tp-c" style="background:#FFF;border:1px solid #D5E4F2"></div><div class="cfg-tp-c" style="background:#FFF;border:1px solid #D5E4F2"></div></div></div>' +
+      "          </div>" +
+      '          <div class="cfg-theme-label"><span>Institucional Claro</span><span class="cfg-radio-dot"></span></div>' +
+      '          <div class="cfg-theme-desc">Paleta oficial azul e branca institucional</div>' +
+      "        </div>" +
+      '        <div class="cfg-theme-card" data-theme="escuro">' +
+      '          <div class="cfg-theme-preview" style="background:#0B1522">' +
+      '            <div class="cfg-tp-side" style="background:#07111C"></div>' +
+      '            <div class="cfg-tp-body"><div class="cfg-tp-bar" style="background:#0294DB"></div><div class="cfg-tp-cards"><div class="cfg-tp-c" style="background:#15283E;border:1px solid #264362"></div><div class="cfg-tp-c" style="background:#15283E;border:1px solid #264362"></div></div></div>' +
+      "          </div>" +
+      '          <div class="cfg-theme-label"><span>Modo Escuro</span><span class="cfg-radio-dot"></span></div>' +
+      '          <div class="cfg-theme-desc">Conforto visual noturno em telas, tabelas e gráficos</div>' +
+      "        </div>" +
+      '        <div class="cfg-theme-card" data-theme="contraste">' +
+      '          <div class="cfg-theme-preview" style="background:#FFFFFF">' +
+      '            <div class="cfg-tp-side" style="background:#000000"></div>' +
+      '            <div class="cfg-tp-body"><div class="cfg-tp-bar" style="background:#003A63"></div><div class="cfg-tp-cards"><div class="cfg-tp-c" style="background:#F4F8FB;border:1.5px solid #000"></div><div class="cfg-tp-c" style="background:#F4F8FB;border:1.5px solid #000"></div></div></div>' +
+      "          </div>" +
+      '          <div class="cfg-theme-label"><span>Alto Contraste</span><span class="cfg-radio-dot"></span></div>' +
+      '          <div class="cfg-theme-desc">Bordas reforçadas para leitura prolongada e projetores</div>' +
+      "        </div>" +
+      "      </div>" +
+      '      <div class="cfg-fields-grid" style="margin-bottom:16px;">' +
+      '        <div class="cfg-field full">' +
+      "          <label>Tamanho da fonte / Escala de leitura</label>" +
+      '          <div class="cfg-seg-group" id="seg-escala">' +
+      '            <button type="button" class="cfg-seg-btn" data-val="compacta">Compacta (94%)</button>' +
+      '            <button type="button" class="cfg-seg-btn active" data-val="padrao">Padrão (100%)</button>' +
+      '            <button type="button" class="cfg-seg-btn" data-val="ampliada">Ampliada (107%)</button>' +
+      "          </div>" +
+      "        </div>" +
+      "      </div>" +
+      '      <div class="cfg-toggle-list">' +
+      '        <div class="cfg-toggle-row">' +
+      '          <div class="cfg-toggle-left">' +
+      '            <div class="cfg-toggle-ico"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></div>' +
+      '            <div class="cfg-toggle-info"><strong>Régua de leitura nas tabelas</strong><span>Destaca a linha inteira com guia azul lateral ao passar o mouse em tabelas extensas</span></div>' +
+      "          </div>" +
+      '          <label class="cfg-switch"><input type="checkbox" id="cfg-regua-chk" checked><span class="cfg-slider"></span></label>' +
+      "        </div>" +
+      '        <div class="cfg-toggle-row">' +
+      '          <div class="cfg-toggle-left">' +
+      '            <div class="cfg-toggle-ico"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>' +
+      '            <div class="cfg-toggle-info"><strong>Modo desempenho (reduzir animações no navegador)</strong><span>Desativa transições suaves para resposta instantânea em acesso remoto ou VDI</span></div>' +
+      "          </div>" +
+      '          <label class="cfg-switch"><input type="checkbox" id="cfg-motion-chk"><span class="cfg-slider"></span></label>' +
+      "        </div>" +
+      "      </div>" +
+      "    </section>" +
+      "    <!-- SEÇÃO 2: MINHA ROTINA DE TRABALHO & ATALHOS (FOCO COLABORADOR / PESSOAL) -->" +
+      '    <section class="cfg-section colab-highlight" id="sec-rotina">' +
+      '      <div class="cfg-section-head">' +
+      '        <div class="cfg-section-title-group">' +
+      '          <div class="cfg-section-icon"><svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>' +
+      "          <div>" +
+      '            <h3 class="cfg-section-title">Minha Rotina Operacional & Preferências de Análise</h3>' +
+      '            <p class="cfg-section-sub">Configure seus atalhos diários e como os indicadores e exportações abrem para o seu usuário</p>' +
+      "          </div>" +
+      "        </div>" +
+      '        <span class="cfg-tag colab">Espaço Individual</span>' +
+      "      </div>" +
+      '      <div class="cfg-field full" style="margin-bottom:16px;">' +
+      "        <label>" +
+      '          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>' +
+      '          <span>Meus atalhos rápidos favoritos (selecione até 4 entre as páginas liberadas para você)</span>' +
+      "        </label>" +
+      '        <div class="cfg-favs-picker" id="cfg-favs-picker"></div>' +
+      '        <span class="cfg-field-hint">Os itens marcados aparecem como botões rápidos no seu card operacional lateral.</span>' +
+      "      </div>" +
+      '      <div class="cfg-fields-grid">' +
+      '        <div class="cfg-field">' +
+      '          <label for="cfg-home">Página inicial preferida ao entrar na SOFIA</label>' +
+      '          <select id="cfg-home" class="cfg-select">' +
+      '            <option value="inicio">Início (Portal Principal SOFIA)</option>' +
+      '            <option value="sala_situacao">Sala de Situação COASIS</option>' +
+      '            <option value="opme">Painel de Controle de OPME (Página 20)</option>' +
+      '            <option value="segunda_instancia">Segunda Instância / Processos CORA</option>' +
+      '            <option value="lembretes">Central de Lembretes (Página 24)</option>' +
+      "          </select>" +
+      "        </div>" +
+      '        <div class="cfg-field">' +
+      '          <label for="cfg-periodo">Recorte temporal padrão nos painéis</label>' +
+      '          <select id="cfg-periodo" class="cfg-select">' +
+      '            <option value="tudo">Todo o histórico disponível na base</option>' +
+      '            <option value="ano">Ano corrente (acumulado do exercício)</option>' +
+      '            <option value="12m">Últimos 12 meses</option>' +
+      '            <option value="90d">Últimos 90 dias</option>' +
+      "          </select>" +
+      "        </div>" +
+      '        <div class="cfg-field">' +
+      '          <label for="cfg-moeda">Exibição de valores nos cartões de KPI</label>' +
+      '          <select id="cfg-moeda" class="cfg-select">' +
+      '            <option value="curto">Executivo abreviado (Ex.: R$ 107,3 mi)</option>' +
+      '            <option value="completo">Valor extenso com centavos (Ex.: R$ 107.312.450,00)</option>' +
+      "          </select>" +
+      "        </div>" +
+      '        <div class="cfg-field">' +
+      '          <label for="cfg-csv">Formato padrão ao baixar planilhas CSV</label>' +
+      '          <select id="cfg-csv" class="cfg-select">' +
+      '            <option value="ptbr">Excel Brasil (Separador ";" + acentuação UTF-8)</option>' +
+      '            <option value="intl">Padrão Internacional (Separador "," + ponto decimal)</option>' +
+      "          </select>" +
+      "        </div>" +
+      '        <div class="cfg-field full" id="field-criterios-local" style="display:none">' +
+      '          <label for="cfg-criterios-local">Sensibilidade da fila "Itens para Revisão"</label>' +
+      '          <select id="cfg-criterios-local" class="cfg-select">' +
+      '            <option value="2">Padrão COASIS: ≥ 2 critérios simultâneos</option>' +
+      '            <option value="1">Ampliado: ≥ 1 critério observado</option>' +
+      '            <option value="3">Estrito: Todos os 3 critérios ativos</option>' +
+      "          </select>" +
+      '          <span class="cfg-field-hint" id="hint-criterios-local">Seguindo padrão institucional definido pela Coordenação COASIS.</span>' +
+      "        </div>" +
+      "      </div>" +
+      "    </section>" +
+      "    <!-- SEÇÃO 3: ALERTAS, LEMBRETES & MODO REUNIÃO (TODOS) -->" +
+      '    <section class="cfg-section" id="sec-alertas">' +
+      '      <div class="cfg-section-head">' +
+      '        <div class="cfg-section-title-group">' +
+      '          <div class="cfg-section-icon"><svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>' +
+      "          <div>" +
+      '            <h3 class="cfg-section-title">Alertas Operacionais & Modo Reunião</h3>' +
+      '            <p class="cfg-section-sub">Controle avisos da plataforma e proteção visual ao projetar sua tela em reuniões</p>' +
+      "          </div>" +
+      "        </div>" +
+      "      </div>" +
+      '      <div class="cfg-toggle-list">' +
+      '        <div class="cfg-toggle-row">' +
+      '          <div class="cfg-toggle-left">' +
+      '            <div class="cfg-toggle-ico"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>' +
+      '            <div class="cfg-toggle-info"><strong>Modo Apresentação / Reunião (ocultar guias ao compartilhar tela)</strong><span>Desfoca automaticamente números de guias e contatos sensíveis até que você passe o mouse sobre eles</span></div>' +
+      "          </div>" +
+      '          <label class="cfg-switch"><input type="checkbox" id="cfg-reuniao-chk"><span class="cfg-slider"></span></label>' +
+      "        </div>" +
+      '        <div class="cfg-toggle-row">' +
+      '          <div class="cfg-toggle-left">' +
+      '            <div class="cfg-toggle-ico"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>' +
+      '            <div class="cfg-toggle-info"><strong>Destaque de novos Lembretes no cabeçalho (Página 24)</strong><span>Sinalizar imediatamente quando houver novos lembretes ou despachos atribuídos ao seu usuário</span></div>' +
+      "          </div>" +
+      '          <label class="cfg-switch"><input type="checkbox" id="cfg-alerta-lemb-chk" checked><span class="cfg-slider"></span></label>' +
+      "        </div>" +
+      "      </div>" +
+      "    </section>" +
+      "    <!-- BARRA DE SALVAMENTO PESSOAL (HABILITADA PARA TODOS OS PERFIS) -->" +
+      '    <div class="cfg-actions-bar">' +
+      '      <div class="cfg-toast" id="cfg-toast-pessoal">' +
+      '        <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>' +
+      '        <span id="cfg-toast-pessoal-msg">Preferências salvas com sucesso!</span>' +
+      "      </div>" +
+      '      <div class="cfg-btn-group">' +
+      '        <button type="button" class="cfg-btn-outline" id="btn-restaurar-pessoal">Restaurar Padrão</button>' +
+      '        <button type="button" class="cfg-btn-primary" id="btn-salvar-pessoal">' +
+      '          <span id="ico-salvar-pessoal" style="display:inline-flex">' +
+      ICO_SAVE +
+      "</span>" +
+      '          <span id="txt-salvar-pessoal">Salvar Minhas Preferências</span>' +
+      "        </button>" +
+      "      </div>" +
+      "    </div>" +
+      "    <!-- SEÇÃO 5 (EXCLUSIVA ADMIN: COORDENADOR E DESENVOLVEDOR): GOVERNANÇA GLOBAL COASIS -->" +
+      '    <section class="cfg-section admin-section" id="sec-governanca-admin" style="display:none">' +
+      '      <div class="cfg-section-head">' +
+      '        <div class="cfg-section-title-group">' +
+      '          <div class="cfg-section-icon"><svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg></div>' +
+      "          <div>" +
+      '            <h3 class="cfg-section-title">Governança Institucional & Parâmetros Globais da COASIS</h3>' +
+      '            <p class="cfg-section-sub">Alterações aplicadas aqui afetam todos os usuários da unidade e ficam registradas na auditoria</p>' +
+      "          </div>" +
+      "        </div>" +
+      '        <span class="cfg-tag">Exclusivo Coordenador / Admin</span>' +
+      "      </div>" +
+      '      <div class="cfg-fields-grid" style="margin-bottom:14px;">' +
+      '        <div class="cfg-field">' +
+      '          <label for="adm-criterios-global">Critério oficial da fila "Itens para Revisão" (Unidade)</label>' +
+      '          <select id="adm-criterios-global" class="cfg-select">' +
+      '            <option value="2">Padrão COASIS: Convergência de ≥ 2 critérios simultâneos</option>' +
+      '            <option value="1">Sensibilidade Ampliada: ≥ 1 critério observado</option>' +
+      '            <option value="3">Estrito: Apenas itens com todos os 3 critérios ativos</option>' +
+      "          </select>" +
+      "        </div>" +
+      '        <div class="cfg-field">' +
+      '          <label for="adm-banner-tipo">Estilo do comunicado institucional no topo</label>' +
+      '          <select id="adm-banner-tipo" class="cfg-select">' +
+      '            <option value="info">Informativo Institucional (Azul SOFIA)</option>' +
+      '            <option value="aviso">Aviso Operacional / Manutenção (Âmbar)</option>' +
+      '            <option value="sucesso">Atualização Concluída (Verde SIS)</option>' +
+      "          </select>" +
+      "        </div>" +
+      '        <div class="cfg-field full">' +
+      '          <label for="adm-banner-texto">Texto do comunicado global para toda a equipe COASIS</label>' +
+      '          <input type="text" id="adm-banner-texto" class="cfg-input" placeholder="Ex.: Base oficial de OPME atualizada com dados até 29/11/2026 na Sala de Situação.">' +
+      "        </div>" +
+      "      </div>" +
+      '      <div class="cfg-toggle-list" style="margin-bottom:16px;">' +
+      '        <div class="cfg-toggle-row">' +
+      '          <div class="cfg-toggle-left">' +
+      '            <div class="cfg-toggle-ico"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>' +
+      '            <div class="cfg-toggle-info"><strong>Fixar sensibilidade oficial para todos os Colaboradores</strong><span>Quando ativo, bloqueia a alteração individual de critérios para manter uniformidade na triagem da equipe</span></div>' +
+      "          </div>" +
+      '          <label class="cfg-switch"><input type="checkbox" id="adm-travar-colab-chk" checked><span class="cfg-slider"></span></label>' +
+      "        </div>" +
+      '        <div class="cfg-toggle-row">' +
+      '          <div class="cfg-toggle-left">' +
+      '            <div class="cfg-toggle-ico"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></div>' +
+      '            <div class="cfg-toggle-info"><strong>Exibir comunicado global no topo das páginas da SOFIA</strong><span>Mostra imediatamente uma faixa informativa acima do conteúdo para os usuários logados</span></div>' +
+      "          </div>" +
+      '          <label class="cfg-switch"><input type="checkbox" id="adm-banner-ativo-chk"><span class="cfg-slider"></span></label>' +
+      "        </div>" +
+      "      </div>" +
+      '      <div class="cfg-field full">' +
+      "        <label>Trilha recente de auditoria da unidade (SOFIA_AUDITORIA_ACESSO)</label>" +
+      '        <div class="cfg-audit-wrap">' +
+      '          <table class="cfg-audit-tbl">' +
+      "            <thead><tr><th>Executado por</th><th>Ação</th><th>Detalhes</th><th>Quando</th></tr></thead>" +
+      '            <tbody id="tbody-auditoria-global"><tr><td colspan="4">Nenhum evento carregado.</td></tr></tbody>' +
+      "          </table>" +
+      "        </div>" +
+      "      </div>" +
+      "    </section>" +
+      "    <!-- SEÇÃO 6 (EXCLUSIVA DESENVOLVEDOR): ENGENHARIA APEX & BANCO ORACLE -->" +
+      '    <section class="cfg-section admin-section" id="sec-engenharia-dev" style="display:none">' +
+      '      <div class="cfg-section-head">' +
+      '        <div class="cfg-section-title-group">' +
+      '          <div class="cfg-section-icon"><svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>' +
+      "          <div>" +
+      '            <h3 class="cfg-section-title">Engenharia APEX, Banco Oracle & Telemetria</h3>' +
+      '            <p class="cfg-section-sub">Parâmetros técnicos de fonte de dados, tolerância da regra SQL e inspeção de ambiente</p>' +
+      "          </div>" +
+      "        </div>" +
+      '        <span class="cfg-tag">Exclusivo Desenvolvedor</span>' +
+      "      </div>" +
+      '      <div class="cfg-fields-grid" style="margin-bottom:14px;">' +
+      '        <div class="cfg-field">' +
+      '          <label for="dev-fonte-opme">Tabela fonte prioritária (PKG_COASIS_OPME)</label>' +
+      '          <select id="dev-fonte-opme" class="cfg-select">' +
+      '            <option value="AUTO">Automático (Prioriza TABELA_ORIGEM_EXEMPLO c/ fallback)</option>' +
+      '            <option value="TABELA_ORIGEM_EXEMPLO">TABELA_ORIGEM_EXEMPLO (Base V2 — 14 colunas)</option>' +
+      '            <option value="AUTORIZACAO_ITEM_OPME">AUTORIZACAO_ITEM_OPME (Base Legada V1)</option>' +
+      "          </select>" +
+      "        </div>" +
+      '        <div class="cfg-field">' +
+      '          <label for="dev-tolerancia-k">Tolerância acima do K_VALORMAX (Regra SQL)</label>' +
+      '          <select id="dev-tolerancia-k" class="cfg-select">' +
+      '            <option value="1.10">+10% acima do K_VALORMAX (k * 1.10 — Padrão)</option>' +
+      '            <option value="1.05">+5% acima do K_VALORMAX (k * 1.05)</option>' +
+      '            <option value="1.00">Estrito: Qualquer valor acima do K_VALORMAX</option>' +
+      "          </select>" +
+      "        </div>" +
+      "      </div>" +
+      '      <div class="cfg-toggle-list" style="margin-bottom:14px;">' +
+      '        <div class="cfg-toggle-row">' +
+      '          <div class="cfg-toggle-left">' +
+      '            <div class="cfg-toggle-ico"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>' +
+      '            <div class="cfg-toggle-info"><strong>Telemetria de tempo de resposta AJAX / PL/SQL</strong><span>Mede em milissegundos as chamadas ao banco e habilita inspeção do payload de estado</span></div>' +
+      "          </div>" +
+      '          <label class="cfg-switch"><input type="checkbox" id="dev-telemetria-chk"><span class="cfg-slider"></span></label>' +
+      "        </div>" +
+      "      </div>" +
+      '      <button type="button" class="cfg-btn-outline" id="btn-inspecionar-json">' +
+      '        <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>' +
+      "        <span>Inspecionar JSON de Diagnóstico e Sessão</span>" +
+      "      </button>" +
+      "    </section>" +
+      "    <!-- BARRA DE SALVAMENTO INSTITUCIONAL (EXCLUSIVA ADMIN) -->" +
+      '    <div class="cfg-actions-bar" id="bar-salvar-admin" style="display:none">' +
+      '      <div class="cfg-toast" id="cfg-toast-admin">' +
+      '        <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>' +
+      '        <span id="cfg-toast-admin-msg">Parâmetros globais salvos!</span>' +
+      "      </div>" +
+      '      <div class="cfg-btn-group">' +
+      '        <button type="button" class="cfg-btn-primary" id="btn-salvar-admin">' +
+      '          <span id="ico-salvar-admin" style="display:inline-flex">' +
+      ICO_SAVE +
+      "</span>" +
+      '          <span id="txt-salvar-admin">Aplicar Parâmetros Globais da COASIS</span>' +
+      "        </button>" +
+      "      </div>" +
+      "    </div>" +
+      "  </div>" +
+      "</div>" +
+      "<!-- MODAL MULTIUSO (SOLICITAÇÃO DE MÓDULO COLABORADOR / INSPETOR DEV) -->" +
+      '<div class="cfg-modal-backdrop" id="cfg-modal-backdrop" role="dialog" aria-modal="true">' +
+      '  <div class="cfg-modal">' +
+      '    <div class="cfg-modal-head">' +
+      '      <h3 id="cfg-modal-title">Módulos da SOFIA-COASIS</h3>' +
+      '      <button type="button" class="cfg-btn-outline" id="btn-fechar-modal" style="padding:4px 10px;">✕</button>' +
+      "    </div>" +
+      '    <div class="cfg-modal-body" id="cfg-modal-body"></div>' +
+      '    <div class="cfg-modal-foot" id="cfg-modal-foot"></div>' +
+      "  </div>" +
+      "</div>"
+    );
+  }
+
+  function acoplarPilulaNoTituloPadraoApex() {
+    var pill = document.getElementById("cfg-rbac-pill");
+    var fallbackRow = document.getElementById("cfg-top-status-row");
+    if (!pill) return;
+
+    var barraTituloPadrao = document.querySelector(".t-Body-title, #t_Body_title");
+    var temTituloVisivel =
+      barraTituloPadrao &&
+      barraTituloPadrao.querySelector(
+        "h1, .t-Breadcrumb-label, .t-BreadcrumbRegion-titleText, .t-HeroRegion-title"
+      );
+
+    if (temTituloVisivel) {
+      // Limpa eventual classe antiga no slot da esquerda (--start)
+      var slotStart = barraTituloPadrao.querySelector(".t-BreadcrumbRegion-buttons--start");
+      if (slotStart) {
+        slotStart.classList.remove("sofia-cfg-title-slot");
+      }
+
+      var regiaoBreadcrumb =
+        barraTituloPadrao.querySelector(".t-BreadcrumbRegion, .t-HeroRegion, .sofia-breadcrumb") ||
+        barraTituloPadrao;
+      regiaoBreadcrumb.classList.add("sofia-cfg-has-pill");
+
+      // Prioridade estrita para o slot da DIREITA (--end), nunca o --start
+      var slotDireita =
+        barraTituloPadrao.querySelector(".t-BreadcrumbRegion-buttons--end") ||
+        barraTituloPadrao.querySelector(
+          ".t-BreadcrumbRegion-buttons:not(.t-BreadcrumbRegion-buttons--start)"
+        ) ||
+        barraTituloPadrao.querySelector(".t-HeroRegion-col--right");
+
+      if (slotDireita) {
+        slotDireita.classList.add("sofia-cfg-title-slot");
+        if (pill.parentNode !== slotDireita) {
+          slotDireita.appendChild(pill);
+        }
+        if (fallbackRow) fallbackRow.style.display = "none";
+        return;
+      }
+
+      var containerTitulo = barraTituloPadrao.querySelector(
+        ".t-BreadcrumbRegion-top, .t-BreadcrumbRegion, .t-HeroRegion-wrap, .sofia-breadcrumb"
+      );
+      if (containerTitulo) {
+        containerTitulo.classList.add("sofia-cfg-title-bar");
+        if (pill.parentNode !== containerTitulo) {
+          containerTitulo.appendChild(pill);
+        }
+        if (fallbackRow) fallbackRow.style.display = "none";
+        return;
+      }
+    }
+
+    if (fallbackRow) {
+      fallbackRow.style.display = "flex";
+    }
+  }
+
+  function init(ajaxCallbackName, forceReinit) {
+    var callbackName = ajaxCallbackName || "AJAX_CONFIGURACOES";
+    var root = document.getElementById("sofia-config-root");
+    if (!root) return;
+    if (root.getAttribute("data-sofia-cfg-init") === "1" && !forceReinit) return;
+    root.setAttribute("data-sofia-cfg-init", "1");
+
+    var oldPill = document.getElementById("cfg-rbac-pill");
+    if (oldPill && oldPill.parentNode) {
+      oldPill.parentNode.removeChild(oldPill);
+    }
+
+    root.innerHTML = montarTemplateHTML();
+    acoplarPilulaNoTituloPadraoApex();
+
+    var motorTema = window.SOFIA_TEMA;
+    var estadoServidor = null;
+    var loginAtual = "";
+    var atalhosExpandidos = false;
+    var timerAutoSave = null;
+    var urlsAtuais = {
+      inicio: "#",
+      meuPerfil: "preview_meu_perfil_apex.html",
+      painelOpme: "preview_painel_apex.html",
+      lembretes: "#",
+      solicitarAcesso: "#",
+      centralAcessos: "#",
+      gestaoPermissoes: "#",
+    };
+
+    if (motorTema) {
+      window.__SOFIA_PREFS_CURRENT = null;
+    }
+
+    var prefs = motorTema
+      ? motorTema.lerPreferencias()
+      : {
+          tema: "claro",
+          escalaFonte: "padrao",
+          paginaInicial: "inicio",
+          modoReuniao: false,
+          reguaLeitura: true,
+          reduzirMovimento: false,
+          periodoPadrao: "tudo",
+          moedaFormato: "curto",
+          csvFormato: "ptbr",
+          criteriosLocal: "2",
+          alertaLembretes: true,
+          atalhosFavoritos: ["Painel de Controle de OPME", "Central de Lembretes"],
+          _updatedAt: 0,
+        };
+
+    var opcoesAtalhos = CATALOGO_ATALHOS_PADRAO.slice();
+
+    function mostrarToast(idToast, idMsg, msg) {
+      var elT = document.getElementById(idToast);
+      var elM = document.getElementById(idMsg);
+      if (elM && msg) elM.textContent = msg;
+      if (elT) {
+        elT.classList.add("show");
+        setTimeout(function () {
+          elT.classList.remove("show");
+        }, 3500);
+      }
+    }
+
+    function nomeAmigavelTema(t) {
+      if (t === "escuro") return "Modo Escuro";
+      if (t === "contraste") return "Alto Contraste";
+      return "Institucional Claro";
+    }
+
+    function normalizarTemaEscolhido(t) {
+      if (t === "escuro" || t === "contraste" || t === "claro") return t;
+      return "claro";
+    }
+
+    function sincronizarVisualTema() {
+      prefs.tema = normalizarTemaEscolhido(prefs.tema);
+      var cards = root.querySelectorAll(".cfg-theme-card");
+      for (var i = 0; i < cards.length; i++) {
+        cards[i].classList.toggle(
+          "selected",
+          cards[i].getAttribute("data-theme") === prefs.tema
+        );
+      }
+      var btnsEsc = root.querySelectorAll("#seg-escala .cfg-seg-btn");
+      for (var e = 0; e < btnsEsc.length; e++) {
+        btnsEsc[e].classList.toggle(
+          "active",
+          btnsEsc[e].getAttribute("data-val") === prefs.escalaFonte
+        );
+      }
+
+      var badgeTema = document.getElementById("colab-tema-ativo");
+      if (badgeTema) {
+        badgeTema.innerHTML =
+          '<span class="cfg-badge-dot"></span> ' + esc(nomeAmigavelTema(prefs.tema));
+      }
+
+      if (motorTema) {
+        motorTema.aplicar(prefs);
+      }
+    }
+
+    function montarPayloadSalvarPrefs() {
+      var jsonExtras = JSON.stringify({
+        periodoPadrao: prefs.periodoPadrao,
+        moedaFormato: prefs.moedaFormato,
+        csvFormato: prefs.csvFormato,
+        criteriosLocal: prefs.criteriosLocal,
+        alertaLembretes: !!prefs.alertaLembretes,
+        atalhosFavoritos: prefs.atalhosFavoritos,
+        _updatedAt: prefs._updatedAt || Date.now(),
+      });
+
+      return {
+        x01: "SALVAR_PREFS",
+        x02: prefs.tema,
+        x03: prefs.escalaFonte,
+        x04: "padrao",
+        x05: prefs.paginaInicial,
+        x06: prefs.modoReuniao ? "S" : "N",
+        x07: prefs.reguaLeitura ? "S" : "N",
+        x08: prefs.reduzirMovimento ? "S" : "N",
+        f01: dividirEmChunks(jsonExtras, 2000),
+      };
+    }
+
+    function persistirAparenciaImediata() {
+      if (motorTema) {
+        prefs = motorTema.salvarCacheLocal(prefs, loginAtual, false);
+        motorTema.aplicar(prefs);
+      }
+      sincronizarVisualTema();
+
+      // Grava silenciosamente no banco para persistir mesmo se sair sem clicar em Salvar
+      if (timerAutoSave) clearTimeout(timerAutoSave);
+      timerAutoSave = setTimeout(function () {
+        requisitarAjax(montarPayloadSalvarPrefs());
+      }, 300);
+    }
+
+    function urlParaAtalho(nomeAtalho) {
+      var low = String(nomeAtalho || "").toLowerCase();
+      if (low.indexOf("opme") !== -1 || low.indexOf("dashboard") !== -1) {
+        return urlsAtuais.painelOpme || "#";
+      }
+      if (low.indexOf("lembrete") !== -1) return urlsAtuais.lembretes || "#";
+      if (low.indexOf("perfil") !== -1) return urlsAtuais.meuPerfil || "#";
+      if (low.indexOf("solicitar") !== -1) return urlsAtuais.solicitarAcesso || "#";
+      return urlsAtuais.inicio || "#";
+    }
+
+    function renderizarAtalhosFavoritos() {
+      var picker = document.getElementById("cfg-favs-picker");
+      var sideBox = document.getElementById("side-favs-links");
+      if (!picker || !sideBox) return;
+
+      var favs = Array.isArray(prefs.atalhosFavoritos) ? prefs.atalhosFavoritos : [];
+
+      // Mantem os selecionados visiveis no topo quando recolhido para nao poluir a pagina
+      var ordenados = opcoesAtalhos.slice().sort(function (a, b) {
+        var sa = favs.indexOf(a.nome) !== -1 ? 0 : 1;
+        var sb = favs.indexOf(b.nome) !== -1 ? 0 : 1;
+        return sa - sb;
+      });
+
+      var total = ordenados.length;
+      var temMais = total > LIMITE_ATALHOS_VISIVEIS;
+      var visiveis =
+        temMais && !atalhosExpandidos
+          ? ordenados.slice(0, LIMITE_ATALHOS_VISIVEIS)
+          : ordenados;
+      var restantes = total - LIMITE_ATALHOS_VISIVEIS;
+
+      var htmlChips = visiveis
+        .map(function (op) {
+          var sel = favs.indexOf(op.nome) !== -1;
+          return (
+            '<button type="button" class="cfg-fav-chip' +
+            (sel ? " selected" : "") +
+            '" data-fav="' +
+            esc(op.nome) +
+            '">' +
+            "<span>" +
+            (sel ? "★ " : "☆ ") +
+            esc(op.nome) +
+            "</span>" +
+            "</button>"
+          );
+        })
+        .join("");
+
+      if (temMais) {
+        if (!atalhosExpandidos) {
+          htmlChips +=
+            '<button type="button" class="cfg-fav-more-btn" id="btn-fav-saiba-mais">' +
+            "<span>Saiba mais (+" +
+            restantes +
+            ")</span>" +
+            '<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>' +
+            "</button>";
+        } else {
+          htmlChips +=
+            '<button type="button" class="cfg-fav-more-btn is-expanded" id="btn-fav-saiba-mais">' +
+            "<span>Mostrar menos</span>" +
+            '<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>' +
+            "</button>";
+        }
+      }
+
+      picker.innerHTML = htmlChips;
+
+      var chips = picker.querySelectorAll(".cfg-fav-chip");
+      for (var i = 0; i < chips.length; i++) {
+        chips[i].addEventListener("click", function () {
+          var nome = this.getAttribute("data-fav");
+          var idx = prefs.atalhosFavoritos.indexOf(nome);
+          if (idx !== -1) {
+            prefs.atalhosFavoritos.splice(idx, 1);
+          } else {
+            if (prefs.atalhosFavoritos.length >= LIMITE_FAVORITOS) {
+              mostrarToast(
+                "cfg-toast-pessoal",
+                "cfg-toast-pessoal-msg",
+                "Limite de " + LIMITE_FAVORITOS + " atalhos rápidos atingido."
+              );
+              return;
+            }
+            prefs.atalhosFavoritos.push(nome);
+          }
+          renderizarAtalhosFavoritos();
+        });
+      }
+
+      var btnMais = document.getElementById("btn-fav-saiba-mais");
+      if (btnMais) {
+        btnMais.addEventListener("click", function () {
+          atalhosExpandidos = !atalhosExpandidos;
+          renderizarAtalhosFavoritos();
+        });
+      }
+
+      if (!favs.length) {
+        sideBox.innerHTML =
+          '<span class="cfg-field-hint">Marque páginas favoritas ao lado para fixá-las aqui.</span>';
+      } else {
+        sideBox.innerHTML = favs
+          .map(function (nome) {
+            return (
+              '<a class="cfg-quick-link" href="' +
+              esc(urlParaAtalho(nome)) +
+              '">★ ' +
+              esc(nome) +
+              "</a>"
+            );
+          })
+          .join("");
+      }
+    }
+
+    function renderizarTabelaHistorico(tbodyId, lista, isGlobal) {
+      var tb = document.getElementById(tbodyId);
+      if (!tb) return;
+      if (!Array.isArray(lista) || !lista.length) {
+        tb.innerHTML =
+          '<tr><td colspan="4" style="color:var(--text-muted)">Nenhum registro recente localizado.</td></tr>';
+        return;
+      }
+      tb.innerHTML = lista
+        .map(function (item) {
+          if (isGlobal) {
+            return (
+              "<tr>" +
+              "<td><strong>" +
+              esc(item.ator || "Sistema") +
+              "</strong></td>" +
+              '<td><span class="cfg-acao-chip">' +
+              esc(item.acao || "EVENTO") +
+              "</span></td>" +
+              "<td>" +
+              esc(item.detalhes || item.entidade || "—") +
+              "</td>" +
+              '<td style="white-space:nowrap;color:var(--text-muted)">' +
+              esc(item.quando || "Recente") +
+              "</td>" +
+              "</tr>"
+            );
+          }
+          return (
+            "<tr>" +
+            '<td><span class="cfg-acao-chip">' +
+            esc(item.acao || "ATUALIZAÇÃO") +
+            "</span></td>" +
+            "<td>" +
+            esc(item.entidade || "SOFIA") +
+            "</td>" +
+            "<td>" +
+            esc(item.detalhes || "—") +
+            "</td>" +
+            '<td style="white-space:nowrap;color:var(--text-muted)">' +
+            esc(item.quando || "Recente") +
+            "</td>" +
+            "</tr>"
+          );
+        })
+        .join("");
+    }
+
+    function sincronizarCamposComPrefs() {
+      document.getElementById("cfg-regua-chk").checked = !!prefs.reguaLeitura;
+      document.getElementById("cfg-motion-chk").checked = !!prefs.reduzirMovimento;
+      document.getElementById("cfg-reuniao-chk").checked = !!prefs.modoReuniao;
+      document.getElementById("cfg-alerta-lemb-chk").checked =
+        prefs.alertaLembretes !== false;
+
+      document.getElementById("cfg-home").value = prefs.paginaInicial || "inicio";
+      document.getElementById("cfg-periodo").value = prefs.periodoPadrao || "tudo";
+      document.getElementById("cfg-moeda").value = prefs.moedaFormato || "curto";
+      document.getElementById("cfg-csv").value = prefs.csvFormato || "ptbr";
+      var elCrit = document.getElementById("cfg-criterios-local");
+      if (elCrit) {
+        elCrit.value = prefs.criteriosLocal || "2";
+      }
+
+      sincronizarVisualTema();
+      renderizarAtalhosFavoritos();
+    }
+
+    function aplicarDadosDoServidor(d) {
+      if (!d || !d.ok) return;
+      estadoServidor = d;
+      loginAtual = d.login || d.email || "";
+
+      if (d.urls) {
+        for (var uk in d.urls) {
+          if (d.urls[uk]) urlsAtuais[uk] = d.urls[uk];
+        }
+      }
+
+      // Mescla preferências vindas do banco SOFIA_USUARIOS respeitando escolha local mais recente
+      if (d.preferencias) {
+        var pf = d.preferencias;
+        var extrasSrv = {};
+        var temExtrasDb = false;
+        if (pf.prefsExtrasRaw) {
+          try {
+            extrasSrv = JSON.parse(pf.prefsExtrasRaw) || {};
+            temExtrasDb = true;
+          } catch (eJson) {}
+        }
+        var tsServidor = Number(extrasSrv._updatedAt || 0);
+        var tsLocal = Number(prefs._updatedAt || 0);
+
+        // Só aplica do banco se o usuário não tiver uma alteração local mais nova
+        if (tsLocal === 0 || (temExtrasDb && tsServidor >= tsLocal)) {
+          for (var ek in extrasSrv) {
+            if (extrasSrv[ek] !== undefined) prefs[ek] = extrasSrv[ek];
+          }
+          if (pf.tema) prefs.tema = normalizarTemaEscolhido(pf.tema);
+          if (pf.escalaFonte) prefs.escalaFonte = pf.escalaFonte;
+          if (pf.paginaInicial) prefs.paginaInicial = pf.paginaInicial;
+          if (pf.modoReuniao !== undefined) prefs.modoReuniao = !!pf.modoReuniao;
+          if (pf.reguaLeitura !== undefined) prefs.reguaLeitura = !!pf.reguaLeitura;
+          if (pf.reduzirMovimento !== undefined) {
+            prefs.reduzirMovimento = !!pf.reduzirMovimento;
+          }
+          if (tsServidor > 0) prefs._updatedAt = tsServidor;
+        }
+      }
+
+      if (motorTema) {
+        prefs = motorTema.salvarCacheLocal(prefs, loginAtual, true);
+      }
+
+      // Monta lista de atalhos com base nos recursos reais liberados para o usuário
+      opcoesAtalhos = CATALOGO_ATALHOS_PADRAO.slice();
+      if (Array.isArray(d.recursosAutorizados) && d.recursosAutorizados.length) {
+        d.recursosAutorizados.forEach(function (recNome) {
+          var jaTem = opcoesAtalhos.some(function (o) {
+            return o.nome === recNome;
+          });
+          if (!jaTem) {
+            opcoesAtalhos.push({ nome: recNome, paginaKey: "inicio" });
+          }
+        });
+      }
+
+      var isAdmin = !!d.isAdmin;
+      var isDev = !!d.isDev;
+      var gerenciaAcessos = !!d.gerenciaAcessos;
+      var papelNome = d.papelNome || "Colaborador";
+
+      // Pílula RBAC (acoplada ao título padrão do APEX)
+      acoplarPilulaNoTituloPadraoApex();
+      var pill = document.getElementById("cfg-rbac-pill");
+      var pillTxt = document.getElementById("cfg-rbac-pill-txt");
+      if (pill) {
+        pill.className = "cfg-rbac-pill " + (isAdmin ? "admin" : "colab");
+      }
+      if (pillTxt) {
+        pillTxt.textContent =
+          "Perfil Ativo: " +
+          papelNome +
+          (isAdmin ? " · Governança Total" : " · Espaço Operacional");
+      }
+
+      // Alternância limpa entre visão do Colaborador e visão do Administrador
+      document.getElementById("card-espaco-colaborador").style.display = isAdmin
+        ? "none"
+        : "block";
+      document.getElementById("card-diagnostico-admin").style.display = isAdmin
+        ? "block"
+        : "none";
+
+      document.getElementById("nav-link-gov-admin").style.display = isAdmin
+        ? "flex"
+        : "none";
+      document.getElementById("sec-governanca-admin").style.display = isAdmin
+        ? "block"
+        : "none";
+      document.getElementById("bar-salvar-admin").style.display = isAdmin
+        ? "flex"
+        : "none";
+
+      document.getElementById("nav-link-eng-dev").style.display = isDev
+        ? "flex"
+        : "none";
+      document.getElementById("sec-engenharia-dev").style.display = isDev
+        ? "block"
+        : "none";
+
+      // Dados específicos do Card Operacional do Colaborador / Chefe de Serviço
+      document.getElementById("side-colab-role").textContent = papelNome;
+      var qtdMod = Array.isArray(d.modulosAutorizados)
+        ? d.modulosAutorizados.length
+        : 0;
+      document.getElementById("colab-qtd-modulos").textContent =
+        qtdMod + (qtdMod === 1 ? " módulo ativo" : " módulos ativos");
+      document.getElementById("colab-qtd-lembretes").innerHTML =
+        d.lembretesNovos > 0
+          ? '<a href="' +
+            esc(urlsAtuais.lembretes) +
+            '" style="color:var(--sofia-blue);text-decoration:none;font-weight:700;">' +
+            d.lembretesNovos +
+            " novo(s) →</a>"
+          : "Nenhum pendente";
+
+      var btnChefeP91 = document.getElementById("btn-chefe-p91");
+      if (btnChefeP91) {
+        btnChefeP91.style.display = !isAdmin && gerenciaAcessos ? "inline-flex" : "none";
+        btnChefeP91.href = urlsAtuais.centralAcessos || "#";
+        document.getElementById("lbl-chefe-p91").textContent =
+          d.qtdSolicitacoesPendentes > 0
+            ? "Central de Acessos (" + d.qtdSolicitacoesPendentes + " pendente)"
+            : "Central de Acessos (Pág. 91)";
+      }
+
+      // Parâmetros Globais e Diagnóstico (Admin / Dev)
+      var cg = d.configGlobal || {};
+      var fieldCritLocal = document.getElementById("field-criterios-local");
+      var selCritLocal = document.getElementById("cfg-criterios-local");
+      var hintCritLocal = document.getElementById("hint-criterios-local");
+      var travadoPelaCoord = cg.travarCriteriosColab !== false && !isAdmin;
+
+      if (travadoPelaCoord) {
+        if (fieldCritLocal) fieldCritLocal.style.display = "none";
+        if (selCritLocal) {
+          selCritLocal.value = cg.criteriosPadrao || "2";
+          selCritLocal.disabled = true;
+        }
+      } else {
+        if (fieldCritLocal) fieldCritLocal.style.display = "";
+        if (selCritLocal) selCritLocal.disabled = false;
+        if (hintCritLocal) {
+          hintCritLocal.textContent = isAdmin
+            ? "Preferência individual de abertura (ajuste o padrão de toda a unidade na seção Governança abaixo)."
+            : "Ajuste exploratório liberado pela Coordenação para a sua sessão.";
+        }
+      }
+
+      if (isAdmin) {
+        document.getElementById("adm-criterios-global").value =
+          cg.criteriosPadrao || "2";
+        document.getElementById("adm-travar-colab-chk").checked =
+          cg.travarCriteriosColab !== false;
+        document.getElementById("adm-banner-ativo-chk").checked = !!cg.bannerAtivo;
+        document.getElementById("adm-banner-tipo").value = cg.bannerTipo || "info";
+        document.getElementById("adm-banner-texto").value = cg.bannerTexto || "";
+        document.getElementById("lbl-cache-global").textContent =
+          "Invalidar Cache Global (v" + (cg.cacheVersao || "1") + ")";
+
+        document.getElementById("btn-adm-p91").href = urlsAtuais.centralAcessos || "#";
+        document.getElementById("btn-adm-p93").href =
+          urlsAtuais.gestaoPermissoes || "#";
+        document.getElementById("lbl-adm-p91").textContent =
+          d.qtdSolicitacoesPendentes > 0
+            ? "Central de Acessos (" + d.qtdSolicitacoesPendentes + " pendentes)"
+            : "Central de Acessos (Pág. 91)";
+
+        if (d.diagnostico) {
+          document.getElementById("adm-pkg-status").textContent =
+            d.diagnostico.pkgOpmeStatus || "ONLINE";
+          document.getElementById("adm-tab-ativa").textContent =
+            d.diagnostico.tabelaOpmeAtiva || "TABELA_ORIGEM_EXEMPLO";
+          document.getElementById("adm-base-volume").textContent =
+            nBr(d.diagnostico.opmeTotalItens) +
+            " itens · " +
+            nBr(d.diagnostico.opmeTotalGuias) +
+            " guias";
+          document.getElementById("adm-usr-ativos").textContent =
+            nBr(d.diagnostico.usuariosAtivos) + " ativos";
+        }
+
+        if (isDev) {
+          document.getElementById("dev-fonte-opme").value = cg.fonteDados || "AUTO";
+          document.getElementById("dev-tolerancia-k").value =
+            cg.toleranciaK || "1.10";
+          document.getElementById("dev-telemetria-chk").checked = !!cg.telemetriaAjax;
+          document.getElementById("row-telemetria-ms").style.display =
+            cg.telemetriaAjax ? "flex" : "none";
+        }
+      }
+
+      if (motorTema) {
+        motorTema.salvarBannerGlobalCache({
+          ativo: !!cg.bannerAtivo,
+          tipo: cg.bannerTipo || "info",
+          texto: cg.bannerTexto || "",
+        });
+      }
+
+      if (isAdmin) {
+        renderizarTabelaHistorico(
+          "tbody-auditoria-global",
+          d.auditoriaGlobal || [],
+          true
+        );
+      }
+
+      sincronizarCamposComPrefs();
+    }
+
+    function requisitarAjax(payload, onSuccess, onError) {
+      var t0 = performance.now ? performance.now() : Date.now();
+
+      if (window.SOFIA_MOCK_CONFIG_DATA && payload.x01 === "CARREGAR") {
+        aplicarDadosDoServidor(window.SOFIA_MOCK_CONFIG_DATA);
+        return;
+      }
+
+      if (!window.apex || !window.apex.server || !window.apex.server.process) {
+        if (onSuccess) {
+          onSuccess({
+            ok: true,
+            cacheVersao: String(
+              Number(
+                (estadoServidor &&
+                  estadoServidor.configGlobal &&
+                  estadoServidor.configGlobal.cacheVersao) ||
+                  1
+              ) + 1
+            ),
+            mensagem: "Suas preferências foram salvas com sucesso!",
+          });
+        }
+        return;
+      }
+
+      try {
+        window.apex.server.process(callbackName, payload, {
+          dataType: "json",
+          success: function (res) {
+            var dt = Math.round(
+              (performance.now ? performance.now() : Date.now()) - t0
+            );
+            var elMs = document.getElementById("adm-ajax-ms");
+            if (elMs) elMs.textContent = dt + " ms";
+            if (
+              document.getElementById("dev-telemetria-chk") &&
+              document.getElementById("dev-telemetria-chk").checked &&
+              window.console
+            ) {
+              console.info("[SOFIA Telemetria AJAX]", payload.x01, dt + " ms", res);
+            }
+            if (onSuccess) onSuccess(res);
+          },
+          error: function () {
+            if (onError) onError();
+          },
+        });
+      } catch (e) {
+        if (onError) onError();
+      }
+    }
+
+    // Eventos interativos de Aparência (aplicam e persistem NA HORA!)
+    var themeCards = root.querySelectorAll(".cfg-theme-card");
+    for (var tc = 0; tc < themeCards.length; tc++) {
+      themeCards[tc].addEventListener("click", function () {
+        prefs.tema = normalizarTemaEscolhido(this.getAttribute("data-theme"));
+        persistirAparenciaImediata();
+      });
+    }
+
+    var btnsEscala = root.querySelectorAll("#seg-escala .cfg-seg-btn");
+    for (var be = 0; be < btnsEscala.length; be++) {
+      btnsEscala[be].addEventListener("click", function () {
+        prefs.escalaFonte = this.getAttribute("data-val") || "padrao";
+        persistirAparenciaImediata();
+      });
+    }
+
+    document.getElementById("cfg-regua-chk").addEventListener("change", function () {
+      prefs.reguaLeitura = this.checked;
+      persistirAparenciaImediata();
+    });
+    document.getElementById("cfg-motion-chk").addEventListener("change", function () {
+      prefs.reduzirMovimento = this.checked;
+      persistirAparenciaImediata();
+    });
+    document.getElementById("cfg-reuniao-chk").addEventListener("change", function () {
+      prefs.modoReuniao = this.checked;
+      persistirAparenciaImediata();
+    });
+
+    // Navegação lateral suave
+    var navLinks = root.querySelectorAll(".cfg-nav-link");
+    for (var nl = 0; nl < navLinks.length; nl++) {
+      navLinks[nl].addEventListener("click", function () {
+        for (var j = 0; j < navLinks.length; j++) {
+          navLinks[j].classList.remove("active");
+        }
+        this.classList.add("active");
+      });
+    }
+
+    // Preview ao vivo do Comunicado Institucional quando Admin edita
+    function atualizarPreviewBannerAdmin() {
+      if (!motorTema) return;
+      var ativo = document.getElementById("adm-banner-ativo-chk").checked;
+      var tipo = document.getElementById("adm-banner-tipo").value;
+      var texto = document.getElementById("adm-banner-texto").value;
+      motorTema.renderizarBannerGlobal({ ativo: ativo, tipo: tipo, texto: texto });
+    }
+    document
+      .getElementById("adm-banner-ativo-chk")
+      .addEventListener("change", atualizarPreviewBannerAdmin);
+    document
+      .getElementById("adm-banner-tipo")
+      .addEventListener("change", atualizarPreviewBannerAdmin);
+    document
+      .getElementById("adm-banner-texto")
+      .addEventListener("input", atualizarPreviewBannerAdmin);
+
+    document
+      .getElementById("dev-telemetria-chk")
+      .addEventListener("change", function () {
+        document.getElementById("row-telemetria-ms").style.display = this.checked
+          ? "flex"
+          : "none";
+      });
+
+    // Modal Multiuso
+    var modalBackdrop = document.getElementById("cfg-modal-backdrop");
+    var modalTitle = document.getElementById("cfg-modal-title");
+    var modalBody = document.getElementById("cfg-modal-body");
+    var modalFoot = document.getElementById("cfg-modal-foot");
+
+    function fecharModal() {
+      modalBackdrop.classList.remove("open");
+    }
+    document.getElementById("btn-fechar-modal").addEventListener("click", fecharModal);
+    modalBackdrop.addEventListener("click", function (ev) {
+      if (ev.target === modalBackdrop) fecharModal();
+    });
+
+    function abrirModalModulosColaborador() {
+      var liberados =
+        (estadoServidor && estadoServidor.modulosAutorizados) || [];
+      var disponiveis =
+        (estadoServidor && estadoServidor.modulosDisponiveisSolicitar) || [];
+
+      modalTitle.textContent = "Meus Módulos & Solicitação de Acesso";
+      modalBody.innerHTML =
+        "<div><strong>Módulos já liberados para o seu usuário (" +
+        liberados.length +
+        "):</strong></div>" +
+        '<div class="cfg-mod-list">' +
+        (liberados.length
+          ? liberados
+              .map(function (m) {
+                return '<span class="cfg-mod-pill active-mod">✓ ' + esc(m) + "</span>";
+              })
+              .join("")
+          : '<span class="cfg-field-hint">Nenhum módulo listado.</span>') +
+        "</div>" +
+        "<div><strong>Módulos disponíveis para solicitar (" +
+        disponiveis.length +
+        "):</strong></div>" +
+        '<div class="cfg-mod-list">' +
+        (disponiveis.length
+          ? disponiveis
+              .map(function (m) {
+                return '<span class="cfg-mod-pill">+ ' + esc(m) + "</span>";
+              })
+              .join("")
+          : '<span class="cfg-field-hint">Todos os módulos ativos já estão habilitados para você.</span>') +
+        "</div>" +
+        '<p style="margin:8px 0 0 0;font-size:12px;color:var(--text-muted)">As solicitações de acesso passam por aprovação da Coordenação / Chefia de Serviço na Central de Acessos da SOFIA.</p>';
+
+      modalFoot.innerHTML =
+        '<button type="button" class="cfg-btn-outline" id="m-btn-cancel">Fechar</button>' +
+        '<a href="' +
+        esc(urlsAtuais.solicitarAcesso || "#") +
+        '" class="cfg-btn-primary" style="text-decoration:none;">Ir para Solicitar Acesso (Pág. 90)</a>';
+
+      document.getElementById("m-btn-cancel").onclick = fecharModal;
+      modalBackdrop.classList.add("open");
+    }
+
+    var btnAbrirModalMod = document.getElementById("btn-abrir-modal-modulo");
+    if (btnAbrirModalMod) {
+      btnAbrirModalMod.addEventListener("click", abrirModalModulosColaborador);
+    }
+
+    // Ação Colaborador: Limpar apenas filtros temporários de painéis
+    document
+      .getElementById("btn-limpar-filtros-locais")
+      .addEventListener("click", function () {
+        try {
+          var remover = [];
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (k && (k.indexOf("coasis_filtro") === 0 || k.indexOf("opme_filtro") === 0)) {
+              remover.push(k);
+            }
+          }
+          remover.forEach(function (rk) {
+            localStorage.removeItem(rk);
+          });
+        } catch (e) {}
+        mostrarToast(
+          "cfg-toast-pessoal",
+          "cfg-toast-pessoal-msg",
+          "Filtros temporários limpos! Suas preferências visuais foram mantidas."
+        );
+      });
+
+    // Inspetor JSON Técnico (Exclusivo Desenvolvedor)
+    document
+      .getElementById("btn-inspecionar-json")
+      .addEventListener("click", function () {
+        modalTitle.textContent = "Inspetor Técnico de Estado & Diagnóstico (Dev)";
+        modalBody.innerHTML =
+          '<pre class="cfg-code-pre">' +
+          esc(
+            JSON.stringify(
+              {
+                temaEfetivoDOM:
+                  document.documentElement.getAttribute("data-sofia-theme"),
+                preferenciasLocais: prefs,
+                payloadServidor: estadoServidor,
+              },
+              null,
+              2
+            )
+          ) +
+          "</pre>";
+        modalFoot.innerHTML =
+          '<button type="button" class="cfg-btn-primary" id="m-btn-ok">Fechar</button>';
+        document.getElementById("m-btn-ok").onclick = fecharModal;
+        modalBackdrop.classList.add("open");
+      });
+
+    // Restaurar Padrão Pessoal
+    document
+      .getElementById("btn-restaurar-pessoal")
+      .addEventListener("click", function () {
+        var defs = motorTema ? motorTema.DEFAULTS : {};
+        for (var k in defs) {
+          if (Object.prototype.hasOwnProperty.call(defs, k)) {
+            prefs[k] = Array.isArray(defs[k]) ? defs[k].slice() : defs[k];
+          }
+        }
+        if (motorTema) {
+          prefs = motorTema.salvarCacheLocal(prefs, loginAtual, false);
+        }
+        sincronizarCamposComPrefs();
+        mostrarToast(
+          "cfg-toast-pessoal",
+          "cfg-toast-pessoal-msg",
+          "Preferências restauradas para o padrão institucional! Clique em Salvar para gravar no banco."
+        );
+      });
+
+    // Salvar Minhas Preferências (Todos os Perfis -> SOFIA_USUARIOS)
+    document
+      .getElementById("btn-salvar-pessoal")
+      .addEventListener("click", function () {
+        prefs.paginaInicial = document.getElementById("cfg-home").value;
+        prefs.periodoPadrao = document.getElementById("cfg-periodo").value;
+        prefs.moedaFormato = document.getElementById("cfg-moeda").value;
+        prefs.csvFormato = document.getElementById("cfg-csv").value;
+        var elCritSave = document.getElementById("cfg-criterios-local");
+        if (elCritSave && !elCritSave.disabled) {
+          prefs.criteriosLocal = elCritSave.value;
+        }
+        prefs.alertaLembretes =
+          document.getElementById("cfg-alerta-lemb-chk").checked;
+
+        if (motorTema) {
+          prefs = motorTema.salvarCacheLocal(prefs, loginAtual, false);
+          motorTema.aplicar(prefs);
+        }
+
+        if (timerAutoSave) clearTimeout(timerAutoSave);
+
+        var btn = document.getElementById("btn-salvar-pessoal");
+        var ico = document.getElementById("ico-salvar-pessoal");
+        var txt = document.getElementById("txt-salvar-pessoal");
+        btn.disabled = true;
+        ico.innerHTML = ICO_SPIN;
+        txt.textContent = "Salvando...";
+
+        requisitarAjax(
+          montarPayloadSalvarPrefs(),
+          function (res) {
+            btn.disabled = false;
+            if (res && res.ok) {
+              btn.classList.add("is-saved");
+              ico.innerHTML = ICO_CHECK;
+              txt.textContent = "Preferências Salvas";
+              mostrarToast(
+                "cfg-toast-pessoal",
+                "cfg-toast-pessoal-msg",
+                res.mensagem || "Suas preferências foram salvas com sucesso!"
+              );
+              setTimeout(function () {
+                btn.classList.remove("is-saved");
+                ico.innerHTML = ICO_SAVE;
+                txt.textContent = "Salvar Minhas Preferências";
+              }, 2600);
+            } else {
+              ico.innerHTML = ICO_SAVE;
+              txt.textContent = "Salvar Minhas Preferências";
+              mostrarToast(
+                "cfg-toast-pessoal",
+                "cfg-toast-pessoal-msg",
+                (res && res.mensagem) ||
+                  "Preferências mantidas no navegador (falha ao gravar no banco)."
+              );
+            }
+          },
+          function () {
+            btn.disabled = false;
+            ico.innerHTML = ICO_SAVE;
+            txt.textContent = "Salvar Minhas Preferências";
+            mostrarToast(
+              "cfg-toast-pessoal",
+              "cfg-toast-pessoal-msg",
+              "Preferências mantidas no navegador! Verifique o callback AJAX_CONFIGURACOES no APEX."
+            );
+          }
+        );
+      });
+
+    // Salvar Parâmetros Globais COASIS (Exclusivo Admin -> SOFIA_CONFIG_SISTEMA)
+    document
+      .getElementById("btn-salvar-admin")
+      .addEventListener("click", function () {
+        var btn = document.getElementById("btn-salvar-admin");
+        var ico = document.getElementById("ico-salvar-admin");
+        var txt = document.getElementById("txt-salvar-admin");
+
+        var bannerObj = {
+          ativo: document.getElementById("adm-banner-ativo-chk").checked,
+          tipo: document.getElementById("adm-banner-tipo").value,
+          texto: document.getElementById("adm-banner-texto").value.trim(),
+        };
+
+        btn.disabled = true;
+        ico.innerHTML = ICO_SPIN;
+        txt.textContent = "Aplicando na Unidade...";
+
+        requisitarAjax(
+          {
+            x01: "SALVAR_ADMIN",
+            x02: document.getElementById("adm-criterios-global").value,
+            x03: document.getElementById("adm-travar-colab-chk").checked ? "S" : "N",
+            x04: bannerObj.ativo ? "S" : "N",
+            x05: bannerObj.tipo,
+            x06: bannerObj.texto,
+            x07: document.getElementById("dev-fonte-opme").value,
+            x08: document.getElementById("dev-tolerancia-k").value,
+            x09: document.getElementById("dev-telemetria-chk").checked ? "S" : "N",
+          },
+          function (res) {
+            btn.disabled = false;
+            ico.innerHTML = ICO_CHECK;
+            txt.textContent = "Parâmetros Aplicados";
+            if (motorTema) motorTema.salvarBannerGlobalCache(bannerObj);
+            mostrarToast(
+              "cfg-toast-admin",
+              "cfg-toast-admin-msg",
+              (res && res.mensagem) ||
+                "Parâmetros institucionais da COASIS salvos com sucesso!"
+            );
+            setTimeout(function () {
+              ico.innerHTML = ICO_SAVE;
+              txt.textContent = "Aplicar Parâmetros Globais da COASIS";
+            }, 2600);
+          },
+          function () {
+            btn.disabled = false;
+            ico.innerHTML = ICO_SAVE;
+            txt.textContent = "Aplicar Parâmetros Globais da COASIS";
+          }
+        );
+      });
+
+    // Invalidar Cache Global (Exclusivo Admin)
+    document
+      .getElementById("btn-invalidar-cache-global")
+      .addEventListener("click", function () {
+        requisitarAjax({ x01: "LIMPAR_CACHE_GLOBAL" }, function (res) {
+          if (res && res.ok) {
+            document.getElementById("lbl-cache-global").textContent =
+              "Invalidar Cache Global (v" + (res.cacheVersao || "2") + ")";
+            mostrarToast(
+              "cfg-toast-admin",
+              "cfg-toast-admin-msg",
+              res.mensagem || "Cache global invalidado!"
+            );
+          }
+        });
+      });
+
+    sincronizarCamposComPrefs();
+    requisitarAjax({ x01: "CARREGAR" }, aplicarDadosDoServidor);
+  }
+
+  window.SOFIA_CONFIGURACOES = {
+    init: init,
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      if (document.getElementById("sofia-config-root")) {
+        init("AJAX_CONFIGURACOES");
+      }
+    });
+  } else if (document.getElementById("sofia-config-root")) {
+    setTimeout(function () {
+      init("AJAX_CONFIGURACOES");
+    }, 0);
+  }
+})();
+</script>
+</body>
+</html>
