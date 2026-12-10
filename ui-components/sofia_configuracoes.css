@@ -542,12 +542,12 @@ html[data-sofia-theme="escuro"] #sofia-config-root .cfg-tag.colab {
 /* Seletor Visual de 3 Temas (Claro, Escuro, Contraste) */
 #sofia-config-root .cfg-theme-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
   margin-bottom: 20px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 600px) {
   #sofia-config-root .cfg-theme-grid {
     grid-template-columns: 1fr;
   }
