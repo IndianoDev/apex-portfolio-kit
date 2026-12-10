@@ -1,0 +1,1340 @@
+/* ==========================================================================
+   COASIS / SIS — Painel de Controle de OPME (Oracle APEX 23.2.0 · SOFIA-COASIS)
+   Tema "Glassmorphism Institucional" (vidro fosco translúcido) desenhado para
+   flutuar sobre o background azul/branco da SOFIA sem escondê-lo.
+   Estilos 100% isolados em #coasis-opme-root.
+   ========================================================================== */
+
+#coasis-opme-root,
+#coasis-opme-root * {
+    box-sizing: border-box;
+}
+
+#coasis-opme-root {
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-bg-strong: rgba(255, 255, 255, 0.91);
+    --glass-border: rgba(255, 255, 255, 0.95);
+    --glass-line: rgba(1, 86, 133, 0.14);
+    --glass-shadow: 0 8px 24px rgba(1, 86, 133, 0.12), 0 1px 3px rgba(1, 86, 133, 0.06);
+    --bg-input: rgba(243, 249, 255, 0.94);
+    --bg-hover: rgba(2, 148, 219, 0.09);
+    --text-main: #07223B;
+    --text-muted: #3F5F7F;
+    --text-dim: #5E7A99;
+    --sofia-blue: #015685;
+    --sofia-navy: #013B5C;
+    --sofia-cyan: #0294DB;
+    --sofia-sky: #4AB8E8;
+    --sofia-teal: #0294DB;
+    --sofia-coral: #F87B68;
+    --sofia-alert: #A91E0D;
+    background: transparent;
+    color: var(--text-main);
+    font-family: "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+    padding: 8px 12px 6px 12px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Barra superior em cápsula de vidro fosco */
+#coasis-opme-root .co-topbar {
+    position: relative;
+    z-index: 200;
+    display: grid;
+    grid-template-columns: auto 1.55fr 0.88fr 2.05fr 1.75fr auto;
+    gap: 11px;
+    align-items: end;
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    border-radius: 13px;
+    padding: 10px 14px;
+}
+
+#coasis-opme-root .co-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    align-self: center;
+    padding-right: 16px;
+    border-right: 1px solid rgba(1, 86, 133, 0.14);
+}
+
+#coasis-opme-root .co-brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: linear-gradient(145deg, #FFFFFF 0%, #EFF7FF 100%);
+    border: 1px solid rgba(2, 148, 219, 0.26);
+    box-shadow: 0 4px 12px rgba(1, 86, 133, 0.13), inset 0 1px 0 #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 4px;
+}
+
+#coasis-opme-root .co-brand-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+#coasis-opme-root .co-brand-txt {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+#coasis-opme-root .co-brand .sup {
+    color: var(--sofia-cyan);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+#coasis-opme-root .co-brand .tit {
+    color: var(--sofia-blue);
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.12;
+    white-space: nowrap;
+}
+
+#coasis-opme-root .co-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: relative;
+    min-width: 0;
+}
+
+#coasis-opme-root .co-field label {
+    color: var(--text-muted);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.35px;
+    text-transform: uppercase;
+    margin: 0;
+    padding-left: 2px;
+}
+
+#coasis-opme-root .co-date-group {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 4px;
+    align-items: center;
+    background: var(--bg-input);
+    border: 1px solid rgba(0, 92, 169, 0.22);
+    border-radius: 9px;
+    height: 36px;
+    padding: 0 6px;
+    transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+#coasis-opme-root .co-date-group:focus-within {
+    background: #FFFFFF;
+    border-color: var(--sofia-blue);
+    box-shadow: 0 0 0 3px rgba(0, 92, 169, 0.13);
+}
+
+#coasis-opme-root .co-date-group input[type="date"] {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    height: 32px;
+    padding: 0 4px;
+    font-size: 12px;
+}
+
+#coasis-opme-root .co-date-group input[type="date"]:focus {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+#coasis-opme-root .co-date-sep {
+    color: var(--text-dim);
+    font-size: 11px;
+    font-weight: 600;
+    background: rgba(1, 86, 133, 0.08);
+    padding: 2px 7px;
+    border-radius: 99px;
+}
+
+#coasis-opme-root input[type="date"],
+#coasis-opme-root input[type="text"],
+#coasis-opme-root select,
+#coasis-opme-root .co-multibtn {
+    background: var(--bg-input);
+    color: var(--text-main);
+    border: 1px solid rgba(0, 92, 169, 0.22);
+    border-radius: 9px;
+    height: 36px;
+    padding: 0 11px;
+    font-size: 12.5px;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    color-scheme: light;
+}
+
+#coasis-opme-root .co-search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+#coasis-opme-root .co-search-ico {
+    position: absolute;
+    left: 11px;
+    width: 15px;
+    height: 15px;
+    color: var(--sofia-blue);
+    opacity: 0.72;
+    pointer-events: none;
+}
+
+#coasis-opme-root .co-search-box input[type="text"] {
+    padding-left: 33px;
+}
+
+#coasis-opme-root input::placeholder {
+    color: #7D95B0;
+}
+
+#coasis-opme-root input:focus,
+#coasis-opme-root select:focus,
+#coasis-opme-root .co-multibtn:focus {
+    background: #FFFFFF;
+    border-color: var(--sofia-blue);
+    box-shadow: 0 0 0 3px rgba(0, 92, 169, 0.13);
+}
+
+#coasis-opme-root .co-multibtn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    text-align: left;
+}
+
+#coasis-opme-root .co-multipop {
+    display: none;
+    position: absolute;
+    top: 58px;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(3, 106, 202, 0.32);
+    border-radius: 10px;
+    padding: 6px;
+    z-index: 9999;
+    box-shadow: 0 14px 32px rgba(3, 62, 115, 0.22);
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+#coasis-opme-root .co-multipop.open {
+    display: block;
+}
+
+#coasis-opme-root .co-multiitem {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 7px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--text-main);
+}
+
+#coasis-opme-root .co-multiitem:hover {
+    background: var(--bg-hover);
+}
+
+#coasis-opme-root .co-equip-pop {
+    left: 0;
+    right: 0;
+    min-width: 100%;
+    max-height: 260px;
+    padding: 6px;
+}
+
+#coasis-opme-root .co-equip-item {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    padding: 6px 9px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--text-main);
+    line-height: 1.35;
+}
+
+#coasis-opme-root .co-equip-item:hover {
+    background: var(--bg-hover);
+}
+
+#coasis-opme-root .co-equip-cod {
+    font-weight: 700;
+    color: var(--sofia-blue);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+#coasis-opme-root .co-equip-sep {
+    color: var(--text-dim);
+    flex-shrink: 0;
+}
+
+#coasis-opme-root .co-equip-desc {
+    color: var(--text-main);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+}
+
+#coasis-opme-root .co-equip-cnt {
+    font-size: 11px;
+    color: var(--text-dim);
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-left: 6px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Popover de seleção múltipla de Prestador */
+#coasis-opme-root .co-prest-pop {
+    left: 0;
+    right: 0;
+    min-width: 310px;
+    max-height: 280px;
+    padding: 6px;
+}
+
+#coasis-opme-root .co-prest-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3px 8px 6px 8px;
+    margin-bottom: 3px;
+    border-bottom: 1px solid rgba(1, 86, 133, 0.12);
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+#coasis-opme-root .co-prest-clear {
+    background: none;
+    border: none;
+    color: var(--sofia-blue);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+}
+
+#coasis-opme-root .co-prest-clear:hover {
+    text-decoration: underline;
+}
+
+#coasis-opme-root .co-prest-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 8px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--text-main);
+    line-height: 1.3;
+}
+
+#coasis-opme-root .co-prest-item:hover {
+    background: var(--bg-hover);
+}
+
+#coasis-opme-root .co-prest-item.selected {
+    background: rgba(2, 148, 219, 0.12);
+    font-weight: 600;
+}
+
+#coasis-opme-root .co-prest-chk {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    border: 1.5px solid rgba(1, 86, 133, 0.42);
+    background: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: #FFFFFF;
+    flex-shrink: 0;
+}
+
+#coasis-opme-root .co-prest-item.selected .co-prest-chk {
+    background: var(--sofia-blue);
+    border-color: var(--sofia-blue);
+}
+
+#coasis-opme-root .co-prest-nome {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#coasis-opme-root .co-prest-meta {
+    font-size: 10.5px;
+    color: var(--text-dim);
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+#coasis-opme-root .co-search-box input.has-sel {
+    background: rgba(225, 239, 252, 0.85);
+    border-color: var(--sofia-blue);
+    font-weight: 600;
+    color: var(--sofia-navy);
+}
+
+/* Alternador Prestador | Material, ações de cabeçalho e botão "?" */
+#coasis-opme-root .co-seg {
+    display: inline-flex;
+    background: rgba(1, 86, 133, 0.08);
+    border: 1px solid rgba(1, 86, 133, 0.18);
+    border-radius: 7px;
+    padding: 2px;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+#coasis-opme-root .co-seg button {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    line-height: 1.2;
+}
+
+#coasis-opme-root .co-seg button:hover {
+    color: var(--sofia-blue);
+}
+
+#coasis-opme-root .co-seg button.active {
+    background: var(--sofia-blue);
+    color: #FFFFFF;
+    box-shadow: 0 1px 3px rgba(1, 86, 133, 0.22);
+}
+
+#coasis-opme-root .co-head-acts {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+#coasis-opme-root .co-help-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    margin-left: 5px;
+    border-radius: 50%;
+    border: 1px solid rgba(1, 86, 133, 0.35);
+    background: rgba(225, 239, 252, 0.9);
+    color: var(--sofia-blue);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+    vertical-align: middle;
+    transition: all 0.14s ease;
+}
+
+#coasis-opme-root .co-help-btn:hover,
+#coasis-opme-root .co-help-btn.active {
+    background: var(--sofia-blue);
+    color: #FFFFFF;
+    border-color: var(--sofia-blue);
+}
+
+.co-help-pop {
+    display: none;
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 99998;
+    width: 480px;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    box-sizing: border-box;
+    background: #FFFFFF;
+    border: 1px solid rgba(1, 86, 133, 0.28);
+    border-radius: 14px;
+    padding: 18px 22px;
+    /* sombra + véu escuro atrás do card para destacar a leitura */
+    box-shadow: 0 0 0 100vmax rgba(4, 25, 48, 0.42), 0 20px 44px rgba(4, 25, 48, 0.32);
+    color: var(--text-main, #0B2540);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.co-help-pop.open {
+    display: block;
+}
+
+.co-help-pop .co-help-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 7px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(1, 86, 133, 0.12);
+}
+
+.co-help-pop .co-help-head strong {
+    font-size: 13px;
+    color: var(--sofia-navy);
+}
+
+.co-help-pop .co-help-close {
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 2px;
+}
+
+.co-help-pop .co-help-close:hover {
+    color: var(--text-main);
+}
+
+.co-help-pop .co-help-sec {
+    margin-top: 8px;
+}
+
+.co-help-pop .co-help-sec-tit {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--sofia-blue);
+    margin-bottom: 3px;
+}
+
+.co-help-pop .co-help-list {
+    margin: 4px 0 0 0;
+    padding-left: 16px;
+}
+
+.co-help-pop .co-help-list li {
+    margin-bottom: 3px;
+}
+
+.co-help-pop .co-help-note {
+    margin-top: 8px;
+    padding: 6px 9px;
+    border-radius: 7px;
+    background: rgba(243, 249, 255, 0.95);
+    border-left: 3px solid var(--sofia-cyan);
+    color: var(--text-muted);
+    font-size: 11.2px;
+}
+
+#coasis-opme-root .co-trunc-prest {
+    max-width: 175px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#coasis-opme-root .co-btn {
+    background: linear-gradient(180deg, #F2F8FF 0%, #E1EFFC 100%);
+    color: var(--sofia-blue);
+    border: 1px solid rgba(0, 92, 169, 0.28);
+    border-radius: 9px;
+    height: 36px;
+    padding: 0 15px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+}
+
+#coasis-opme-root .co-btn:hover {
+    background: var(--sofia-blue);
+    color: #FFFFFF;
+    border-color: var(--sofia-blue);
+}
+
+#coasis-opme-root .co-btn-sm {
+    height: 25px;
+    padding: 0 10px;
+    font-size: 11px;
+    border-radius: 6px;
+}
+
+/* Barra de chips de cross-filter */
+#coasis-opme-root .co-chips {
+    display: none;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-main);
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    padding: 5px 12px;
+    box-shadow: var(--glass-shadow);
+}
+
+#coasis-opme-root .co-chips.active {
+    display: flex;
+}
+
+#coasis-opme-root .co-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #005CA9;
+    color: #FFFFFF;
+    border-radius: 20px;
+    padding: 2px 10px;
+    font-size: 11.5px;
+    font-weight: 500;
+}
+
+#coasis-opme-root .co-chip button {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+    padding: 0;
+    font-size: 13px;
+    line-height: 1;
+}
+
+#coasis-opme-root .co-chip button:hover {
+    color: #FFFFFF;
+}
+
+/* KPIs em cartões de vidro fosco */
+#coasis-opme-root .co-kpis {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+#coasis-opme-root .co-kpi {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px) saturate(135%);
+    -webkit-backdrop-filter: blur(12px) saturate(135%);
+    border: 1px solid var(--glass-border);
+    border-top: 3.5px solid var(--c, var(--sofia-blue));
+    box-shadow: var(--glass-shadow);
+    border-radius: 12px;
+    padding: 9px 14px;
+    min-height: 82px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#coasis-opme-root .co-kpi .t {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+}
+
+#coasis-opme-root .co-kpi .v {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.25;
+}
+
+#coasis-opme-root .co-kpi .s {
+    font-size: 11.5px;
+    color: var(--text-muted);
+}
+
+/* Grade de gráficos: linha 1 = gráfico principal em largura total; linha 2 = Situação + Tipo lado a lado */
+#coasis-opme-root .co-charts {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 10px;
+}
+
+#coasis-opme-root .co-card-main {
+    grid-column: 1 / -1;
+}
+
+#coasis-opme-root .co-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px) saturate(135%);
+    -webkit-backdrop-filter: blur(12px) saturate(135%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    border-radius: 12px;
+    padding: 10px 13px 8px 13px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+#coasis-opme-root .co-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+#coasis-opme-root .co-chart-tools {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+}
+
+#coasis-opme-root .co-tool-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    border: 1px solid rgba(1, 86, 133, 0.25);
+    background: rgba(243, 249, 255, 0.92);
+    color: var(--sofia-blue);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    font-size: 14px;
+    font-weight: 700;
+    transition: all 0.15s ease;
+}
+
+#coasis-opme-root .co-tool-btn svg {
+    width: 15px;
+    height: 15px;
+}
+
+#coasis-opme-root .co-tool-btn:hover {
+    background: #E1EFFC;
+    border-color: var(--sofia-blue);
+}
+
+#coasis-opme-root .co-tool-btn.active {
+    background: var(--sofia-blue);
+    color: #FFFFFF;
+    border-color: var(--sofia-blue);
+    box-shadow: 0 0 0 3px rgba(1, 86, 133, 0.16);
+}
+
+#coasis-opme-root .co-card-title {
+    color: var(--text-main);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+#coasis-opme-root .co-card-sub {
+    color: var(--text-muted);
+    font-size: 11.5px;
+    font-weight: 400;
+    margin-left: 6px;
+}
+
+#coasis-opme-root .co-plot {
+    width: 100%;
+    height: 325px;
+}
+
+/* Cursor de luvinha (estilo Google Maps) quando a lupa de navegação/zoom está ativa */
+#coasis-opme-root .co-plot.zoom-pan-ativo,
+#coasis-opme-root .co-plot.zoom-pan-ativo .nsewdrag,
+#coasis-opme-root .co-plot.zoom-pan-ativo .drag {
+    cursor: grab !important;
+}
+
+#coasis-opme-root .co-plot.custom-hover-ativo .hoverlayer {
+    display: none !important;
+}
+
+/* Card flutuante de informações da guia / equipamento no hover */
+#coasis-opme-root .co-hover-card {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 99999;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(3px);
+    transition: opacity 0.12s ease, transform 0.12s ease;
+    background: rgba(9, 31, 56, 0.97);
+    border: 1px solid rgba(74, 184, 232, 0.36);
+    border-radius: 10px;
+    padding: 10px 13px;
+    min-width: 268px;
+    max-width: 356px;
+    box-shadow: 0 12px 28px rgba(4, 19, 36, 0.30), 0 2px 6px rgba(4, 19, 36, 0.18);
+    color: #F4F8FC;
+    font-size: 12px;
+    line-height: 1.42;
+}
+
+#coasis-opme-root .co-hover-card.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#coasis-opme-root .co-hover-card.compact {
+    min-width: 210px;
+    padding: 8px 12px;
+}
+
+#coasis-opme-root .co-hc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+#coasis-opme-root .co-hc-id {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+}
+
+#coasis-opme-root .co-hc-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #FFFFFF;
+    letter-spacing: 0.1px;
+}
+
+#coasis-opme-root .co-hc-date {
+    font-size: 11.5px;
+    color: #9FC2E2;
+    font-weight: 500;
+}
+
+#coasis-opme-root .co-hc-sub {
+    font-size: 11.5px;
+    color: #C9DFF4;
+    margin-top: 3px;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+#coasis-opme-root .co-hc-badge {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    line-height: 1.35;
+}
+
+#coasis-opme-root .co-hc-badge.norm {
+    background: rgba(74, 184, 232, 0.18);
+    color: #92DAFA;
+    border: 1px solid rgba(74, 184, 232, 0.36);
+}
+
+#coasis-opme-root .co-hc-badge.alert {
+    background: rgba(248, 123, 104, 0.22);
+    color: #FFB8AD;
+    border: 1px solid rgba(248, 123, 104, 0.46);
+}
+
+#coasis-opme-root .co-hc-sep {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.12);
+    margin: 7px 0;
+}
+
+#coasis-opme-root .co-hc-vals {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+#coasis-opme-root .co-hc-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+#coasis-opme-root .co-hc-lbl {
+    color: #9CC0E0;
+    font-size: 11.5px;
+    white-space: nowrap;
+}
+
+#coasis-opme-root .co-hc-val {
+    color: #EBF4FC;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+#coasis-opme-root .co-hc-val.strong {
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 12.5px;
+}
+
+#coasis-opme-root .co-hc-meta {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 4px 10px;
+    font-size: 11.5px;
+    line-height: 1.35;
+    align-items: baseline;
+}
+
+#coasis-opme-root .co-hc-mk {
+    color: #96B8D8;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+#coasis-opme-root .co-hc-mv {
+    color: #F4F9FF;
+    font-weight: 600;
+    word-break: break-word;
+}
+
+#coasis-opme-root .co-hc-mv.muted {
+    color: #82A4C4;
+    font-weight: 400;
+}
+
+/* Diferença vs. média (card do Raio-X do prestador) */
+#coasis-opme-root .co-hc-val.up {
+    color: #FFB8AD;
+}
+
+#coasis-opme-root .co-hc-val.down {
+    color: #8EE6C4;
+}
+
+#coasis-opme-root .co-hc-foot {
+    margin-top: 7px;
+    font-size: 10.5px;
+    color: #82A4C4;
+    text-align: right;
+}
+
+/* Pílula de destaque no subtítulo do gráfico principal (ticket vs. média geral) */
+#coasis-opme-root .co-delta {
+    display: inline-block;
+    margin: 0 2px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+    border: 1px solid transparent;
+}
+
+#coasis-opme-root .co-delta.up {
+    background: rgba(230, 57, 70, 0.10);
+    color: #B4232F;
+    border-color: rgba(230, 57, 70, 0.30);
+}
+
+#coasis-opme-root .co-delta.down {
+    background: rgba(18, 165, 148, 0.10);
+    color: #0B7A6D;
+    border-color: rgba(18, 165, 148, 0.30);
+}
+
+#coasis-opme-root .co-delta.eq {
+    background: rgba(1, 86, 133, 0.08);
+    color: #015685;
+    border-color: rgba(1, 86, 133, 0.22);
+}
+
+#coasis-opme-root .co-plot.zoom-pan-ativo.is-grabbing,
+#coasis-opme-root .co-plot.zoom-pan-ativo.is-grabbing .nsewdrag,
+#coasis-opme-root .co-plot.zoom-pan-ativo.is-grabbing .drag,
+#coasis-opme-root .co-plot.zoom-pan-ativo:active .nsewdrag {
+    cursor: grabbing !important;
+}
+
+/* Grade de tabelas inferiores */
+#coasis-opme-root .co-tables {
+    display: grid;
+    grid-template-columns: 2.35fr 1.25fr;
+    gap: 10px;
+}
+
+#coasis-opme-root .co-table-wrap {
+    height: 210px;
+    overflow: auto;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid var(--glass-line);
+    border-radius: 8px;
+}
+
+#coasis-opme-root table.co-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+#coasis-opme-root table.co-tbl thead th {
+    position: sticky;
+    top: 0;
+    background: rgba(235, 244, 253, 0.97);
+    color: #1A3B63;
+    font-weight: 700;
+    text-align: left;
+    padding: 7px 8px;
+    border-bottom: 1px solid rgba(0, 90, 167, 0.18);
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+    z-index: 2;
+}
+
+#coasis-opme-root table.co-tbl thead th:hover {
+    color: var(--sofia-blue);
+}
+
+#coasis-opme-root table.co-tbl thead th.num,
+#coasis-opme-root table.co-tbl tbody td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+#coasis-opme-root table.co-tbl tbody td {
+    padding: 6px 8px;
+    border-bottom: 1px solid rgba(0, 90, 167, 0.08);
+    color: var(--text-main);
+    vertical-align: middle;
+}
+
+#coasis-opme-root table.co-tbl tbody tr:hover {
+    background: var(--bg-hover);
+}
+
+#coasis-opme-root table.co-tbl.clickable tbody tr {
+    cursor: pointer;
+}
+
+#coasis-opme-root table.co-tbl tbody tr.selected {
+    background: rgba(0, 92, 169, 0.16) !important;
+    font-weight: 600;
+}
+
+#coasis-opme-root .co-guia-link {
+    display: inline-block;
+    color: var(--sofia-blue);
+    font-weight: 600;
+    border-bottom: 1px dashed rgba(1, 86, 133, 0.42);
+    padding: 0 2px;
+    border-radius: 3px;
+    transition: background 0.14s ease, color 0.14s ease;
+}
+
+#coasis-opme-root .co-guia-link:hover {
+    background: rgba(2, 148, 219, 0.16);
+    color: var(--sofia-navy);
+    border-bottom-style: solid;
+}
+
+#coasis-opme-root .co-trunc {
+    max-width: 260px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#coasis-opme-root .co-score {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+}
+
+#coasis-opme-root .co-score-bar {
+    width: 44px;
+    height: 6px;
+    background: rgba(0, 90, 167, 0.14);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#coasis-opme-root .co-score-fill {
+    height: 100%;
+    background: var(--sofia-alert);
+    border-radius: 4px;
+}
+
+/* Barras horizontais interativas (Valor por tipo de material) */
+#coasis-opme-root .co-hbar-list {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding: 4px 2px 2px 2px;
+    gap: 4px;
+}
+
+#coasis-opme-root .co-hbar-row {
+    display: grid;
+    grid-template-columns: 188px 1fr auto;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 6px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s ease, opacity 0.15s ease;
+    user-select: none;
+}
+
+#coasis-opme-root .co-hbar-row.static {
+    cursor: default;
+}
+
+#coasis-opme-root .co-hbar-row:hover {
+    background: rgba(3, 106, 202, 0.08);
+}
+
+#coasis-opme-root .co-hbar-row.dimmed {
+    opacity: 0.32;
+}
+
+#coasis-opme-root .co-hbar-row.selected {
+    background: rgba(3, 106, 202, 0.12);
+    font-weight: 600;
+}
+
+#coasis-opme-root .co-hbar-label {
+    font-size: 11px;
+    color: var(--text-main);
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#coasis-opme-root .co-hbar-track {
+    height: 15px;
+    background: rgba(3, 106, 202, 0.08);
+    border-radius: 5px;
+    overflow: hidden;
+    position: relative;
+}
+
+#coasis-opme-root .co-hbar-fill {
+    height: 100%;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #015685 0%, #0294DB 65%, #4AB8E8 100%);
+    transition: width 0.25s ease;
+    min-width: 3px;
+}
+
+#coasis-opme-root .co-hbar-fill.outros {
+    background: linear-gradient(90deg, #7A9BB8 0%, #9BB8D3 100%);
+}
+
+#coasis-opme-root .co-hbar-val {
+    font-size: 10.5px;
+    color: var(--text-main);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    min-width: 86px;
+    text-align: right;
+}
+
+/* Estado de carregamento elegante integrado ao tema SOFIA */
+#coasis-opme-root .co-loading-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 68vh;
+    width: 100%;
+    padding: 24px;
+}
+
+#coasis-opme-root .co-loading-card {
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.96);
+    border-radius: 18px;
+    padding: 34px 48px 30px 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 18px 42px rgba(1, 86, 133, 0.16), 0 2px 8px rgba(1, 86, 133, 0.08);
+    min-width: 290px;
+}
+
+#coasis-opme-root .co-loading-emblem {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#coasis-opme-root .co-loading-emblem img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    z-index: 2;
+}
+
+#coasis-opme-root .co-spinner {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 3px solid rgba(2, 148, 219, 0.16);
+    border-top-color: #015685;
+    border-right-color: #0294DB;
+    border-bottom-color: #F87B68;
+    animation: coasisSpin 0.95s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+#coasis-opme-root .co-loading-title {
+    color: #082340;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+#coasis-opme-root .co-loading-bar {
+    width: 160px;
+    height: 4px;
+    background: rgba(3, 106, 202, 0.12);
+    border-radius: 99px;
+    overflow: hidden;
+    position: relative;
+}
+
+#coasis-opme-root .co-loading-bar::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -45%;
+    width: 45%;
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, transparent, #036ACA, #2B9CE0, transparent);
+    animation: coasisSlide 1.25s ease-in-out infinite;
+}
+
+@keyframes coasisSpin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes coasisSlide {
+    0% { left: -45%; }
+    100% { left: 100%; }
+}
+
+/* Estado de erro/aviso e rodapé em pílula translúcida */
+#coasis-opme-root .co-status {
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 36px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+    box-shadow: var(--glass-shadow);
+}
+
+#coasis-opme-root .co-footer {
+    background: rgba(255, 255, 255, 0.80);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    border-radius: 9px;
+    padding: 5px 12px;
+    color: #2B4868;
+    font-size: 11px;
+    line-height: 1.35;
+}
+
+/* Responsividade */
+@media (max-width: 1380px) {
+    #coasis-opme-root .co-topbar {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    #coasis-opme-root .co-brand {
+        border-right: none;
+        padding-right: 0;
+    }
+    #coasis-opme-root .co-charts {
+        grid-template-columns: 1fr 1.15fr;
+    }
+    #coasis-opme-root .co-tables {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 920px) {
+    #coasis-opme-root .co-topbar,
+    #coasis-opme-root .co-charts {
+        grid-template-columns: 1fr;
+    }
+    #coasis-opme-root .co-kpis {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    #coasis-opme-root .co-hbar-row {
+        grid-template-columns: 145px 1fr auto;
+    }
+}
