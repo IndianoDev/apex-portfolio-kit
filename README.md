@@ -8,6 +8,7 @@ Repositório público dedicado a soluções, geradores de código, componentes d
 - `ui-components/` — Componentes front-end reutilizáveis (`CSS` e `JS`) para temas globais, navegação, perfis, configurações e dashboards.
 - `previews/` — Pré-visualizações HTML estáticas e capturas de tela para demonstração visual das interfaces.
 - `scripts/` — Utilitários genéricos de limpeza, padronização e preparação de cargas (com exemplos utilizando apenas dados sintéticos).
+- `docs/` — Guias de arquitetura front-end, padrões de contraste WCAG 2.1 AA (`--si-*`) e integração de componentes no Oracle APEX.
 
 ## Boas Práticas de Segurança Adotadas
 
