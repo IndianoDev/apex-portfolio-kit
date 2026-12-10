@@ -27,18 +27,26 @@
    SOFIA-COASIS (App 219 · Oracle APEX 23.2.0) — Motor Global de Aparência
    Arquivo estático: #APP_FILES#sofia_tema_global.css
    Atua via atributos no <html>:
-     - data-sofia-theme="claro | escuro | contraste"
+     - data-sofia-theme="claro | escuro"
+     - data-sofia-theme-choice="claro | escuro"
+     - data-sofia-painel="1" (painéis/dashboards que permanecem sempre claros)
      - data-sofia-font="compacta | padrao | ampliada"
      - data-sofia-regua="1 | 0"
      - data-sofia-motion="reduzido | normal"
      - data-sofia-reuniao="1 | 0"
-   Quando o tema é "claro" (padrão), não interfere nas cores nativas da SOFIA.
+   Quando o tema é "claro" (padrão) ou a página é um painel sempre claro
+   (data-sofia-painel="1"), preserva integralmente o visual claro do conteúdo.
    ========================================================================== */
+
+/* Garante esquema nativo claro em páginas de painel (mesmo com tema escuro salvo) */
+html[data-sofia-painel="1"] {
+  color-scheme: light !important;
+}
 
 /* --------------------------------------------------------------------------
    1. MODO ESCURO (Noturno — Sala de Situação & Universal Theme 42)
    -------------------------------------------------------------------------- */
-html[data-sofia-theme="escuro"] {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) {
   color-scheme: dark;
   --bg-page: #0B1522;
   --card-bg: #122235;
@@ -52,39 +60,39 @@ html[data-sofia-theme="escuro"] {
   --sofia-cyan: #5CC4F0;
 }
 
-/* Fundo padrão das páginas (exceto Sala de Situação, que preserva seu background original) */
-html[data-sofia-theme="escuro"]:not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])):not(:has([class*="page-sofia-sds"])),
-html[data-sofia-theme="escuro"]:not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])):not(:has([class*="page-sofia-sds"])) body,
-html[data-sofia-theme="escuro"]:not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])):not(:has([class*="page-sofia-sds"])) .t-PageBody,
-html[data-sofia-theme="escuro"]:not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])):not(:has([class*="page-sofia-sds"])) .t-Body,
-html[data-sofia-theme="escuro"]:not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])):not(:has([class*="page-sofia-sds"])) .t-Body-main,
-html[data-sofia-theme="escuro"]:not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])):not(:has([class*="page-sofia-sds"])) .t-Body-content,
-html[data-sofia-theme="escuro"] .sofia-shell,
-html[data-sofia-theme="escuro"] .sofia-main {
+/* Fundo padrão das páginas (exceto Sala de Situação e Painéis sempre claros) */
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]):not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])):not(:has([class*="page-sofia-sds"])),
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]):not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])):not(:has([class*="page-sofia-sds"])) body,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]):not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])):not(:has([class*="page-sofia-sds"])) .t-PageBody,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]):not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])):not(:has([class*="page-sofia-sds"])) .t-Body,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]):not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])):not(:has([class*="page-sofia-sds"])) .t-Body-main,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]):not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])):not(:has([class*="page-sofia-sds"])) .t-Body-content,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .sofia-shell,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .sofia-main {
   background-color: #0B1522 !important;
   background-image: radial-gradient(circle at 18% 0%, rgba(2, 148, 219, 0.12) 0%, transparent 48%),
                     radial-gradient(circle at 88% 100%, rgba(1, 86, 133, 0.16) 0%, transparent 52%) !important;
   color: #E8F1FA !important;
 }
 
-/* Sala de Situação: mantém camadas estruturais transparentes sem fundo sólido sobreposto */
-html[data-sofia-theme="escuro"][data-sofia-sds="1"] .t-Body,
-html[data-sofia-theme="escuro"][data-sofia-sds="1"] .t-Body-main,
-html[data-sofia-theme="escuro"][data-sofia-sds="1"] .t-Body-content,
-html[data-sofia-theme="escuro"][data-sofia-sds="1"] .t-Body-contentInner,
-html[data-sofia-theme="escuro"][data-sofia-sds="1"] .t-Footer,
-html[data-sofia-theme="escuro"][data-sofia-sds="1"] .t-Region:not(.t-DialogRegion),
-html[data-sofia-theme="escuro"]:has(link[href*="sala_situacao"]) .t-Body,
-html[data-sofia-theme="escuro"]:has(link[href*="sala_situacao"]) .t-Body-main,
-html[data-sofia-theme="escuro"]:has(link[href*="sala_situacao"]) .t-Body-content,
-html[data-sofia-theme="escuro"]:has(link[href*="sala_situacao"]) .t-Body-contentInner,
-html[data-sofia-theme="escuro"]:has(link[href*="sala_situacao"]) .t-Footer,
-html[data-sofia-theme="escuro"]:has(link[href*="sala_situacao"]) .t-Region:not(.t-DialogRegion),
-html[data-sofia-theme="escuro"] body[class*="page-sofia-sds"] .t-Body,
-html[data-sofia-theme="escuro"] body[class*="page-sofia-sds"] .t-Body-main,
-html[data-sofia-theme="escuro"] body[class*="page-sofia-sds"] .t-Body-content,
-html[data-sofia-theme="escuro"] body[class*="page-sofia-sds"] .t-Footer,
-html[data-sofia-theme="escuro"] body[class*="page-sofia-sds"] .t-Region:not(.t-DialogRegion) {
+/* Sala de Situação (páginas não-painel): mantém camadas estruturais transparentes */
+html[data-sofia-theme="escuro"][data-sofia-sds="1"]:not([data-sofia-painel="1"]) .t-Body,
+html[data-sofia-theme="escuro"][data-sofia-sds="1"]:not([data-sofia-painel="1"]) .t-Body-main,
+html[data-sofia-theme="escuro"][data-sofia-sds="1"]:not([data-sofia-painel="1"]) .t-Body-content,
+html[data-sofia-theme="escuro"][data-sofia-sds="1"]:not([data-sofia-painel="1"]) .t-Body-contentInner,
+html[data-sofia-theme="escuro"][data-sofia-sds="1"]:not([data-sofia-painel="1"]) .t-Footer,
+html[data-sofia-theme="escuro"][data-sofia-sds="1"]:not([data-sofia-painel="1"]) .t-Region:not(.t-DialogRegion),
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]):has(link[href*="sala_situacao"]) .t-Body,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]):has(link[href*="sala_situacao"]) .t-Body-main,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]):has(link[href*="sala_situacao"]) .t-Body-content,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]):has(link[href*="sala_situacao"]) .t-Body-contentInner,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]):has(link[href*="sala_situacao"]) .t-Footer,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]):has(link[href*="sala_situacao"]) .t-Region:not(.t-DialogRegion),
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) body[class*="page-sofia-sds"] .t-Body,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) body[class*="page-sofia-sds"] .t-Body-main,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) body[class*="page-sofia-sds"] .t-Body-content,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) body[class*="page-sofia-sds"] .t-Footer,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) body[class*="page-sofia-sds"] .t-Region:not(.t-DialogRegion) {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
@@ -92,7 +100,7 @@ html[data-sofia-theme="escuro"] body[class*="page-sofia-sds"] .t-Region:not(.t-D
   box-shadow: none !important;
 }
 
-/* Header Superior unificado em camada única (igual ao Modo Claro, sem caixa interna extra) */
+/* Header Superior Global — segue sempre o tema escolhido pelo usuário (inclusive nos painéis) */
 html[data-sofia-theme="escuro"] header#t_Header,
 html[data-sofia-theme="escuro"] header#t_Header .t-Header-branding,
 html[data-sofia-theme="escuro"] header#t_Header.t-Header-navBar,
@@ -135,6 +143,60 @@ html[data-sofia-theme="escuro"] .sofia-header-reminders__alert {
   border-color: #071F36 !important;
 }
 
+/* Botão rápido de alternância de tema na navbar (🌙 / ☀️) */
+.sofia-nav-tema-item {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  list-style: none !important;
+  margin: 0 2px !important;
+  padding: 0 !important;
+}
+
+#sofia-nav-tema-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  min-width: 34px !important;
+  height: 34px;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: #FFFFFF !important;
+  cursor: pointer !important;
+  line-height: 1 !important;
+  vertical-align: middle !important;
+  transition: background-color 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+}
+
+#sofia-nav-tema-btn:hover {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  color: #FFFFFF !important;
+}
+
+#sofia-nav-tema-btn:active {
+  transform: scale(0.95);
+}
+
+#sofia-nav-tema-btn:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.92) !important;
+  outline-offset: 1px !important;
+  background-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+#sofia-nav-tema-btn svg {
+  width: 17px !important;
+  height: 17px !important;
+  display: block !important;
+  flex-shrink: 0 !important;
+  pointer-events: none !important;
+}
+
 html[data-sofia-theme="escuro"] .sofia-topbar-center,
 html[data-sofia-theme="escuro"] .sim-instituicao {
   color: #D6E8F8 !important;
@@ -142,110 +204,108 @@ html[data-sofia-theme="escuro"] .sim-instituicao {
   background: rgba(255, 255, 255, 0.05) !important;
 }
 
-html[data-sofia-theme="escuro"] #t_TreeNav,
-html[data-sofia-theme="escuro"] .t-Body-nav,
-html[data-sofia-theme="escuro"] .sofia-sidebar,
-html[data-sofia-theme="escuro"] .segunda-instancia-sidebar {
+/* Navegação lateral global (exceto sidebar própria da Segunda Instância, tratada na seção 1.B) */
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #t_TreeNav,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .t-Body-nav,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .sofia-sidebar {
   background: #08121E !important;
   border-right: 1px solid #193048 !important;
 }
 
-html[data-sofia-theme="escuro"] .a-TreeView-node,
-html[data-sofia-theme="escuro"] .a-TreeView-content,
-html[data-sofia-theme="escuro"] .sofia-nav-item,
-html[data-sofia-theme="escuro"] .segunda-instancia-links a {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .a-TreeView-node,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .a-TreeView-content,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .sofia-nav-item {
   color: #CFE2F4 !important;
   border-bottom-color: rgba(255, 255, 255, 0.05) !important;
 }
 
-html[data-sofia-theme="escuro"] .a-TreeView-content:hover,
-html[data-sofia-theme="escuro"] .sofia-nav-item:hover,
-html[data-sofia-theme="escuro"] .segunda-instancia-links a:hover {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .a-TreeView-content:hover,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .sofia-nav-item:hover {
   background: rgba(2, 148, 219, 0.14) !important;
 }
 
-html[data-sofia-theme="escuro"] .a-TreeView-content.is-current,
-html[data-sofia-theme="escuro"] .a-TreeView-content.is-selected,
-html[data-sofia-theme="escuro"] .sofia-nav-item.active {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .a-TreeView-content.is-current,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .a-TreeView-content.is-selected,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .sofia-nav-item.active {
   background: #12263C !important;
   color: #FFFFFF !important;
   border-left-color: #38BDF8 !important;
 }
 
-html[data-sofia-theme="escuro"] .t-Body-title,
-html[data-sofia-theme="escuro"] .t-BreadcrumbRegion,
-html[data-sofia-theme="escuro"] .sofia-breadcrumb,
-html[data-sofia-theme="escuro"] .sofia-sds-page__hero {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .t-Body-title,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .t-BreadcrumbRegion,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .sofia-breadcrumb,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .sofia-sds-page__hero {
   background: #0F1D2E !important;
   border-color: #1E3650 !important;
   color: #E8F1FA !important;
 }
 
-html[data-sofia-theme="escuro"] .t-Breadcrumb-label,
-html[data-sofia-theme="escuro"] .sofia-breadcrumb h1,
-html[data-sofia-theme="escuro"] .sofia-sds-page__heading h1 {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .t-Breadcrumb-label,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .sofia-breadcrumb h1,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .sofia-sds-page__heading h1 {
   color: #F0F6FC !important;
 }
 
-html[data-sofia-theme="escuro"] .sofia-sds-page__heading p,
-html[data-sofia-theme="escuro"] .sofia-sds-page__eyebrow {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .sofia-sds-page__heading p,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .sofia-sds-page__eyebrow {
   color: #B5CBE0 !important;
 }
 
 /* Regiões, Relatórios, Cards e Formulários padrão do APEX 23.2 */
-html[data-sofia-theme="escuro"]:not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])) .t-Region:not(#coasis-opme-region):not(#sofia-meu-perfil-region):not(#sofia-config-region):not(#sofia-dashboard-content):not(#sofia-sds-dashboard-main):not(#sofia-perfil-header-sync):not(#sofia-tema-global-assets):not(#senado-header-logo):not(.t-Region--noUI):not(.t-Region--noBg),
-html[data-sofia-theme="escuro"] .t-Region--scrollBody:not(.segunda-instancia-sidebar),
-html[data-sofia-theme="escuro"] .t-Card-wrap,
-html[data-sofia-theme="escuro"] .t-Card,
-html[data-sofia-theme="escuro"] .a-CardView,
-html[data-sofia-theme="escuro"] .a-IRR-container,
-html[data-sofia-theme="escuro"] .t-DialogRegion {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]):not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])) .t-Region:not(#coasis-opme-region):not(#sofia-meu-perfil-region):not(#sofia-config-region):not(#sofia-dashboard-content):not(#sofia-sds-dashboard-main):not(#sofia-perfil-header-sync):not(#sofia-tema-global-assets):not(#instituicao-header-logo):not(.t-Region--noUI):not(.t-Region--noBg),
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .t-Region--scrollBody:not(.segunda-instancia-sidebar),
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .t-Card-wrap,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .t-Card,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .a-CardView,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .a-IRR-container,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .t-DialogRegion {
   background-color: #122235 !important;
   border-color: #223B57 !important;
   color: #E8F1FA !important;
 }
 
-html[data-sofia-theme="escuro"] .t-Card-title,
-html[data-sofia-theme="escuro"] .a-CardView-title,
-html[data-sofia-theme="escuro"] .t-Form-label {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .t-Card-title,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .a-CardView-title,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .t-Form-label {
   color: #CFE2F4 !important;
 }
 
-html[data-sofia-theme="escuro"] .t-Card-desc,
-html[data-sofia-theme="escuro"] .t-Card-info,
-html[data-sofia-theme="escuro"] .a-CardView-mainContent,
-html[data-sofia-theme="escuro"] .a-CardView-subTitle {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .t-Card-desc,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .t-Card-info,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .a-CardView-mainContent,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .a-CardView-subTitle {
   color: #B5CBE0 !important;
 }
 
 /* Página Inicial SOFIA: Hero e Cards de Módulos com contraste nas cores originais */
-html[data-sofia-theme="escuro"] [data-sofia-surface="hero"] {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) [data-sofia-surface="hero"] {
   background: linear-gradient(135deg, #0E2338 0%, #0B2E4E 56%, #0E3B63 100%) !important;
   border: 1px solid rgba(74, 184, 232, 0.3) !important;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34) !important;
   color: #E8F3FC !important;
 }
 
-html[data-sofia-theme="escuro"] [data-sofia-surface="hero"] h1,
-html[data-sofia-theme="escuro"] [data-sofia-surface="hero"] h2 {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) [data-sofia-surface="hero"] h1,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) [data-sofia-surface="hero"] h2 {
   color: #F2F9FF !important;
 }
 
-html[data-sofia-theme="escuro"] [data-sofia-surface="hero"] p {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) [data-sofia-surface="hero"] p {
   color: #C2D8EC !important;
 }
 
-html[data-sofia-theme="escuro"] [data-sofia-hero-eyebrow="1"] {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) [data-sofia-hero-eyebrow="1"] {
   color: #4AB8E8 !important;
 }
 
-html[data-sofia-theme="escuro"] [data-sofia-hero-logo="1"] {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) [data-sofia-hero-logo="1"] {
   background: #F2F8FD !important;
   border: 1px solid rgba(74, 184, 232, 0.36) !important;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22) !important;
 }
 
-html[data-sofia-theme="escuro"] [data-sofia-surface="card"] {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) [data-sofia-surface="card"] {
   background-color: #13273E !important;
   background-image: none !important;
   border: 1px solid rgba(2, 148, 219, 0.32) !important;
@@ -253,54 +313,54 @@ html[data-sofia-theme="escuro"] [data-sofia-surface="card"] {
   color: #E4F0FB !important;
 }
 
-html[data-sofia-theme="escuro"] [data-sofia-surface="card"][data-sofia-bg-grad="1"] {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) [data-sofia-surface="card"][data-sofia-bg-grad="1"] {
   background-image: linear-gradient(180deg, #142B44 0%, #0F2034 100%) !important;
 }
 
-html[data-sofia-theme="escuro"] [data-sofia-surface="card"]:hover {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) [data-sofia-surface="card"]:hover {
   background-color: #17304C !important;
   border-color: #4AB8E8 !important;
   box-shadow: 0 10px 26px rgba(2, 148, 219, 0.22) !important;
 }
 
-html[data-sofia-theme="escuro"] [data-sofia-surface="card"] h2,
-html[data-sofia-theme="escuro"] [data-sofia-surface="card"] h3,
-html[data-sofia-theme="escuro"] [data-sofia-surface="card"] h4,
-html[data-sofia-theme="escuro"] [data-sofia-surface="card"] [data-sofia-card-title="1"] {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) [data-sofia-surface="card"] h2,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) [data-sofia-surface="card"] h3,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) [data-sofia-surface="card"] h4,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) [data-sofia-surface="card"] [data-sofia-card-title="1"] {
   color: #7DD3FC !important;
 }
 
-html[data-sofia-theme="escuro"] [data-sofia-surface="card"] p,
-html[data-sofia-theme="escuro"] [data-sofia-surface="card"] [data-sofia-card-desc="1"] {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) [data-sofia-surface="card"] p,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) [data-sofia-surface="card"] [data-sofia-card-desc="1"] {
   color: #BFD4E8 !important;
 }
 
-html[data-sofia-theme="escuro"] [data-sofia-badge="coral"] {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) [data-sofia-badge="coral"] {
   background-color: rgba(248, 123, 104, 0.18) !important;
   border: 1px solid rgba(248, 123, 104, 0.38) !important;
   color: #FECACA !important;
 }
 
-html[data-sofia-theme="escuro"] [data-sofia-badge="blue"] {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) [data-sofia-badge="blue"] {
   background-color: rgba(2, 148, 219, 0.22) !important;
   border: 1px solid rgba(74, 184, 232, 0.38) !important;
   color: #BAE6FD !important;
 }
 
 /* Central de Lembretes (Página 24) — adapta degradê azul dos itens NOVO e cards LIDO */
-html[data-sofia-theme="escuro"] .sofia-reminders-kicker {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .sofia-reminders-kicker {
   color: #4AB8E8 !important;
 }
 
-html[data-sofia-theme="escuro"] .sofia-reminders-header h1 {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .sofia-reminders-header h1 {
   color: #F0F6FC !important;
 }
 
-html[data-sofia-theme="escuro"] .sofia-reminders-header p {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .sofia-reminders-header p {
   color: #B5CBE0 !important;
 }
 
-html[data-sofia-theme="escuro"] .sofia-reminder-card {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .sofia-reminder-card {
   background-color: #13273E !important;
   background-image: none !important;
   border: 1px solid rgba(74, 184, 232, 0.26) !important;
@@ -308,13 +368,13 @@ html[data-sofia-theme="escuro"] .sofia-reminder-card {
   color: #E8F1FA !important;
 }
 
-html[data-sofia-theme="escuro"] .sofia-reminder-card:hover {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .sofia-reminder-card:hover {
   background-color: #17304C !important;
   border-color: rgba(74, 184, 232, 0.48) !important;
   box-shadow: 0 8px 22px rgba(2, 148, 219, 0.18) !important;
 }
 
-html[data-sofia-theme="escuro"] .sofia-reminder-card.is-new {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .sofia-reminder-card.is-new {
   border-left: 4px solid #38BDF8 !important;
   background-color: #13273E !important;
   background-image: linear-gradient(
@@ -325,7 +385,7 @@ html[data-sofia-theme="escuro"] .sofia-reminder-card.is-new {
   ) !important;
 }
 
-html[data-sofia-theme="escuro"] .sofia-reminder-card.is-new:hover {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .sofia-reminder-card.is-new:hover {
   border-left-color: #5CC4F0 !important;
   background-image: linear-gradient(
     90deg,
@@ -335,70 +395,71 @@ html[data-sofia-theme="escuro"] .sofia-reminder-card.is-new:hover {
   ) !important;
 }
 
-html[data-sofia-theme="escuro"] .sofia-reminder-card.is-read {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .sofia-reminder-card.is-read {
   background-color: #0F1E30 !important;
   background-image: none !important;
   border-color: #1F3752 !important;
   opacity: 0.9 !important;
 }
 
-html[data-sofia-theme="escuro"] .sofia-reminder-card.is-read:hover {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .sofia-reminder-card.is-read:hover {
   background-color: #13263C !important;
   border-color: #2B4B6E !important;
   opacity: 0.98 !important;
 }
 
-html[data-sofia-theme="escuro"] .sofia-reminder-card__status {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .sofia-reminder-card__status {
   background-color: #0294DB !important;
   color: #FFFFFF !important;
 }
 
-html[data-sofia-theme="escuro"] .is-read .sofia-reminder-card__status {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .is-read .sofia-reminder-card__status {
   background-color: rgba(146, 180, 202, 0.2) !important;
   border: 1px solid rgba(146, 180, 202, 0.36) !important;
   color: #C2D6E8 !important;
 }
 
-html[data-sofia-theme="escuro"] .sofia-reminder-card__module {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .sofia-reminder-card__module {
   color: #9FB8D0 !important;
 }
 
-html[data-sofia-theme="escuro"] .sofia-reminder-card__title {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .sofia-reminder-card__title {
   color: #F0F7FF !important;
 }
 
-html[data-sofia-theme="escuro"] .is-read .sofia-reminder-card__title {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .is-read .sofia-reminder-card__title {
   color: #CFE2F4 !important;
 }
 
-html[data-sofia-theme="escuro"] .sofia-reminder-card__message {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .sofia-reminder-card__message {
   color: #BFD4E8 !important;
 }
 
-html[data-sofia-theme="escuro"] .sofia-reminder-card__date {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .sofia-reminder-card__date {
   color: #8CAACE !important;
 }
 
-html[data-sofia-theme="escuro"] .sofia-reminders-empty {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .sofia-reminders-empty {
   background-color: rgba(15, 30, 48, 0.65) !important;
   border-color: #274463 !important;
   color: #9FB8D0 !important;
 }
 
-html[data-sofia-theme="escuro"] .sofia-reminders-empty > .fa {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .sofia-reminders-empty > .fa {
   color: #4AB8E8 !important;
 }
 
-html[data-sofia-theme="escuro"] .sofia-reminders-empty__title {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .sofia-reminders-empty__title {
   color: #E8F3FC !important;
 }
 
-html[data-sofia-theme="escuro"] .sofia-reminders-empty__text {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .sofia-reminders-empty__text {
   color: #9FB8D0 !important;
 }
 
-/* Rodapé Global (.t-Footer) no Modo Escuro — remove faixa branca e torna "Release 1.0" legível */
-html[data-sofia-theme="escuro"]:not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])) .t-Footer {
+/* Rodapé Global (.t-Footer) — segue o tema escolhido pelo usuário (inclusive nos painéis) */
+html[data-sofia-theme="escuro"]:not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])) .t-Footer,
+html[data-sofia-theme="escuro"][data-sofia-painel="1"] .t-Footer {
   background-color: #08121E !important;
   background-image: none !important;
   border-top: 1px solid #193048 !important;
@@ -424,450 +485,918 @@ html[data-sofia-theme="escuro"] .t-Footer-topButton {
 }
 
 /* Abas, Seletor de Modo, Upload de Anexos e Textos Escuros (ex.: Solicitação de Tecnologia) */
-html[data-sofia-theme="escuro"] .apex-rds,
-html[data-sofia-theme="escuro"] .t-TabsRegion-items,
-html[data-sofia-theme="escuro"] .t-Tabs,
-html[data-sofia-theme="escuro"] .t-NavTabs {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .apex-rds,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .t-TabsRegion-items,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .t-Tabs,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .t-NavTabs {
   border-bottom-color: #223B57 !important;
 }
 
-html[data-sofia-theme="escuro"] .apex-rds a,
-html[data-sofia-theme="escuro"] .apex-rds .apex-rds-item a,
-html[data-sofia-theme="escuro"] .apex-rds .apex-rds-item span,
-html[data-sofia-theme="escuro"] .t-Tabs .t-Tabs-link,
-html[data-sofia-theme="escuro"] .t-Tabs .t-Tabs-label,
-html[data-sofia-theme="escuro"] .t-NavTabs .t-NavTabs-link,
-html[data-sofia-theme="escuro"] .t-NavTabs .t-NavTabs-label,
-html[data-sofia-theme="escuro"] [role="tablist"] [role="tab"] {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .apex-rds a,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .apex-rds .apex-rds-item a,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .apex-rds .apex-rds-item span,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .t-Tabs .t-Tabs-link,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .t-Tabs .t-Tabs-label,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .t-NavTabs .t-NavTabs-link,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .t-NavTabs .t-NavTabs-label,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) [role="tablist"] [role="tab"] {
   color: #9FB6CC !important;
 }
 
-html[data-sofia-theme="escuro"] .apex-rds .apex-rds-item.apex-rds-selected a,
-html[data-sofia-theme="escuro"] .apex-rds .apex-rds-item.apex-rds-selected span,
-html[data-sofia-theme="escuro"] .t-Tabs .t-Tabs-item.is-active .t-Tabs-link,
-html[data-sofia-theme="escuro"] .t-Tabs .t-Tabs-item.is-active .t-Tabs-label,
-html[data-sofia-theme="escuro"] .t-NavTabs .t-NavTabs-item.is-active .t-NavTabs-link,
-html[data-sofia-theme="escuro"] [role="tablist"] [role="tab"][aria-selected="true"] {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .apex-rds .apex-rds-item.apex-rds-selected a,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .apex-rds .apex-rds-item.apex-rds-selected span,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .t-Tabs .t-Tabs-item.is-active .t-Tabs-link,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .t-Tabs .t-Tabs-item.is-active .t-Tabs-label,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .t-NavTabs .t-NavTabs-item.is-active .t-NavTabs-link,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) [role="tablist"] [role="tab"][aria-selected="true"] {
   color: #38BDF8 !important;
 }
 
-html[data-sofia-theme="escuro"] .apex-rds .apex-rds-item a:hover,
-html[data-sofia-theme="escuro"] .t-Tabs .t-Tabs-link:hover,
-html[data-sofia-theme="escuro"] .t-NavTabs .t-NavTabs-link:hover,
-html[data-sofia-theme="escuro"] [role="tablist"] [role="tab"]:hover {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .apex-rds .apex-rds-item a:hover,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .t-Tabs .t-Tabs-link:hover,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .t-NavTabs .t-NavTabs-link:hover,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) [role="tablist"] [role="tab"]:hover {
   color: #DCEEFF !important;
 }
 
-html[data-sofia-theme="escuro"] a-filedrop,
-html[data-sofia-theme="escuro"] .a-FileDrop,
-html[data-sofia-theme="escuro"] .apex-item-filedrop {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) a-filedrop,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .a-FileDrop,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .apex-item-filedrop {
   background-color: #0D1A29 !important;
   border-color: #294766 !important;
   color: #AABFD4 !important;
 }
 
-html[data-sofia-theme="escuro"] .a-FileDrop-heading,
-html[data-sofia-theme="escuro"] .a-FileDrop-description,
-html[data-sofia-theme="escuro"] .a-FileDrop-action,
-html[data-sofia-theme="escuro"] .a-FileDrop-action-choose,
-html[data-sofia-theme="escuro"] .a-FileDrop-icon,
-html[data-sofia-theme="escuro"] .a-FileDrop-filename,
-html[data-sofia-theme="escuro"] .a-FileDrop-size,
-html[data-sofia-theme="escuro"] .a-FileDrop-progressbar,
-html[data-sofia-theme="escuro"] .apex-item-file,
-html[data-sofia-theme="escuro"] .t-Form-itemText,
-html[data-sofia-theme="escuro"] .t-Form-helpText,
-html[data-sofia-theme="escuro"] .t-Form-value,
-html[data-sofia-theme="escuro"] .apex-item-display-only,
-html[data-sofia-theme="escuro"] .a-IRR-noDataMsg-text,
-html[data-sofia-theme="escuro"] .nodatafound {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .a-FileDrop-heading,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .a-FileDrop-description,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .a-FileDrop-action,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .a-FileDrop-action-choose,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .a-FileDrop-icon,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .a-FileDrop-filename,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .a-FileDrop-size,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .a-FileDrop-progressbar,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .apex-item-file,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .t-Form-itemText,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .t-Form-helpText,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .t-Form-value,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .apex-item-display-only,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .a-IRR-noDataMsg-text,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .nodatafound {
   color: #AABFD4 !important;
 }
 
-html[data-sofia-theme="escuro"] input::placeholder,
-html[data-sofia-theme="escuro"] textarea::placeholder {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) input::placeholder,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) textarea::placeholder {
   color: #8CA6C0 !important;
   opacity: 1;
 }
 
-html[data-sofia-theme="escuro"] input[type="file"]::file-selector-button {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) input[type="file"]::file-selector-button {
   background-color: #172C44 !important;
   border: 1px solid #2C4E72 !important;
   color: #C7DAEC !important;
   border-radius: 6px;
 }
 
-html[data-sofia-theme="escuro"] [data-sofia-dark-fix="muted"] {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) [data-sofia-dark-fix="muted"] {
   color: #AABFD4 !important;
 }
 
-html[data-sofia-theme="escuro"] [data-sofia-dark-fix="heading"] {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) [data-sofia-dark-fix="heading"] {
   color: #7DD3FC !important;
 }
 
-html[data-sofia-theme="escuro"] .t-Region-header {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .t-Region-header {
   background-color: #15283E !important;
   border-bottom-color: #223B57 !important;
   color: #E8F1FA !important;
 }
 
-html[data-sofia-theme="escuro"] .a-IRR-toolbar,
-html[data-sofia-theme="escuro"] .a-IRR-controlsContainer {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .a-IRR-toolbar,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .a-IRR-controlsContainer {
   background-color: #15283E !important;
   border-color: #223B57 !important;
   color: #CFE2F4 !important;
 }
 
-html[data-sofia-theme="escuro"] .a-IRR-table th,
-html[data-sofia-theme="escuro"] .t-Report-colHead {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .a-IRR-table th,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .t-Report-colHead {
   background-color: #172C44 !important;
   color: #B5CBE0 !important;
   border-color: #25415F !important;
 }
 
-html[data-sofia-theme="escuro"] .a-IRR-table td,
-html[data-sofia-theme="escuro"] .t-Report-cell {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .a-IRR-table td,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .t-Report-cell {
   background-color: #122235 !important;
   color: #E8F1FA !important;
   border-color: #1D334C !important;
 }
 
-html[data-sofia-theme="escuro"] .apex-item-text,
-html[data-sofia-theme="escuro"] .apex-item-select,
-html[data-sofia-theme="escuro"] .apex-item-textarea,
-html[data-sofia-theme="escuro"] .apex-item-popup-lov {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .apex-item-text,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .apex-item-select,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .apex-item-textarea,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .apex-item-popup-lov {
   background-color: #0D1A29 !important;
   border-color: #294766 !important;
   color: #F0F6FC !important;
 }
 
 /* Suporte ao Modo Escuro na Página 5 (Meu Perfil) */
-html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-header-bar,
-html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-card,
-html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-section,
-html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-actions-bar,
-html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-alert-modal,
-html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-banner-popover {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #sofia-meu-perfil-root .pf-header-bar,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #sofia-meu-perfil-root .pf-card,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #sofia-meu-perfil-root .pf-section,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #sofia-meu-perfil-root .pf-actions-bar,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #sofia-meu-perfil-root .pf-alert-modal,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #sofia-meu-perfil-root .pf-banner-popover {
   background: #122235 !important;
   border-color: #223B57 !important;
   color: #E8F1FA !important;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32) !important;
 }
 
-html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-header-left h1,
-html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-user-name,
-html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-section-title,
-html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-alert-title,
-html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-toggle-info strong {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #sofia-meu-perfil-root .pf-header-left h1,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #sofia-meu-perfil-root .pf-user-name,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #sofia-meu-perfil-root .pf-section-title,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #sofia-meu-perfil-root .pf-alert-title,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #sofia-meu-perfil-root .pf-toggle-info strong {
   color: #F0F6FC !important;
 }
 
-html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-section-head,
-html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-divider {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #sofia-meu-perfil-root .pf-section-head,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #sofia-meu-perfil-root .pf-divider {
   border-color: #1F3752 !important;
   background-color: transparent !important;
 }
 
-html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-input,
-html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-textarea {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #sofia-meu-perfil-root .pf-input,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #sofia-meu-perfil-root .pf-textarea {
   background: #0D1A29 !important;
   border-color: #294766 !important;
   color: #F0F6FC !important;
 }
 
-html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-input[readonly] {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #sofia-meu-perfil-root .pf-input[readonly] {
   background: #101E2F !important;
   color: #8EAECF !important;
 }
 
-html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-toggle-row,
-html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-perm-box,
-html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-completion-box {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #sofia-meu-perfil-root .pf-toggle-row,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #sofia-meu-perfil-root .pf-perm-box,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #sofia-meu-perfil-root .pf-completion-box {
   background: #0F1D2E !important;
   border-color: #203954 !important;
 }
 
-html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-btn-outline,
-html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-perm-more-btn,
-html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .lock-tag,
-html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .rbac-mode-banner.operacional {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #sofia-meu-perfil-root .pf-btn-outline,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #sofia-meu-perfil-root .pf-perm-more-btn,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #sofia-meu-perfil-root .lock-tag,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #sofia-meu-perfil-root .rbac-mode-banner.operacional {
   background: #172B42 !important;
   border-color: #2B4B6E !important;
   color: #D5E8FA !important;
 }
 
-html[data-sofia-theme="escuro"] #sofia-meu-perfil-root .pf-perm-chip {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #sofia-meu-perfil-root .pf-perm-chip {
   background: rgba(2, 148, 219, 0.18) !important;
   border-color: rgba(74, 184, 232, 0.35) !important;
   color: #E2F1FF !important;
 }
 
-/* Suporte ao Modo Escuro na Página 20 (Painel de Controle de OPME) */
-html[data-sofia-theme="escuro"] #coasis-opme-root {
-  --glass-bg: rgba(18, 34, 53, 0.92);
-  --glass-bg-strong: rgba(15, 29, 46, 0.96);
-  --glass-border: rgba(74, 184, 232, 0.22);
-  --glass-line: rgba(125, 185, 235, 0.16);
-  --glass-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
-  --bg-input: rgba(11, 22, 35, 0.95);
-  --bg-hover: rgba(2, 148, 219, 0.18);
-  --text-main: #E8F1FA;
-  --text-muted: #AFC7DF;
-  --text-dim: #7E9DBC;
-  --sofia-blue: #38BDF8;
-  --sofia-navy: #7DD3FC;
-}
-
-html[data-sofia-theme="escuro"] #coasis-opme-root input[type="date"],
-html[data-sofia-theme="escuro"] #coasis-opme-root input[type="text"],
-html[data-sofia-theme="escuro"] #coasis-opme-root select {
-  color-scheme: dark;
-  border-color: rgba(74, 184, 232, 0.28);
-}
-
-html[data-sofia-theme="escuro"] #coasis-opme-root .co-multipop,
-html[data-sofia-theme="escuro"] #coasis-opme-root .co-help-pop,
-html[data-sofia-theme="escuro"] #coasis-opme-root .co-hover-card {
-  background: #13253A !important;
-  border-color: #2B4C6F !important;
-  color: #E8F1FA !important;
-}
-
-html[data-sofia-theme="escuro"] #coasis-opme-root .co-btn,
-html[data-sofia-theme="escuro"] #coasis-opme-root .co-tool-btn {
-  background: #172C44;
-  border-color: #2C4E72;
-  color: #7DD3FC;
-}
-
-html[data-sofia-theme="escuro"] #coasis-opme-root .co-tbl thead th {
-  background: #162A40 !important;
-  color: #B8CFE6 !important;
-  border-bottom-color: #284666 !important;
-}
-
 /* --------------------------------------------------------------------------
-   2. ALTO CONTRASTE (Acessibilidade e Projeção em Reuniões — Global)
+   1.B. MÓDULO SEGUNDA INSTÂNCIA E SISTEMA DE TOKENS PARA MÓDULOS (--si-*)
+   Contraste verificado segundo WCAG 2.1 AA (texto normal >= 4.5:1, UI >= 3:1).
    -------------------------------------------------------------------------- */
-html[data-sofia-theme="contraste"] {
-  color-scheme: light;
-  --bg-page: #E6EDF5;
-  --card-bg: #FFFFFF;
-  --border-soft: #07223B;
-  --text-main: #000000;
-  --text-sub: #07223B;
-  --text-muted: #16324F;
-  --sofia-navy: #003A63;
-  --sofia-blue: #005CA9;
+:root,
+html[data-sofia-theme="claro"] {
+  --si-bg: #F4F7FA;
+  --si-board-bg: #EEF4FA;
+  --si-surface: #FFFFFF;
+  --si-surface-2: #F1F6FB;
+  --si-surface-3: #FFFFFF;
+  --si-surface-hover: #E8F2FC;
+  --si-menu-bg: #FFFFFF;
+  --si-input-bg: #FFFFFF;
+  --si-empty-bg: #F8FBFE;
+  --si-border: #CFDCE8;
+  --si-border-strong: #94B8D8;
+  --si-shadow: 0 6px 18px rgba(7, 34, 59, 0.08);
+  --si-heading: #0B1F33;
+  --si-text: #162F48;
+  --si-text-muted: #3E5975;
+  --si-accent: #015685;
+  --si-accent-solid: #015685;
+  --si-on-accent: #FFFFFF;
+  --si-sidebar-bg: #074A72;
+  --si-sidebar-header-bg: #053B5C;
+  --si-sidebar-title: #FFFFFF;
+  --si-sidebar-link: #EAF4FC;
+  --si-sidebar-hover-bg: rgba(255, 255, 255, 0.14);
+  --si-sidebar-active-bg: #FFFFFF;
+  --si-sidebar-active-fg: #0B1F33;
+  --si-sidebar-active-border: #FFFFFF;
+  --si-sidebar-active-shadow: 0 4px 12px rgba(5, 35, 62, 0.22);
+  --si-btn-primary-bg: #015685;
+  --si-btn-primary-hover-bg: #014268;
+  --si-btn-primary-fg: #FFFFFF;
+  --si-btn-primary-border: #015685;
+  --si-btn-secondary-bg: #EDF5FC;
+  --si-btn-secondary-hover-bg: #DCEBFA;
+  --si-btn-secondary-fg: #0B2E4E;
+  --si-btn-secondary-border: #B7D2EC;
+  --si-progress-track: #DCE9F5;
+  --si-guias-accent: #0284C7;
+  --si-cora-accent: #0D9488;
+  --si-auditoria-accent: #4F46E5;
+  --si-arquivados-accent: #B45309;
+  --si-icon-box-bg: #E6F3FC;
+  --si-icon-box-fg: #015685;
+  --si-archive-bg: #FEF3C7;
+  --si-archive-border: #F59E0B;
+  --si-archive-number: #78350F;
+  --si-archive-fg: #78350F;
+  --si-danger-bg: #FEE2E2;
+  --si-danger-border: #F87171;
+  --si-danger-fg: #991B1B;
+  --si-chip-neutral-bg: #E8F0F8;
+  --si-chip-neutral-border: #BDD0E4;
+  --si-chip-neutral-fg: #16324F;
+  --si-chip-info-bg: #E0F2FE;
+  --si-chip-info-border: #7DD3FC;
+  --si-chip-info-fg: #074973;
+  --si-chip-warn-bg: #FEF3C7;
+  --si-chip-warn-border: #F59E0B;
+  --si-chip-warn-fg: #78350F;
+  --si-chip-ok-bg: #DCFCE7;
+  --si-chip-ok-border: #4ADE80;
+  --si-chip-ok-fg: #14532D;
+  --si-chip-danger-bg: #FEE2E2;
+  --si-chip-danger-border: #F87171;
+  --si-chip-danger-fg: #991B1B;
+  --si-badge-solid-bg: #0B1F33;
+  --si-badge-solid-fg: #FFFFFF;
 }
 
-html[data-sofia-theme="contraste"]:not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])):not(:has([class*="page-sofia-sds"])),
-html[data-sofia-theme="contraste"]:not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])):not(:has([class*="page-sofia-sds"])) body,
-html[data-sofia-theme="contraste"]:not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])):not(:has([class*="page-sofia-sds"])) .t-PageBody,
-html[data-sofia-theme="contraste"]:not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])):not(:has([class*="page-sofia-sds"])) .t-Body,
-html[data-sofia-theme="contraste"]:not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])):not(:has([class*="page-sofia-sds"])) .t-Body-main,
-html[data-sofia-theme="contraste"]:not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])):not(:has([class*="page-sofia-sds"])) .t-Body-content,
-html[data-sofia-theme="contraste"] .sofia-shell,
-html[data-sofia-theme="contraste"] .sofia-main {
-  background-color: #E6EDF5 !important;
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) {
+  --si-bg: #0B1522;
+  --si-board-bg: #0D1A2A;
+  --si-surface: #112236;
+  --si-surface-2: #172D46;
+  --si-surface-3: #1A334F;
+  --si-surface-hover: #203E60;
+  --si-menu-bg: #152A42;
+  --si-input-bg: #0D1B2B;
+  --si-empty-bg: #0E1D2F;
+  --si-border: #294666;
+  --si-border-strong: #3B648F;
+  --si-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
+  --si-heading: #F4F9FF;
+  --si-text: #E4EFFA;
+  --si-text-muted: #B8CEE4;
+  --si-accent: #67C9F8;
+  --si-accent-solid: #0B6FB8;
+  --si-on-accent: #FFFFFF;
+  --si-sidebar-bg: #0A1726;
+  --si-sidebar-header-bg: #132942;
+  --si-sidebar-title: #F4F9FF;
+  --si-sidebar-link: #D6E7F8;
+  --si-sidebar-hover-bg: #162E4A;
+  --si-sidebar-active-bg: #0B6FB8;
+  --si-sidebar-active-fg: #FFFFFF;
+  --si-sidebar-active-border: #38A3E8;
+  --si-sidebar-active-shadow: 0 4px 14px rgba(2, 132, 199, 0.28);
+  --si-btn-primary-bg: #0B6FB8;
+  --si-btn-primary-hover-bg: #095C99;
+  --si-btn-primary-fg: #FFFFFF;
+  --si-btn-primary-border: #38A3E8;
+  --si-btn-secondary-bg: #172F4A;
+  --si-btn-secondary-hover-bg: #214163;
+  --si-btn-secondary-fg: #EAF3FC;
+  --si-btn-secondary-border: #31577E;
+  --si-progress-track: #1C3552;
+  --si-guias-accent: #38BDF8;
+  --si-cora-accent: #2DD4BF;
+  --si-auditoria-accent: #818CF8;
+  --si-arquivados-accent: #FBBF24;
+  --si-icon-box-bg: #183452;
+  --si-icon-box-fg: #7DD3FC;
+  --si-archive-bg: #2A2112;
+  --si-archive-border: #8A6116;
+  --si-archive-number: #FDE68A;
+  --si-archive-fg: #F8E3B4;
+  --si-danger-bg: #2D161E;
+  --si-danger-border: #7F2B38;
+  --si-danger-fg: #FECACA;
+  --si-chip-neutral-bg: #213B59;
+  --si-chip-neutral-border: #3B628B;
+  --si-chip-neutral-fg: #EAF3FC;
+  --si-chip-info-bg: #123656;
+  --si-chip-info-border: #2B6EA3;
+  --si-chip-info-fg: #CFEFFF;
+  --si-chip-warn-bg: #33240C;
+  --si-chip-warn-border: #8C6219;
+  --si-chip-warn-fg: #FDE68A;
+  --si-chip-ok-bg: #0F3326;
+  --si-chip-ok-border: #237455;
+  --si-chip-ok-fg: #BBF7D0;
+  --si-chip-danger-bg: #381720;
+  --si-chip-danger-border: #923444;
+  --si-chip-danger-fg: #FECACA;
+  --si-badge-solid-bg: #0B1F33;
+  --si-badge-solid-fg: #FFFFFF;
+}
+
+/* Oculta etiquetas de status/prioridade vazias quando a coluna no banco é NULL */
+.si-task-card-status:empty,
+.si-task-card-priority:empty {
+  display: none !important;
+}
+
+/* Classes-base reutilizáveis para novos módulos (funcionam em claro e escuro) */
+.sofia-mod-surface {
+  background-color: var(--si-surface);
+  border: 1px solid var(--si-border);
+  box-shadow: var(--si-shadow);
+  color: var(--si-text);
+}
+
+.sofia-mod-card {
+  background-color: var(--si-surface-3);
+  border: 1px solid var(--si-border);
+  color: var(--si-text);
+}
+
+.sofia-mod-title {
+  color: var(--si-heading);
+}
+
+.sofia-mod-muted {
+  color: var(--si-text-muted);
+}
+
+.sofia-mod-btn-primary {
+  background-color: var(--si-btn-primary-bg);
+  border: 1px solid var(--si-btn-primary-border);
+  color: var(--si-btn-primary-fg);
+}
+
+.sofia-mod-btn-primary:hover,
+.sofia-mod-btn-primary:focus-visible {
+  background-color: var(--si-btn-primary-hover-bg);
+  color: var(--si-btn-primary-fg);
+}
+
+.sofia-mod-btn-secondary {
+  background-color: var(--si-btn-secondary-bg);
+  border: 1px solid var(--si-btn-secondary-border);
+  color: var(--si-btn-secondary-fg);
+}
+
+.sofia-mod-btn-secondary:hover,
+.sofia-mod-btn-secondary:focus-visible {
+  background-color: var(--si-btn-secondary-hover-bg);
+  color: var(--si-btn-secondary-fg);
+}
+
+.sofia-mod-progress {
+  background-color: var(--si-progress-track);
+}
+
+.sofia-mod-progress-fill {
+  background-color: var(--si-guias-accent);
+}
+
+.sofia-mod-chip {
+  background-color: var(--si-chip-neutral-bg);
+  border: 1px solid var(--si-chip-neutral-border);
+  color: var(--si-chip-neutral-fg);
+}
+
+/* Sidebar da Segunda Instância (Páginas 10, 11, 12, 13, 26) no Modo Escuro */
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #segunda-instancia-sidebar,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .segunda-instancia-sidebar,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #segunda-instancia-sidebar .t-Region-bodyWrap,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #segunda-instancia-sidebar .t-Region-body,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .segunda-instancia-sidebar .t-Region-bodyWrap,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .segunda-instancia-sidebar .t-Region-body {
+  background: var(--si-sidebar-bg) !important;
   background-image: none !important;
-  color: #000000 !important;
+  border-color: var(--si-border) !important;
+  color: var(--si-sidebar-link) !important;
 }
 
-html[data-sofia-theme="contraste"][data-sofia-sds="1"] .t-Body,
-html[data-sofia-theme="contraste"][data-sofia-sds="1"] .t-Body-main,
-html[data-sofia-theme="contraste"][data-sofia-sds="1"] .t-Body-content,
-html[data-sofia-theme="contraste"][data-sofia-sds="1"] .t-Body-contentInner,
-html[data-sofia-theme="contraste"][data-sofia-sds="1"] .t-Footer,
-html[data-sofia-theme="contraste"][data-sofia-sds="1"] .t-Region:not(.t-DialogRegion),
-html[data-sofia-theme="contraste"]:has(link[href*="sala_situacao"]) .t-Body,
-html[data-sofia-theme="contraste"]:has(link[href*="sala_situacao"]) .t-Body-main,
-html[data-sofia-theme="contraste"]:has(link[href*="sala_situacao"]) .t-Body-content,
-html[data-sofia-theme="contraste"]:has(link[href*="sala_situacao"]) .t-Body-contentInner,
-html[data-sofia-theme="contraste"]:has(link[href*="sala_situacao"]) .t-Footer,
-html[data-sofia-theme="contraste"]:has(link[href*="sala_situacao"]) .t-Region:not(.t-DialogRegion),
-html[data-sofia-theme="contraste"] body[class*="page-sofia-sds"] .t-Body,
-html[data-sofia-theme="contraste"] body[class*="page-sofia-sds"] .t-Body-main,
-html[data-sofia-theme="contraste"] body[class*="page-sofia-sds"] .t-Body-content,
-html[data-sofia-theme="contraste"] body[class*="page-sofia-sds"] .t-Footer,
-html[data-sofia-theme="contraste"] body[class*="page-sofia-sds"] .t-Region:not(.t-DialogRegion) {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #segunda-instancia-sidebar .t-Region-header,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .segunda-instancia-sidebar .t-Region-header {
+  background: var(--si-sidebar-header-bg) !important;
+  background-image: none !important;
+  border-bottom: 1px solid var(--si-border-strong) !important;
+  box-shadow: inset 3px 0 0 var(--si-accent) !important;
+  color: var(--si-sidebar-title) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #segunda-instancia-sidebar .t-Region-title,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .segunda-instancia-sidebar .t-Region-title {
+  color: var(--si-sidebar-title) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #segunda-instancia-sidebar a,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .segunda-instancia-sidebar a,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .segunda-instancia-links a {
   background: transparent !important;
-  background-color: transparent !important;
   background-image: none !important;
+  border-color: transparent !important;
+  color: var(--si-sidebar-link) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #segunda-instancia-sidebar a *,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .segunda-instancia-sidebar a *,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .segunda-instancia-links a * {
+  color: inherit !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #segunda-instancia-sidebar a:hover,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .segunda-instancia-sidebar a:hover,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .segunda-instancia-links a:hover {
+  background: var(--si-sidebar-hover-bg) !important;
+  color: var(--si-sidebar-title) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #segunda-instancia-sidebar li.is-current > a,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #segunda-instancia-sidebar li.is-active > a,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #segunda-instancia-sidebar li.is-selected > a,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #segunda-instancia-sidebar li.active > a,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #segunda-instancia-sidebar a.is-current,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #segunda-instancia-sidebar a.is-active,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #segunda-instancia-sidebar a.is-selected,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #segunda-instancia-sidebar a.active,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #segunda-instancia-sidebar a[aria-current="page"],
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .segunda-instancia-links .is-current > a,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .segunda-instancia-links .is-active > a,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .segunda-instancia-links a.is-current,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .segunda-instancia-links a.is-active,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .segunda-instancia-links a[aria-current="page"] {
+  background: var(--si-sidebar-active-bg) !important;
+  background-image: none !important;
+  border: 1px solid var(--si-sidebar-active-border) !important;
+  box-shadow: var(--si-sidebar-active-shadow) !important;
+  color: var(--si-sidebar-active-fg) !important;
+}
+
+/* Cabeçalhos, Regiões e Introdução da Segunda Instância (Páginas 10, 11, 12, 13, 26) */
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-home-dashboard-region,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-home-dashboard-region > .t-Region-bodyWrap,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-home-dashboard-region > .t-Region-bodyWrap > .t-Region-body {
+  background: transparent !important;
   border-color: transparent !important;
   box-shadow: none !important;
 }
 
-html[data-sofia-theme="contraste"] header#t_Header,
-html[data-sofia-theme="contraste"] header#t_Header .t-Header-branding,
-html[data-sofia-theme="contraste"] header#t_Header.t-Header-navBar,
-html[data-sofia-theme="contraste"] .apex-sim-bar.t-Header-navBar,
-html[data-sofia-theme="contraste"] .sofia-topbar {
-  background: #002B49 !important;
-  background-color: #002B49 !important;
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-guides-header-region {
+  background: var(--si-surface) !important;
   background-image: none !important;
-  border-bottom: 2px solid #000000 !important;
-  box-shadow: none !important;
+  border: 1px solid var(--si-border) !important;
+  box-shadow: var(--si-shadow) !important;
+  color: var(--si-text) !important;
 }
 
-html[data-sofia-theme="contraste"] header#t_Header .t-Header-branding .t-Header-navBar,
-html[data-sofia-theme="contraste"] header#t_Header .t-Header-navBar--center,
-html[data-sofia-theme="contraste"] header#t_Header .t-Header-logo,
-html[data-sofia-theme="contraste"] header#t_Header .t-Header-controls,
-html[data-sofia-theme="contraste"] header#t_Header .t-NavigationBar,
-html[data-sofia-theme="contraste"] header#t_Header .t-NavigationBar-item,
-html[data-sofia-theme="contraste"] header#t_Header .a-MenuBar,
-html[data-sofia-theme="contraste"] header#t_Header .a-MenuBar-list,
-html[data-sofia-theme="contraste"] header#t_Header .a-MenuBar-item,
-html[data-sofia-theme="contraste"] header#t_Header .t-Button--header,
-html[data-sofia-theme="contraste"] header#t_Header .t-Button--navBar,
-html[data-sofia-theme="contraste"] header#t_Header #t_Button_navControl {
-  background: transparent !important;
-  background-color: transparent !important;
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-kanban-region {
+  background: var(--si-board-bg) !important;
   background-image: none !important;
+  border: 1px solid var(--si-border) !important;
+  color: var(--si-text) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-dashboard-intro,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-page-header {
+  background: transparent !important;
+  color: var(--si-text) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-dashboard-eyebrow {
+  color: var(--si-accent) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-dashboard-intro h1,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-dashboard-intro h2,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-page-header h1,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-page-header h2 {
+  color: var(--si-heading) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-dashboard-intro p,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-page-header p {
+  color: var(--si-text-muted) !important;
+}
+
+/* Cards de resumo da Visão Geral (Página 10) */
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-home-summary-card {
+  background: var(--si-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--si-border) !important;
+  box-shadow: var(--si-shadow) !important;
+  color: var(--si-text) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-home-summary-card:hover {
+  border-color: var(--si-border-strong) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-home-summary-icon {
+  background: var(--si-icon-box-bg) !important;
+  border: 1px solid var(--si-border) !important;
+  color: var(--si-icon-box-fg) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-home-summary-icon .fa,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-home-summary-icon span {
+  color: var(--si-icon-box-fg) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-home-summary-card h3 {
+  color: var(--si-heading) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-home-summary-body p,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-project-description {
+  color: var(--si-text-muted) !important;
+}
+
+/* Barras de progresso: trilho escuro translúcido e preenchimento com cor do submódulo */
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-home-progress-bar,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-progress {
+  background: var(--si-progress-track) !important;
+  background-image: none !important;
+  border-color: var(--si-border) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-home-progress-fill,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-progress-bar {
+  background: var(--si-guias-accent) !important;
+  background-image: none !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-home-progress-fill.is-cora {
+  background: var(--si-cora-accent) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-home-progress-fill.is-auditoria {
+  background: var(--si-auditoria-accent) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-home-progress-text,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-progress-label {
+  color: var(--si-text-muted) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-home-progress-text strong,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-progress-label strong {
+  color: var(--si-heading) !important;
+}
+
+/* Caixas de estatísticas e destaque de Arquivados (Página 10) */
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-home-stat-box,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-stat {
+  background: var(--si-surface-2) !important;
+  background-image: none !important;
+  border: 1px solid var(--si-border) !important;
+  color: var(--si-text) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-home-stat-number,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-stat strong {
+  color: var(--si-heading) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-home-stat-label,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-stat span {
+  color: var(--si-text-muted) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-home-stat-box.is-danger {
+  background: var(--si-danger-bg) !important;
+  border-color: var(--si-danger-border) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-home-stat-box.is-danger .si-home-stat-number,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-home-stat-box.is-danger .si-home-stat-label {
+  color: var(--si-danger-fg) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-home-archive-highlight {
+  background: var(--si-archive-bg) !important;
+  background-image: none !important;
+  border: 1px solid var(--si-archive-border) !important;
+  color: var(--si-archive-fg) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-home-archive-number {
+  color: var(--si-archive-number) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-home-archive-label {
+  color: var(--si-archive-fg) !important;
+}
+
+/* Botões primários e secundários do módulo (Abrir Guias/CORA/..., Novo Bucket, + Novo Card) */
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-home-card-link,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-new-card,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #NOVO_BUCKET,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-guides-header-region .t-Button,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .page-segunda-instancia .t-Button--hot,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .page-segunda-instancia .t-Region-headerItems--buttons .t-Button {
+  background: var(--si-btn-primary-bg) !important;
+  background-image: none !important;
+  border: 1px solid var(--si-btn-primary-border) !important;
+  box-shadow: none !important;
+  color: var(--si-btn-primary-fg) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-home-card-link *,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-new-card *,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #NOVO_BUCKET *,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-guides-header-region .t-Button *,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .page-segunda-instancia .t-Button--hot *,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .page-segunda-instancia .t-Region-headerItems--buttons .t-Button * {
+  color: var(--si-btn-primary-fg) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-home-card-link:hover,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-home-card-link:focus-visible,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-new-card:hover,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-new-card:focus-visible,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) #NOVO_BUCKET:hover,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-guides-header-region .t-Button:hover,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .page-segunda-instancia .t-Button--hot:hover,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .page-segunda-instancia .t-Region-headerItems--buttons .t-Button:hover {
+  background: var(--si-btn-primary-hover-bg) !important;
+  border-color: var(--si-accent) !important;
+  color: var(--si-btn-primary-fg) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-new-file,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-file-card-action,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .js-card-assign-cancel {
+  background: var(--si-btn-secondary-bg) !important;
+  background-image: none !important;
+  border: 1px solid var(--si-btn-secondary-border) !important;
+  color: var(--si-btn-secondary-fg) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-new-file *,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-file-card-action *,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .js-card-assign-cancel * {
+  color: var(--si-btn-secondary-fg) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-new-file:hover,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-file-card-action:hover,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .js-card-assign-cancel:hover {
+  background: var(--si-btn-secondary-hover-bg) !important;
+  border-color: var(--si-border-strong) !important;
+  color: var(--si-btn-secondary-fg) !important;
+}
+
+/* Quadro Kanban: Buckets, Cards, Chips e Menus (Páginas 11, 12, 13 e 26) */
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-kanban-board {
+  background: transparent !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-kanban-column {
+  background: var(--si-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--si-border) !important;
+  box-shadow: var(--si-shadow) !important;
+  color: var(--si-text) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-kanban-column.is-drag-over {
+  border-color: var(--si-accent) !important;
+  background: var(--si-surface-2) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-kanban-column-header {
+  background: transparent !important;
+  border-bottom-color: var(--si-border) !important;
+  color: var(--si-heading) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-kanban-column-title {
+  color: var(--si-heading) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-bucket-drag-handle,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-bucket-drag-grip,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-bucket-menu-toggle,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-card-menu-toggle {
+  background: transparent !important;
   border-color: transparent !important;
-  box-shadow: none !important;
+  color: var(--si-text-muted) !important;
 }
 
-html[data-sofia-theme="contraste"] .sofia-header-reminders__alert {
-  border-color: #002B49 !important;
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-bucket-drag-handle:hover,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-bucket-menu-toggle:hover,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-card-menu-toggle:hover {
+  background: var(--si-surface-hover) !important;
+  color: var(--si-heading) !important;
 }
 
-html[data-sofia-theme="contraste"] .sofia-topbar-center,
-html[data-sofia-theme="contraste"] .sim-instituicao {
-  color: #FFFFFF !important;
-  border: 1.5px solid #FFFFFF !important;
-  background: #001B30 !important;
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-kanban-count {
+  background: var(--si-chip-neutral-bg) !important;
+  border: 1px solid var(--si-chip-neutral-border) !important;
+  color: var(--si-chip-neutral-fg) !important;
 }
 
-html[data-sofia-theme="contraste"] #t_TreeNav,
-html[data-sofia-theme="contraste"] .t-Body-nav,
-html[data-sofia-theme="contraste"] .sofia-sidebar,
-html[data-sofia-theme="contraste"] .segunda-instancia-sidebar {
-  background: #001B30 !important;
-  border-right: 2px solid #000000 !important;
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-bucket-responsavel {
+  background: var(--si-surface-2) !important;
+  border: 1px solid var(--si-border) !important;
+  color: var(--si-text) !important;
 }
 
-html[data-sofia-theme="contraste"] #coasis-opme-root {
-  --glass-bg: #FFFFFF;
-  --glass-bg-strong: #FFFFFF;
-  --glass-border: #07223B;
-  --glass-line: #07223B;
-  --glass-shadow: none;
-  --bg-input: #FFFFFF;
-  --bg-hover: rgba(0, 92, 169, 0.14);
-  --text-main: #000000;
-  --text-muted: #07223B;
-  --text-dim: #16324F;
-  --sofia-blue: #004A87;
-  --sofia-navy: #002B49;
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-bucket-responsavel .fa {
+  color: var(--si-accent) !important;
 }
 
-html[data-sofia-theme="contraste"] .cfg-header-bar,
-html[data-sofia-theme="contraste"] .cfg-card,
-html[data-sofia-theme="contraste"] .cfg-section,
-html[data-sofia-theme="contraste"] .cfg-actions-bar,
-html[data-sofia-theme="contraste"] #sofia-meu-perfil-root .pf-header-bar,
-html[data-sofia-theme="contraste"] #sofia-meu-perfil-root .pf-card,
-html[data-sofia-theme="contraste"] #sofia-meu-perfil-root .pf-section,
-html[data-sofia-theme="contraste"] #sofia-meu-perfil-root .pf-actions-bar,
-html[data-sofia-theme="contraste"] #coasis-opme-root .co-card,
-html[data-sofia-theme="contraste"] #coasis-opme-root .co-kpi,
-html[data-sofia-theme="contraste"] #coasis-opme-root .co-topbar,
-html[data-sofia-theme="contraste"] .sofia-sds-page__hero,
-html[data-sofia-theme="contraste"]:not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])) .t-Region:not(#coasis-opme-region):not(#sofia-meu-perfil-region):not(#sofia-config-region):not(#sofia-dashboard-content):not(#sofia-sds-dashboard-main):not(#sofia-perfil-header-sync):not(#sofia-tema-global-assets):not(#senado-header-logo):not(.t-Region--noUI):not(.t-Region--noBg),
-html[data-sofia-theme="contraste"] .t-Card-wrap,
-html[data-sofia-theme="contraste"] .t-Card,
-html[data-sofia-theme="contraste"] .a-CardView,
-html[data-sofia-theme="contraste"] [data-sofia-surface="hero"],
-html[data-sofia-theme="contraste"] [data-sofia-surface="card"],
-html[data-sofia-theme="contraste"] .sofia-reminder-card,
-html[data-sofia-theme="contraste"] .sofia-reminder-card.is-new,
-html[data-sofia-theme="contraste"] .sofia-reminder-card.is-read,
-html[data-sofia-theme="contraste"] .sofia-reminders-empty,
-html[data-sofia-theme="contraste"] .a-IRR-container {
-  background: #FFFFFF !important;
-  background-image: none !important;
-  border: 2px solid #07223B !important;
-  box-shadow: none !important;
-  color: #000000 !important;
-  opacity: 1 !important;
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-bucket-responsavel-label,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-kanban-description {
+  color: var(--si-text-muted) !important;
 }
 
-html[data-sofia-theme="contraste"] .sofia-reminder-card.is-new {
-  border-left: 6px solid #005CA9 !important;
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-bucket-responsavel-nome {
+  color: var(--si-heading) !important;
 }
 
-html[data-sofia-theme="contraste"] .sofia-reminders-header h1,
-html[data-sofia-theme="contraste"] .sofia-reminder-card__title,
-html[data-sofia-theme="contraste"] .sofia-reminders-empty__title {
-  color: #000000 !important;
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-kanban-empty {
+  background: var(--si-empty-bg) !important;
+  border-color: var(--si-border) !important;
+  color: var(--si-text-muted) !important;
 }
 
-html[data-sofia-theme="contraste"] .sofia-reminders-kicker,
-html[data-sofia-theme="contraste"] .sofia-reminders-header p,
-html[data-sofia-theme="contraste"] .sofia-reminder-card__module,
-html[data-sofia-theme="contraste"] .sofia-reminder-card__message,
-html[data-sofia-theme="contraste"] .sofia-reminder-card__date,
-html[data-sofia-theme="contraste"] .sofia-reminders-empty__text {
-  color: #07223B !important;
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-bucket-menu,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-card-menu {
+  background: var(--si-menu-bg) !important;
+  border: 1px solid var(--si-border-strong) !important;
+  box-shadow: var(--si-shadow) !important;
+  color: var(--si-text) !important;
 }
 
-html[data-sofia-theme="contraste"]:not([data-sofia-sds="1"]):not(:has(link[href*="sala_situacao"])) .t-Footer {
-  background-color: #DCE7F3 !important;
-  background-image: none !important;
-  border-top: 2px solid #07223B !important;
-  color: #000000 !important;
-}
-
-html[data-sofia-theme="contraste"] .t-Footer-body,
-html[data-sofia-theme="contraste"] .t-Footer-content,
-html[data-sofia-theme="contraste"] .t-Footer-apex,
-html[data-sofia-theme="contraste"] .t-Footer-version,
-html[data-sofia-theme="contraste"] .t-Footer a:not(.t-Footer-topButton) {
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-bucket-menu-item,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-card-menu-item {
   background: transparent !important;
-  color: #000000 !important;
-  font-weight: 600;
+  color: var(--si-text) !important;
 }
 
-html[data-sofia-theme="contraste"] .t-Footer-topButton {
-  background-color: #FFFFFF !important;
-  border: 2px solid #07223B !important;
-  color: #000000 !important;
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-bucket-menu-item *,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-card-menu-item * {
+  color: inherit !important;
 }
 
-html[data-sofia-theme="contraste"] .a-IRR-table th,
-html[data-sofia-theme="contraste"] .t-Report-colHead,
-html[data-sofia-theme="contraste"] #coasis-opme-root .co-tbl thead th,
-html[data-sofia-theme="contraste"] .cfg-audit-tbl th {
-  background: #DCE7F3 !important;
-  color: #000000 !important;
-  border-bottom: 2px solid #07223B !important;
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-bucket-menu-item:hover,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-card-menu-item:hover {
+  background: var(--si-surface-hover) !important;
+  color: var(--si-heading) !important;
 }
 
-html[data-sofia-theme="contraste"] .a-IRR-table td,
-html[data-sofia-theme="contraste"] .t-Report-cell,
-html[data-sofia-theme="contraste"] #coasis-opme-root .co-tbl td,
-html[data-sofia-theme="contraste"] .cfg-audit-tbl td {
-  border-color: #4A6580 !important;
-  color: #000000 !important;
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-bucket-menu-item.is-danger,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-card-menu-item.is-danger {
+  color: var(--si-danger-fg) !important;
 }
 
-html[data-sofia-theme="contraste"] input,
-html[data-sofia-theme="contraste"] select,
-html[data-sofia-theme="contraste"] textarea {
-  background: #FFFFFF !important;
-  border: 1.5px solid #07223B !important;
-  color: #000000 !important;
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-bucket-menu-item.is-danger:hover,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-card-menu-item.is-danger:hover {
+  background: var(--si-danger-bg) !important;
+  color: var(--si-danger-fg) !important;
 }
 
-html[data-sofia-theme="contraste"] *:focus-visible {
-  outline: 3px solid #005CA9 !important;
-  outline-offset: 2px !important;
+/* Task Cards e File Cards */
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-task-card,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-task-card-shell,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-file-card {
+  background: var(--si-surface-3) !important;
+  background-image: none !important;
+  border: 1px solid var(--si-border) !important;
+  box-shadow: var(--si-shadow) !important;
+  color: var(--si-text) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-task-card:hover,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-file-card:hover {
+  background: var(--si-surface-hover) !important;
+  border-color: var(--si-border-strong) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-task-card-title,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-task-card-title-link,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-file-card-name {
+  color: var(--si-heading) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-task-card-content-link {
+  color: var(--si-text) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-task-card-description {
+  color: var(--si-text-muted) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-card-assign-panel {
+  background: var(--si-surface-2) !important;
+  border: 1px solid var(--si-border) !important;
+  color: var(--si-text) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-card-assign-select {
+  background: var(--si-input-bg) !important;
+  border: 1px solid var(--si-border-strong) !important;
+  color: var(--si-heading) !important;
+}
+
+/* Chips / Flags de Status, Prioridade e Tipo de Arquivo */
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-task-card-status,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-task-card-priority,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-file-card-type {
+  background: var(--si-chip-neutral-bg) !important;
+  border: 1px solid var(--si-chip-neutral-border) !important;
+  color: var(--si-chip-neutral-fg) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-task-card-status.is-andamento,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-task-card-priority.is-baixa {
+  background: var(--si-chip-info-bg) !important;
+  border-color: var(--si-chip-info-border) !important;
+  color: var(--si-chip-info-fg) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-task-card-status.is-pendente,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-task-card-priority.is-media {
+  background: var(--si-chip-warn-bg) !important;
+  border-color: var(--si-chip-warn-border) !important;
+  color: var(--si-chip-warn-fg) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-task-card-status.is-concluido {
+  background: var(--si-chip-ok-bg) !important;
+  border-color: var(--si-chip-ok-border) !important;
+  color: var(--si-chip-ok-fg) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-task-card-priority.is-alta {
+  background: var(--si-chip-danger-bg) !important;
+  border-color: var(--si-chip-danger-border) !important;
+  color: var(--si-chip-danger-fg) !important;
+}
+
+/* Metadados, Datas, Responsáveis e Anexos nos Cards */
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-task-card-meta,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-task-date,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-task-responsavel,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-file-card-meta,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-file-card-size,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-file-card-user,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-file-card-date {
+  background: transparent !important;
+  color: var(--si-text-muted) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-task-date .fa,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-task-responsavel .fa,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-file-card-meta .fa,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-file-card-date .fa {
+  color: var(--si-accent) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-file-card-icon {
+  background: var(--si-icon-box-bg) !important;
+  border: 1px solid var(--si-border) !important;
+  color: var(--si-icon-box-fg) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-file-card-icon.is-pdf {
+  background: var(--si-chip-danger-bg) !important;
+  border-color: var(--si-chip-danger-border) !important;
+  color: var(--si-chip-danger-fg) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-file-card-preview,
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-card-attachment-preview {
+  background: var(--si-surface-2) !important;
+  border-color: var(--si-border) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-card-attachments {
+  border-top-color: var(--si-border) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-card-attachments-title {
+  color: var(--si-text-muted) !important;
+}
+
+html[data-sofia-theme="escuro"]:not([data-sofia-painel="1"]) .si-card-attachment-badge {
+  background: var(--si-badge-solid-bg) !important;
+  color: var(--si-badge-solid-fg) !important;
 }
 
 /* --------------------------------------------------------------------------
-   3. ESCALA DE FONTE (Leitura Compacta / Padrão / Ampliada)
+   2. ESCALA DE FONTE (Leitura Compacta / Padrão / Ampliada)
    -------------------------------------------------------------------------- */
 html[data-sofia-font="compacta"] .t-Body-contentInner,
 html[data-sofia-font="compacta"] #sofia-config-root,
@@ -884,7 +1413,7 @@ html[data-sofia-font="ampliada"] #coasis-opme-root {
 }
 
 /* --------------------------------------------------------------------------
-   4. RÉGUA DE LEITURA EM TABELAS (Destaca linha inteira na triagem)
+   3. RÉGUA DE LEITURA EM TABELAS (Destaca linha inteira na triagem)
    -------------------------------------------------------------------------- */
 html[data-sofia-regua="1"] .a-IRR-table tbody tr:hover td,
 html[data-sofia-regua="1"] .t-Report-report tbody tr:hover td,
@@ -901,7 +1430,7 @@ html[data-sofia-regua="1"] .cfg-audit-tbl tbody tr:hover td:first-child {
 }
 
 /* --------------------------------------------------------------------------
-   5. MOVIMENTO REDUZIDO
+   4. MOVIMENTO REDUZIDO
    -------------------------------------------------------------------------- */
 html[data-sofia-motion="reduzido"] *,
 html[data-sofia-motion="reduzido"] *::before,
@@ -913,7 +1442,7 @@ html[data-sofia-motion="reduzido"] *::after {
 }
 
 /* --------------------------------------------------------------------------
-   6. MODO REUNIÃO / APRESENTAÇÃO (Protege números de guias e contatos em tela)
+   5. MODO REUNIÃO / APRESENTAÇÃO (Protege números de guias e contatos em tela)
    -------------------------------------------------------------------------- */
 html[data-sofia-reuniao="1"] #coasis-opme-root .co-tbl tbody td:first-child,
 html[data-sofia-reuniao="1"] #sofia-meu-perfil-root #card-wpp,
@@ -967,7 +1496,7 @@ html[data-sofia-reuniao="1"] [data-sofia-mask-reuniao="1"]:hover {
 }
 
 /* --------------------------------------------------------------------------
-   7. BANNER DE COMUNICADO INSTITUCIONAL (Gerido por Admin / Coordenação)
+   6. BANNER DE COMUNICADO INSTITUCIONAL (Gerido por Admin / Coordenação)
    -------------------------------------------------------------------------- */
 .sofia-global-banner {
   display: flex;
@@ -1011,12 +1540,6 @@ html[data-sofia-theme="escuro"] .sofia-global-banner.sucesso {
   background: linear-gradient(90deg, #083326 0%, #07261C 100%);
   color: #A7F3D0;
   border-bottom-color: #136248;
-}
-
-html[data-sofia-theme="contraste"] .sofia-global-banner {
-  background: #FFFFFF !important;
-  color: #000000 !important;
-  border-bottom: 2px solid #000000 !important;
 }
 
 .sofia-global-banner-close {
@@ -2294,7 +2817,7 @@ html[data-sofia-theme="contraste"] #sofia-meu-perfil-root .rbac-mode-banner {
   <script>/* ==========================================================================
    SOFIA-COASIS (App 219 · Oracle APEX 23.2.0) — Motor Global de Preferências
    Arquivo estático: #APP_FILES#sofia_tema_global.js
-   Sincroniza Institucional Claro, Modo Escuro, Alto Contraste, Escala de Fonte,
+   Sincroniza Institucional Claro, Modo Escuro, Escala de Fonte,
    Régua de Leitura e Modo Reunião em todas as páginas da SOFIA sem flash branco.
    ========================================================================== */
 (function () {
@@ -2312,7 +2835,7 @@ html[data-sofia-theme="contraste"] #sofia-meu-perfil-root .rbac-mode-banner {
   var KEY_GLOBAL_BANNER = "sofia_global_banner_v1";
 
   var DEFAULTS = {
-    tema: "claro", // claro | escuro | contraste
+    tema: "claro", // claro | escuro
     escalaFonte: "padrao", // compacta | padrao | ampliada
     paginaInicial: "inicio",
     modoReuniao: false,
@@ -2330,9 +2853,84 @@ html[data-sofia-theme="contraste"] #sofia-meu-perfil-root .rbac-mode-banner {
     _updatedAt: 0,
   };
 
+  // Lista central de painéis (dashboards) que permanecem sempre com visual claro,
+  // sem sobrescrever a preferência salva do usuário (data-sofia-theme-choice / cache / banco).
+  // Para incluir novos painéis no futuro, basta adicionar o número da página APEX em pageIds
+  // ou o seletor/classe raiz do painel em seletores.
+  var PAGINAS_SEMPRE_CLARAS = {
+    pageIds: ["20"],
+    seletores: [
+      "#coasis-opme-root",
+      "#coasis-opme-region",
+      ".page-sofia-sds-dashboards",
+      'link[href*="coasis_dash"]',
+      '[data-sofia-painel-claro="1"]',
+    ],
+  };
+
+  function obterPageIdAtual() {
+    try {
+      if (window.apex && window.apex.env && window.apex.env.APP_PAGE_ID) {
+        return String(window.apex.env.APP_PAGE_ID).trim();
+      }
+      var elStep = document.getElementById("pFlowStepId");
+      if (elStep && elStep.value) {
+        return String(elStep.value).trim();
+      }
+      if (document.body && document.body.className) {
+        var mCls = String(document.body.className).match(
+          /(?:^|\s)(?:apex-page-|page-)(\d+)(?:\s|$)/i
+        );
+        if (mCls && mCls[1]) return mCls[1];
+      }
+      var href = String((window.location && window.location.href) || "");
+      var mUrl = href.match(/[?&]p=[^:&]+:(\d+):/i);
+      if (mUrl && mUrl[1]) return mUrl[1];
+    } catch (e) {}
+    return "";
+  }
+
+  function ehPaginaSempreClara() {
+    try {
+      var rootHtml = document.documentElement;
+      if (
+        rootHtml &&
+        rootHtml.getAttribute("data-sofia-painel-claro") === "1"
+      ) {
+        return true;
+      }
+      var pid = obterPageIdAtual();
+      if (pid && PAGINAS_SEMPRE_CLARAS.pageIds.indexOf(pid) !== -1) {
+        return true;
+      }
+      if (
+        PAGINAS_SEMPRE_CLARAS.seletores.length &&
+        document.querySelector(PAGINAS_SEMPRE_CLARAS.seletores.join(", "))
+      ) {
+        return true;
+      }
+      if (
+        document.body &&
+        /\bpage-sofia-sds-dashboards\b/i.test(document.body.className || "")
+      ) {
+        return true;
+      }
+      // Suporte zero-flash para simulador HTML local do painel antes da leitura do <body>
+      var styles = document.querySelectorAll("head style");
+      for (var i = 0; i < styles.length; i++) {
+        if (
+          /#coasis-opme-root\s*\{/.test(String(styles[i].textContent || ""))
+        ) {
+          return true;
+        }
+      }
+    } catch (e) {}
+    return false;
+  }
+
   function resolverTemaEfetivo(temaEscolhido) {
     var t = String(temaEscolhido || "claro").toLowerCase();
-    if (t === "escuro" || t === "contraste" || t === "claro") {
+    if (t === "escuro" || t === "claro") {
       return t;
     }
     return "claro";
@@ -2549,18 +3147,138 @@ html[data-sofia-theme="contraste"] #sofia-meu-perfil-root .rbac-mode-banner {
     return limpo;
   }
 
+  var timerPersistenciaBanco = null;
+
+  function dividirTextoEmChunks(str, tam) {
+    var s = String(str || "");
+    var tamanho = tam || 2000;
+    var res = [];
+    for (var i = 0; i < s.length; i += tamanho) {
+      res.push(s.slice(i, i + tamanho));
+    }
+    return res;
+  }
+
+  function montarPayloadSalvarPrefs(prefsEntrada) {
+    var p = mesclarComPadrao(prefsEntrada || lerPreferencias());
+    var jsonExtras = JSON.stringify({
+      periodoPadrao: p.periodoPadrao,
+      moedaFormato: p.moedaFormato,
+      csvFormato: p.csvFormato,
+      criteriosLocal: p.criteriosLocal,
+      alertaLembretes: !!p.alertaLembretes,
+      atalhosFavoritos: p.atalhosFavoritos,
+      _updatedAt: p._updatedAt || Date.now(),
+    });
+
+    return {
+      x01: "SALVAR_PREFS",
+      x02: p.tema,
+      x03: p.escalaFonte,
+      x04: "padrao",
+      x05: p.paginaInicial,
+      x06: p.modoReuniao ? "S" : "N",
+      x07: p.reguaLeitura ? "S" : "N",
+      x08: p.reduzirMovimento ? "S" : "N",
+      f01: dividirTextoEmChunks(jsonExtras, 2000),
+    };
+  }
+
+  function salvarPreferenciasBanco(prefsEntrada, opcoes) {
+    var opts = opcoes || {};
+    var callbackName = opts.callbackName || "AJAX_CONFIGURACOES";
+    if (
+      !window.apex ||
+      !window.apex.server ||
+      typeof window.apex.server.process !== "function"
+    ) {
+      if (typeof opts.onError === "function") {
+        opts.onError({ offline: true });
+      }
+      return;
+    }
+
+    try {
+      window.apex.server.process(
+        callbackName,
+        montarPayloadSalvarPrefs(prefsEntrada),
+        {
+          dataType: "json",
+          success: function (res) {
+            if (typeof opts.onSuccess === "function") opts.onSuccess(res);
+          },
+          error: function (jqXHR, textStatus, errorThrown) {
+            if (typeof opts.onError === "function") {
+              opts.onError(errorThrown || textStatus);
+            }
+          },
+        }
+      );
+    } catch (e) {
+      if (typeof opts.onError === "function") opts.onError(e);
+    }
+  }
+
+  function notificarAlteracaoTema(prefsAtuais) {
+    try {
+      var ev;
+      if (typeof window.CustomEvent === "function") {
+        ev = new CustomEvent("sofia:tema-alterado", {
+          detail: { tema: prefsAtuais.tema, prefs: prefsAtuais },
+        });
+      } else {
+        ev = document.createEvent("Event");
+        ev.initEvent("sofia:tema-alterado", true, true);
+      }
+      window.dispatchEvent(ev);
+    } catch (e) {}
+  }
+
+  function persistirPreferencias(prefsEntrada, opcoes) {
+    var opts = opcoes || {};
+    var limpo = salvarCacheLocal(
+      prefsEntrada || lerPreferencias(),
+      opts.identificadorUsuario,
+      false
+    );
+    aplicar(limpo);
+    notificarAlteracaoTema(limpo);
+
+    if (opts.salvarBanco !== false) {
+      var espera =
+        typeof opts.debounceMs === "number" ? opts.debounceMs : 280;
+      if (timerPersistenciaBanco) clearTimeout(timerPersistenciaBanco);
+      if (espera <= 0) {
+        salvarPreferenciasBanco(limpo, opts);
+      } else {
+        timerPersistenciaBanco = setTimeout(function () {
+          salvarPreferenciasBanco(limpo, opts);
+        }, espera);
+      }
+    }
+    return limpo;
+  }
+
+  function alternarTema(opcoes) {
+    window.__SOFIA_PREFS_CURRENT = null;
+    var atual = lerPreferencias();
+    atual.tema = atual.tema === "escuro" ? "claro" : "escuro";
+    var salvo = persistirPreferencias(atual, opcoes || { debounceMs: 250 });
+    return salvo.tema;
+  }
+
   function atualizarGraficosPlotlyNoTema(temaEfetivo) {
     if (!window.Plotly || typeof window.Plotly.relayout !== "function") return;
     var plots = document.querySelectorAll(".co-plot.js-plotly-plot");
     if (!plots || !plots.length) return;
 
-    var isDark = temaEfetivo === "escuro";
-    var isContrast = temaEfetivo === "contraste";
-    var corTexto = isDark ? "#E8F1FA" : isContrast ? "#000000" : "#07223B";
+    var ehPainel =
+      document.documentElement.getAttribute("data-sofia-painel") === "1" ||
+      ehPaginaSempreClara();
+    var isDark = !ehPainel && temaEfetivo === "escuro";
+    var corTexto = isDark ? "#E8F1FA" : "#07223B";
     var corGrade = isDark
       ? "rgba(125, 185, 235, 0.14)"
-      : isContrast
-      ? "rgba(7, 34, 59, 0.24)"
       : "rgba(1, 86, 133, 0.11)";
 
     for (var i = 0; i < plots.length; i++) {
@@ -2777,7 +3495,10 @@ html[data-sofia-theme="contraste"] #sofia-meu-perfil-root .rbac-mode-banner {
     if (!document.body || typeof window.getComputedStyle !== "function") return;
     normalizarRodapeGlobal();
 
-    if (document.documentElement.getAttribute("data-sofia-sds") === "1") {
+    if (
+      document.documentElement.getAttribute("data-sofia-sds") === "1" ||
+      document.documentElement.getAttribute("data-sofia-painel") === "1"
+    ) {
       return;
     }
 
@@ -2791,7 +3512,7 @@ html[data-sofia-theme="contraste"] #sofia-meu-perfil-root .rbac-mode-banner {
         !el ||
         (el.closest &&
           el.closest(
-            "#sofia-config-root, #sofia-meu-perfil-root, #coasis-opme-root, .sofia-reminders-list, .sofia-reminders-header, .sofia-reminders-empty, header#t_Header, .t-Footer, .a-IRR-container, .t-DialogRegion"
+            "#sofia-config-root, #sofia-meu-perfil-root, #coasis-opme-root, .page-segunda-instancia, #segunda-instancia-sidebar, .segunda-instancia-sidebar, .si-dashboard-intro, .si-page-header, .si-home-dashboard, .si-home-dashboard-region, .si-guides-header-region, .si-kanban-region, .si-kanban-board, .si-projects, [data-sofia-modulo], .sofia-reminders-list, .sofia-reminders-header, .sofia-reminders-empty, header#t_Header, .t-Footer, .a-IRR-container, .t-DialogRegion"
           ))
       );
     }
@@ -2973,12 +3694,21 @@ html[data-sofia-theme="contraste"] #sofia-meu-perfil-root .rbac-mode-banner {
 
     var rootHtml = document.documentElement;
     var temaEfetivo = resolverTemaEfetivo(p.tema);
+    var ehPainel = ehPaginaSempreClara();
 
     if (detectarSalaSituacao()) {
       rootHtml.setAttribute("data-sofia-sds", "1");
     } else {
       rootHtml.removeAttribute("data-sofia-sds");
     }
+
+    if (ehPainel) {
+      rootHtml.setAttribute("data-sofia-painel", "1");
+    } else {
+      rootHtml.removeAttribute("data-sofia-painel");
+    }
+
+    var temaConteudo = ehPainel ? "claro" : temaEfetivo;
 
     rootHtml.setAttribute("data-sofia-theme-choice", temaEfetivo);
     rootHtml.setAttribute("data-sofia-theme", temaEfetivo);
@@ -2992,8 +3722,8 @@ html[data-sofia-theme="contraste"] #sofia-meu-perfil-root .rbac-mode-banner {
 
     if (document.body) {
       sincronizarSeloModoReuniao(!!p.modoReuniao);
-      atualizarGraficosPlotlyNoTema(temaEfetivo);
-      marcarSuperficiesDinamicas(temaEfetivo);
+      atualizarGraficosPlotlyNoTema(temaConteudo);
+      marcarSuperficiesDinamicas(temaConteudo);
     }
 
     return temaEfetivo;
@@ -3003,7 +3733,9 @@ html[data-sofia-theme="contraste"] #sofia-meu-perfil-root .rbac-mode-banner {
   window.addEventListener("storage", function (ev) {
     if (!ev || !ev.key || ev.key.indexOf("sofia_prefs_v1") === 0) {
       window.__SOFIA_PREFS_CURRENT = null;
-      aplicar(lerPreferencias());
+      var pNovo = lerPreferencias();
+      aplicar(pNovo);
+      notificarAlteracaoTema(pNovo);
     }
   });
 
@@ -3014,9 +3746,15 @@ html[data-sofia-theme="contraste"] #sofia-meu-perfil-root .rbac-mode-banner {
 
   window.SOFIA_TEMA = {
     DEFAULTS: DEFAULTS,
+    PAGINAS_SEMPRE_CLARAS: PAGINAS_SEMPRE_CLARAS,
+    ehPaginaSempreClara: ehPaginaSempreClara,
     lerPreferencias: lerPreferencias,
     lerCacheCliente: lerCacheCliente,
     salvarCacheLocal: salvarCacheLocal,
+    montarPayloadSalvarPrefs: montarPayloadSalvarPrefs,
+    salvarPreferenciasBanco: salvarPreferenciasBanco,
+    persistirPreferencias: persistirPreferencias,
+    alternarTema: alternarTema,
     resolverTemaEfetivo: resolverTemaEfetivo,
     aplicar: aplicar,
     salvarBannerGlobalCache: salvarBannerGlobalCache,
@@ -3081,6 +3819,836 @@ html[data-sofia-theme="contraste"] #sofia-meu-perfil-root .rbac-mode-banner {
   } else {
     aoCarregarDom();
   }
+})();
+</script>
+  <script>/* ==========================================================================
+   SOFIA-COASIS (App 219) — Sincronização Global da Foto e Crachá na Navbar
+   Arquivo estático: #APP_FILES#sofia_navbar_perfil.js
+   Edita APENAS o botão de usuário existente na Barra de Navegação do topo
+   (.t-Header-navBar), sem criar nem duplicar nenhuma estrutura de navbar.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var isSyncing = false;
+  var observerAtivo = false;
+  var callbacksReconstrucao = [];
+
+  function aoReconstruirNavbar(fn) {
+    if (typeof fn === "function" && callbacksReconstrucao.indexOf(fn) === -1) {
+      callbacksReconstrucao.push(fn);
+    }
+  }
+
+  function injetarCssAvatar() {
+    if (document.getElementById("sofia-nav-avatar-inline-css")) return;
+    var st = document.createElement("style");
+    st.id = "sofia-nav-avatar-inline-css";
+    st.textContent =
+      ".t-Header-navBar .t-NavigationBar{display:flex!important;align-items:center!important;}" +
+      ".t-Header-navBar .t-NavigationBar-item{display:inline-flex!important;align-items:center!important;}" +
+      '.t-Header-navBar [data-sofia-user-btn="1"]{display:inline-flex!important;align-items:center!important;justify-content:center!important;vertical-align:middle!important;line-height:1!important;}' +
+      '.t-Header-navBar [data-sofia-user-btn="1"] .t-Button-label,.t-Header-navBar [data-sofia-user-btn="1"] .a-MenuBar-label,.t-Header-navBar [data-sofia-user-btn="1"] .sofia-nav-cracha-txt{display:inline-flex!important;align-items:center!important;line-height:1!important;vertical-align:middle!important;}' +
+      '.t-Header-navBar [data-sofia-user-btn="1"][data-sofia-has-cracha="1"],.t-Header-navBar [data-sofia-user-btn="1"][data-sofia-has-cracha="1"] .t-Button-label,.t-Header-navBar [data-sofia-user-btn="1"][data-sofia-has-cracha="1"] .a-MenuBar-label,.t-Header-navBar [data-sofia-user-btn="1"][data-sofia-has-cracha="1"] .sofia-nav-cracha-txt{text-transform:none!important;}' +
+      '.t-Header-navBar [data-sofia-user-btn="1"] .a-Icon{display:inline-flex!important;align-items:center!important;line-height:1!important;vertical-align:middle!important;}' +
+      '.t-Header-navBar [data-sofia-user-btn="1"][data-sofia-has-foto="1"] .t-Icon:not(.sofia-nav-avatar),.t-Header-navBar [data-sofia-user-btn="1"][data-sofia-has-foto="1"] .fa-user,.t-Header-navBar [data-sofia-user-btn="1"][data-sofia-has-foto="1"] .fa-user-o,.t-Header-navBar [data-sofia-user-btn="1"][data-sofia-has-foto="1"] .fa-user-circle,.t-Header-navBar [data-sofia-user-btn="1"][data-sofia-has-foto="1"] .fa-user-circle-o,.t-Header-navBar [data-sofia-user-btn="1"][data-sofia-has-foto="1"] .icon-user{display:none!important;}' +
+      ".sofia-nav-avatar{width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;border-radius:50%!important;overflow:hidden!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;border:1.5px solid rgba(255,255,255,0.9)!important;box-shadow:0 1px 3px rgba(0,20,45,0.24)!important;margin:0 7px 0 0!important;padding:0!important;vertical-align:middle!important;flex-shrink:0!important;background:#015685!important;box-sizing:border-box!important;}" +
+      ".sofia-nav-avatar img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;margin:0!important;padding:0!important;}";
+    document.head.appendChild(st);
+  }
+
+  function obterContainerNavbarTopo() {
+    return (
+      document.querySelector(".t-Header-navBar") ||
+      document.querySelector("header#t_Header .t-NavigationBar")
+    );
+  }
+
+  function igualarAlturaAoIrmaoNavbar(btn) {
+    if (!btn || !btn.closest) return;
+    var navList = btn.closest(".t-NavigationBar, .a-MenuBar-list");
+    if (!navList) return;
+    var irmao = navList.querySelector(
+      ".t-NavigationBar-item:not(.has-username) > .t-Button, " +
+        ".t-NavigationBar-item:not(.has-username) > a, " +
+        ".a-MenuBar-item:not(.has-username) > .a-MenuBar-label"
+    );
+    if (irmao && irmao !== btn) {
+      var r = irmao.getBoundingClientRect();
+      if (r && r.height >= 24) {
+        var hPx = Math.round(r.height) + "px";
+        btn.style.setProperty("height", hPx, "important");
+        btn.style.setProperty("min-height", hPx, "important");
+        btn.style.setProperty("max-height", hPx, "important");
+        btn.style.setProperty("padding-top", "0px", "important");
+        btn.style.setProperty("padding-bottom", "0px", "important");
+      }
+    }
+  }
+
+  function encontrarBotaoNavbar(dados) {
+    var nav = obterContainerNavbarTopo();
+    if (!nav) return null;
+
+    var marcado = nav.querySelector('[data-sofia-user-btn="1"]');
+    if (marcado && document.body.contains(marcado)) return marcado;
+
+    var dir = nav.querySelector(
+      ".t-NavigationBar-item.has-username > .t-Button, " +
+        ".t-NavigationBar-item.has-username > a, " +
+        ".t-NavigationBar-item.has-username > button, " +
+        ".a-MenuBar-item.has-username > .a-MenuBar-label, " +
+        ".a-MenuBar-item.has-username > button, " +
+        ".a-MenuBar-item.has-username > a, " +
+        ".has-username .t-Button, .has-username .a-MenuBar-label"
+    );
+    if (dir && (!dir.closest || !dir.closest(".t-NavigationBar-menu, .a-Menu"))) {
+      return dir;
+    }
+
+    var appU = String((dados && dados.appUser) || "").trim().toLowerCase();
+    var emailU = String((dados && dados.email) || "").trim().toLowerCase();
+    var loginU = String((dados && dados.login) || "").trim().toLowerCase();
+
+    var itens = nav.querySelectorAll("button, a");
+    for (var i = 0; i < itens.length; i++) {
+      var el = itens[i];
+      if (
+        el.closest &&
+        el.closest(".t-NavigationBar-menu, .a-Menu, .sofia-header-reminders")
+      ) {
+        continue;
+      }
+      if (el.classList && el.classList.contains("sofia-header-reminders__link")) {
+        continue;
+      }
+      if (
+        el.id === "sofia-nav-tema-btn" ||
+        (el.getAttribute && el.getAttribute("data-sofia-tema-btn") === "1")
+      ) {
+        continue;
+      }
+      if (
+        el.querySelector(
+          ".fa-bell, .fa-bell-o, .fa-commenting-o, .fa-comments, .fa-comments-o, .fa-key, .fa-lock, .icon-bell"
+        )
+      ) {
+        continue;
+      }
+      var temIcone = !!el.querySelector(
+        ".fa-user, .fa-user-o, .fa-user-circle, .fa-user-circle-o, .icon-user"
+      );
+      var txt = String(el.textContent || "").trim().toLowerCase();
+      var bateIdentidade =
+        (appU && txt === appU) ||
+        (emailU && (txt === emailU || txt.indexOf(emailU) !== -1)) ||
+        (loginU && (txt === loginU || txt.indexOf(loginU) !== -1)) ||
+        txt.indexOf("@") !== -1;
+
+      if (temIcone || bateIdentidade) {
+        return el;
+      }
+    }
+    return null;
+  }
+
+  function obterLabelBotao(btn) {
+    if (!btn) return null;
+    var lbl = btn.querySelector(".t-Button-label, .sofia-nav-cracha-txt");
+    if (lbl) return lbl;
+
+    if (!btn.classList || !btn.classList.contains("a-MenuBar-label")) {
+      var mLbl = btn.querySelector(".a-MenuBar-label");
+      if (mLbl) return mLbl;
+    }
+
+    var spans = btn.querySelectorAll("span");
+    for (var i = 0; i < spans.length; i++) {
+      var cl = spans[i].className || "";
+      if (
+        cl.indexOf("Icon") === -1 &&
+        cl.indexOf("icon-") === -1 &&
+        cl.indexOf("fa-") === -1 &&
+        cl.indexOf("badge") === -1 &&
+        cl.indexOf("sofia-nav-avatar") === -1 &&
+        spans[i].textContent.trim().length > 0
+      ) {
+        return spans[i];
+      }
+    }
+
+    for (var n = 0; n < btn.childNodes.length; n++) {
+      var nd = btn.childNodes[n];
+      if (nd.nodeType === 3 && String(nd.nodeValue || "").trim().length > 0) {
+        var wrap = document.createElement("span");
+        wrap.className = "sofia-nav-cracha-txt";
+        wrap.textContent = String(nd.nodeValue || "").trim();
+        btn.replaceChild(wrap, nd);
+        return wrap;
+      }
+    }
+    return null;
+  }
+
+  function observarReconstrucaoNavbar() {
+    if (observerAtivo || typeof MutationObserver === "undefined") return;
+    var nav = obterContainerNavbarTopo();
+    if (!nav) return;
+    observerAtivo = true;
+    var obs = new MutationObserver(function () {
+      if (isSyncing) return;
+      if (window.__SOFIA_NAV_PREPAINTED) {
+        var marcado = nav.querySelector('[data-sofia-user-btn="1"]');
+        if (!marcado) {
+          aplicarDadosNaNavbar(window.__SOFIA_NAV_PREPAINTED, true);
+        }
+      }
+      for (var i = 0; i < callbacksReconstrucao.length; i++) {
+        try {
+          callbacksReconstrucao[i](nav);
+        } catch (eCb) {}
+      }
+    });
+    obs.observe(nav, { childList: true, subtree: true });
+  }
+
+  function aplicarDadosNaNavbar(dados, interno) {
+    if (!dados || isSyncing) return;
+    window.__SOFIA_NAV_PREPAINTED = dados;
+
+    if (!interno && typeof window.SOFIA_NAVBAR_SYNC === "function") {
+      window.SOFIA_NAVBAR_SYNC(dados);
+      return;
+    }
+
+    isSyncing = true;
+    try {
+      injetarCssAvatar();
+      var btn = encontrarBotaoNavbar(dados);
+      if (!btn) return;
+
+      var lbl = obterLabelBotao(btn);
+      var cracha = String(dados.cracha || "").trim();
+      var email = String(dados.email || "").trim();
+      var foto = dados.foto || "";
+
+      btn.setAttribute("data-sofia-user-btn", "1");
+      btn.setAttribute("data-sofia-has-cracha", cracha ? "1" : "0");
+      btn.setAttribute("data-sofia-has-foto", foto ? "1" : "0");
+      igualarAlturaAoIrmaoNavbar(btn);
+
+      if (lbl) {
+        var orig = lbl.getAttribute("data-sofia-orig-email");
+        if (!orig) {
+          orig = lbl.textContent.trim() || email || String(dados.appUser || "");
+          lbl.setAttribute("data-sofia-orig-email", orig);
+        }
+        var novoTexto = cracha ? cracha : email || orig;
+        if (novoTexto && lbl.textContent !== novoTexto) {
+          lbl.textContent = novoTexto;
+        }
+      }
+
+      var iconeOrig = btn.querySelector(
+        ".t-Icon:not(.sofia-nav-avatar), .fa-user, .fa-user-o, .fa-user-circle, .fa-user-circle-o, .icon-user"
+      );
+      var avatarAtual = btn.querySelector(".sofia-nav-avatar");
+
+      if (foto) {
+        if (iconeOrig) iconeOrig.style.display = "none";
+        if (!avatarAtual) {
+          avatarAtual = document.createElement("span");
+          avatarAtual.className = "sofia-nav-avatar";
+          if (lbl && lbl.parentNode === btn) {
+            btn.insertBefore(avatarAtual, lbl);
+          } else if (iconeOrig && iconeOrig.parentNode) {
+            iconeOrig.parentNode.insertBefore(avatarAtual, iconeOrig);
+          } else {
+            btn.insertBefore(avatarAtual, btn.firstChild);
+          }
+        }
+        var imgEl = avatarAtual.querySelector("img");
+        if (!imgEl) {
+          imgEl = document.createElement("img");
+          imgEl.alt = "Foto de Perfil";
+          avatarAtual.appendChild(imgEl);
+        }
+        if (imgEl.getAttribute("src") !== foto) {
+          imgEl.setAttribute("src", foto);
+        }
+      } else {
+        if (avatarAtual && avatarAtual.parentNode) {
+          avatarAtual.parentNode.removeChild(avatarAtual);
+        }
+        if (iconeOrig) iconeOrig.style.display = "";
+      }
+      igualarAlturaAoIrmaoNavbar(btn);
+      observarReconstrucaoNavbar();
+    } finally {
+      isSyncing = false;
+    }
+  }
+
+  window.SOFIA_NAVBAR_HELPERS = {
+    obterContainerNavbarTopo: obterContainerNavbarTopo,
+    igualarAlturaAoIrmaoNavbar: igualarAlturaAoIrmaoNavbar,
+    encontrarBotaoNavbar: encontrarBotaoNavbar,
+    observarReconstrucaoNavbar: observarReconstrucaoNavbar,
+    aoReconstruirNavbar: aoReconstruirNavbar,
+  };
+
+  window.__SOFIA_NAV_APPLY = function (dados) {
+    aplicarDadosNaNavbar(dados || window.__SOFIA_NAV_PREPAINTED, true);
+  };
+
+  function tentarAplicarCacheLocal() {
+    if (window.__SOFIA_NAV_PREPAINTED) {
+      aplicarDadosNaNavbar(window.__SOFIA_NAV_PREPAINTED, true);
+      return;
+    }
+    var btn = encontrarBotaoNavbar(null);
+    var lbl = obterLabelBotao(btn);
+    var identTela = lbl
+      ? (lbl.getAttribute("data-sofia-orig-email") || lbl.textContent || "")
+          .trim()
+          .toLowerCase()
+      : "";
+
+    try {
+      var bruto = null;
+      if (identTela) {
+        bruto = localStorage.getItem("sofia_nav_perfil_v1_" + identTela);
+        if (!bruto && identTela.indexOf("@") !== -1) {
+          bruto = localStorage.getItem(
+            "sofia_nav_perfil_v1_" + identTela.split("@")[0]
+          );
+        }
+      }
+      if (!bruto) {
+        var chaveSessao = sessionStorage.getItem("sofia_nav_active_user");
+        if (chaveSessao) {
+          var candidato = localStorage.getItem("sofia_nav_perfil_v1_" + chaveSessao);
+          if (candidato) {
+            var parsedCand = JSON.parse(candidato);
+            var emailCand = String(parsedCand.email || "").toLowerCase();
+            var loginCand = String(parsedCand.login || "").toLowerCase();
+            if (
+              !identTela ||
+              identTela === emailCand ||
+              identTela === loginCand ||
+              (emailCand && emailCand.indexOf(identTela) === 0)
+            ) {
+              bruto = candidato;
+            }
+          }
+        }
+      }
+      if (bruto) {
+        aplicarDadosNaNavbar(JSON.parse(bruto), true);
+      }
+    } catch (e) {}
+  }
+
+  function buscarResumoDoBancoSeNecessario() {
+    if (document.getElementById("sofia-meu-perfil-root")) return;
+    if (!window.apex || !window.apex.server || !window.apex.server.process) return;
+
+    var elInst = document.getElementById("pInstance");
+    var sessaoId = elInst ? elInst.value : "sess";
+    var flagSync = "sofia_nav_synced_" + sessaoId;
+
+    try {
+      if (sessionStorage.getItem(flagSync) === "1") return;
+      sessionStorage.setItem(flagSync, "1");
+    } catch (e) {}
+
+    try {
+      window.apex.server.process(
+        "AJAX_NAVBAR_PERFIL",
+        { x01: "NAVBAR" },
+        {
+          dataType: "json",
+          success: function (res) {
+            if (!res || !res.ok) return;
+            var foto =
+              Array.isArray(res.fotoChunks) && res.fotoChunks.length
+                ? res.fotoChunks.join("")
+                : res.fotoBase64 || "";
+            var dados = {
+              cracha: res.cracha || "",
+              email: res.email || "",
+              login: res.login || "",
+              nome: res.nome || "",
+              foto: foto,
+            };
+            try {
+              var k = String(dados.login || dados.email || "default").toLowerCase();
+              var jsonStr = JSON.stringify(dados);
+              localStorage.setItem("sofia_nav_perfil_v1_" + k, jsonStr);
+              if (dados.email) {
+                localStorage.setItem(
+                  "sofia_nav_perfil_v1_" + dados.email.toLowerCase(),
+                  jsonStr
+                );
+              }
+              sessionStorage.setItem("sofia_nav_active_user", k);
+            } catch (err) {}
+            aplicarDadosNaNavbar(dados, true);
+          },
+          error: function () {},
+        }
+      );
+    } catch (e) {}
+  }
+
+  function inicializar() {
+    if (window.__SOFIA_NAV_PREPAINTED) {
+      aplicarDadosNaNavbar(window.__SOFIA_NAV_PREPAINTED, true);
+      return;
+    }
+    tentarAplicarCacheLocal();
+    setTimeout(tentarAplicarCacheLocal, 200);
+    buscarResumoDoBancoSeNecessario();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", inicializar);
+  } else {
+    inicializar();
+  }
+  if (window.jQuery) {
+    window.jQuery(document).on("apexreadyend", function () {
+      if (window.__SOFIA_NAV_PREPAINTED) {
+        aplicarDadosNaNavbar(window.__SOFIA_NAV_PREPAINTED, true);
+      } else {
+        tentarAplicarCacheLocal();
+      }
+    });
+  }
+  window.addEventListener("load", function () {
+    if (window.__SOFIA_NAV_PREPAINTED) {
+      aplicarDadosNaNavbar(window.__SOFIA_NAV_PREPAINTED, true);
+    } else {
+      tentarAplicarCacheLocal();
+    }
+  });
+})();
+</script>
+  <script>/* ==========================================================================
+   SOFIA-COASIS (App 219 · Oracle APEX 23.2.0) — Botão Rápido de Tema na Navbar
+   Arquivo estático: #APP_FILES#sofia_navbar_tema.js
+   Injeta o botão de alternância Claro / Escuro (🌙 / ☀️) na navbar superior,
+   antes do botão do usuário, sincronizado com window.SOFIA_TEMA e Configurações.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  if (window.__SOFIA_NAVBAR_TEMA_LOADED && window.SOFIA_NAVBAR_TEMA) {
+    window.SOFIA_NAVBAR_TEMA.sincronizar();
+    return;
+  }
+  window.__SOFIA_NAVBAR_TEMA_LOADED = true;
+
+  var BTN_ID = "sofia-nav-tema-btn";
+  var ITEM_CLASS = "sofia-nav-tema-item";
+  var injetando = false;
+  var navObserverLocal = false;
+  var htmlObserverAtivo = false;
+
+  var SVG_LUA =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+    '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+  var SVG_SOL =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+    '<circle cx="12" cy="12" r="4.5"/>' +
+    '<line x1="12" y1="2" x2="12" y2="4.5"/>' +
+    '<line x1="12" y1="19.5" x2="12" y2="22"/>' +
+    '<line x1="4.93" y1="4.93" x2="6.7" y2="6.7"/>' +
+    '<line x1="17.3" y1="17.3" x2="19.07" y2="19.07"/>' +
+    '<line x1="2" y1="12" x2="4.5" y2="12"/>' +
+    '<line x1="19.5" y1="12" x2="22" y2="12"/>' +
+    '<line x1="4.93" y1="19.07" x2="6.7" y2="17.3"/>' +
+    '<line x1="17.3" y1="6.7" x2="19.07" y2="4.93"/></svg>';
+
+  function injetarCssFallback() {
+    if (document.getElementById("sofia-nav-tema-inline-css")) return;
+    if (!document.head) return;
+    var st = document.createElement("style");
+    st.id = "sofia-nav-tema-inline-css";
+    st.textContent =
+      ".sofia-nav-tema-item{display:inline-flex!important;align-items:center!important;justify-content:center!important;list-style:none!important;margin:0 2px!important;padding:0!important;}" +
+      "#sofia-nav-tema-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:34px!important;min-width:34px!important;height:34px;padding:0!important;margin:0!important;border:1px solid transparent!important;border-radius:8px!important;background:transparent!important;color:#FFFFFF!important;cursor:pointer!important;line-height:1!important;vertical-align:middle!important;transition:background-color .15s ease,transform .15s ease;}" +
+      "#sofia-nav-tema-btn:hover{background-color:rgba(255,255,255,.14)!important;color:#FFFFFF!important;}" +
+      "#sofia-nav-tema-btn:active{transform:scale(.95);}" +
+      "#sofia-nav-tema-btn:focus-visible{outline:2px solid rgba(255,255,255,.92)!important;outline-offset:1px!important;background-color:rgba(255,255,255,.14)!important;}" +
+      "#sofia-nav-tema-btn svg{width:17px!important;height:17px!important;display:block!important;flex-shrink:0!important;pointer-events:none!important;}";
+    document.head.appendChild(st);
+  }
+
+  function obterContainerNavbar() {
+    var helpers = window.SOFIA_NAVBAR_HELPERS;
+    if (helpers && typeof helpers.obterContainerNavbarTopo === "function") {
+      var c = helpers.obterContainerNavbarTopo();
+      if (c) return c;
+    }
+    return (
+      document.querySelector(".t-Header-navBar") ||
+      document.querySelector("header#t_Header .t-NavigationBar") ||
+      document.querySelector(".sofia-topbar-right") ||
+      document.querySelector(".sofia-topbar")
+    );
+  }
+
+  function localizarBotaoUsuario(nav) {
+    var helpers = window.SOFIA_NAVBAR_HELPERS;
+    if (helpers && typeof helpers.encontrarBotaoNavbar === "function") {
+      var b = helpers.encontrarBotaoNavbar(window.__SOFIA_NAV_PREPAINTED || null);
+      if (b && b.id !== BTN_ID) return b;
+    }
+    if (!nav) return null;
+    var marcado = nav.querySelector('[data-sofia-user-btn="1"]');
+    if (marcado && marcado.id !== BTN_ID) return marcado;
+
+    var dir = nav.querySelector(
+      ".t-NavigationBar-item.has-username > .t-Button, " +
+        ".t-NavigationBar-item.has-username > a, " +
+        ".t-NavigationBar-item.has-username > button, " +
+        ".a-MenuBar-item.has-username > .a-MenuBar-label, " +
+        ".a-MenuBar-item.has-username > button, " +
+        ".a-MenuBar-item.has-username > a, " +
+        ".has-username .t-Button, .has-username .a-MenuBar-label"
+    );
+    if (dir && dir.id !== BTN_ID) return dir;
+
+    var candidatos = nav.querySelectorAll("button, a");
+    for (var i = 0; i < candidatos.length; i++) {
+      var el = candidatos[i];
+      if (
+        el.id === BTN_ID ||
+        el.getAttribute("data-sofia-tema-btn") === "1" ||
+        (el.classList && el.classList.contains("sofia-header-reminders__link"))
+      ) {
+        continue;
+      }
+      if (
+        el.closest &&
+        el.closest(".t-NavigationBar-menu, .a-Menu, .sofia-header-reminders")
+      ) {
+        continue;
+      }
+      var txt = String(el.textContent || "").trim();
+      if (
+        el.querySelector(
+          ".sofia-nav-avatar, .fa-user, .fa-user-o, .fa-user-circle, .fa-user-circle-o, .icon-user"
+        ) ||
+        txt.indexOf("@") !== -1
+      ) {
+        return el;
+      }
+    }
+    return null;
+  }
+
+  function igualarAlturaNavbar(btn) {
+    if (!btn) return;
+    var helpers = window.SOFIA_NAVBAR_HELPERS;
+    if (helpers && typeof helpers.igualarAlturaAoIrmaoNavbar === "function") {
+      helpers.igualarAlturaAoIrmaoNavbar(btn);
+    }
+    if (btn.closest) {
+      var nav = btn.closest(".t-Header-navBar, .sofia-topbar");
+      if (nav) {
+        var ref = nav.querySelector(
+          '[data-sofia-user-btn="1"], .sofia-header-reminders__link, .t-NavigationBar-item:not(.sofia-nav-tema-item) > .t-Button, .a-MenuBar-item > .a-MenuBar-label'
+        );
+        if (ref && ref !== btn) {
+          var rect = ref.getBoundingClientRect();
+          if (rect && rect.height >= 26 && rect.height <= 44) {
+            var h = Math.round(rect.height) + "px";
+            btn.style.setProperty("height", h, "important");
+            btn.style.setProperty("min-height", h, "important");
+            btn.style.setProperty("max-height", h, "important");
+          }
+        }
+      }
+    }
+  }
+
+  function lerTemaEscolhidoAtual() {
+    var html = document.documentElement;
+    var attrChoice = html.getAttribute("data-sofia-theme-choice");
+    if (attrChoice === "escuro" || attrChoice === "claro") {
+      return attrChoice;
+    }
+    if (
+      window.SOFIA_TEMA &&
+      typeof window.SOFIA_TEMA.lerPreferencias === "function"
+    ) {
+      var p = window.SOFIA_TEMA.lerPreferencias();
+      if (p && p.tema === "escuro") return "escuro";
+      return "claro";
+    }
+    return html.getAttribute("data-sofia-theme") === "escuro"
+      ? "escuro"
+      : "claro";
+  }
+
+  function ehPainelSempreClaroAtual() {
+    if (document.documentElement.getAttribute("data-sofia-painel") === "1") {
+      return true;
+    }
+    if (
+      window.SOFIA_TEMA &&
+      typeof window.SOFIA_TEMA.ehPaginaSempreClara === "function"
+    ) {
+      return !!window.SOFIA_TEMA.ehPaginaSempreClara();
+    }
+    return false;
+  }
+
+  function atualizarEstadoBotao(btnAlvo) {
+    var btn = btnAlvo || document.getElementById(BTN_ID);
+    if (!btn) return;
+
+    var temaAtual = lerTemaEscolhidoAtual();
+    var isEscuro = temaAtual === "escuro";
+    var ehPainel = ehPainelSempreClaroAtual();
+
+    var acaoLabel = isEscuro ? "Ativar modo claro" : "Ativar modo escuro";
+    var titulo = ehPainel
+      ? acaoLabel + " (este painel permanece em modo claro)"
+      : acaoLabel;
+
+    var estadoDesejado = isEscuro ? "sol" : "lua";
+    if (btn.getAttribute("data-sofia-icon-state") !== estadoDesejado) {
+      btn.innerHTML = isEscuro ? SVG_SOL : SVG_LUA;
+      btn.setAttribute("data-sofia-icon-state", estadoDesejado);
+    }
+    btn.setAttribute("aria-label", acaoLabel);
+    btn.setAttribute("title", titulo);
+    btn.setAttribute("aria-pressed", isEscuro ? "true" : "false");
+  }
+
+  function aoClicarBotaoTema(ev) {
+    if (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+    }
+    if (window.SOFIA_TEMA) {
+      if (typeof window.SOFIA_TEMA.alternarTema === "function") {
+        window.SOFIA_TEMA.alternarTema({ debounceMs: 250 });
+      } else {
+        var prefs = window.SOFIA_TEMA.lerPreferencias();
+        prefs.tema = prefs.tema === "escuro" ? "claro" : "escuro";
+        window.SOFIA_TEMA.salvarCacheLocal(prefs);
+        window.SOFIA_TEMA.aplicar(prefs);
+      }
+    } else {
+      var root = document.documentElement;
+      var prox =
+        lerTemaEscolhidoAtual() === "escuro" ? "claro" : "escuro";
+      root.setAttribute("data-sofia-theme-choice", prox);
+      root.setAttribute("data-sofia-theme", prox);
+    }
+    atualizarEstadoBotao();
+  }
+
+  function construirClassesBotao(nav, btnUsuario) {
+    var base = "t-Button t-Button--noLabel t-Button--icon t-Button--navBar";
+    var irmao =
+      (nav &&
+        nav.querySelector(
+          ".t-NavigationBar-item:not(.has-username):not(.sofia-nav-tema-item) > .t-Button"
+        )) ||
+      btnUsuario;
+    if (irmao && irmao.classList) {
+      if (irmao.classList.contains("t-Button--header")) {
+        base += " t-Button--header";
+      }
+    }
+    return base + " sofia-nav-tema-btn";
+  }
+
+  function limparWrappersOrfaos(nav) {
+    if (!nav) return;
+    var itens = nav.querySelectorAll("." + ITEM_CLASS);
+    for (var i = 0; i < itens.length; i++) {
+      if (!itens[i].querySelector("#" + BTN_ID) && itens[i].parentNode) {
+        itens[i].parentNode.removeChild(itens[i]);
+      }
+    }
+  }
+
+  function menuApexAindaInicializando(el) {
+    if (!el || !el.closest) return false;
+    var menuBar = el.closest(".js-menuBar");
+    if (!menuBar) return false;
+    // Aguarda o APEX transformar ul.js-menuBar em .a-MenuBar para não interferir no widget nativo
+    return (
+      menuBar.tagName === "UL" && !menuBar.classList.contains("a-MenuBar")
+    );
+  }
+
+  function sincronizarBotaoNaNavbar() {
+    if (injetando) return;
+    var nav = obterContainerNavbar();
+    if (!nav) return;
+
+    injetando = true;
+    try {
+      injetarCssFallback();
+
+      var existente = document.getElementById(BTN_ID);
+      if (existente && document.body && document.body.contains(existente)) {
+        atualizarEstadoBotao(existente);
+        igualarAlturaNavbar(existente);
+        iniciarObservers(nav);
+        return;
+      }
+
+      limparWrappersOrfaos(nav);
+
+      var btnUsuario = localizarBotaoUsuario(nav);
+      if (btnUsuario && menuApexAindaInicializando(btnUsuario)) {
+        iniciarObservers(nav);
+        return;
+      }
+
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = BTN_ID;
+      btn.setAttribute("data-sofia-tema-btn", "1");
+      btn.className = construirClassesBotao(nav, btnUsuario);
+      btn.addEventListener("click", aoClicarBotaoTema);
+      btn.addEventListener("mousedown", function (e) {
+        e.stopPropagation();
+      });
+      btn.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.stopPropagation();
+        }
+      });
+
+      atualizarEstadoBotao(btn);
+
+      if (btnUsuario) {
+        var liPai = btnUsuario.closest ? btnUsuario.closest("li") : null;
+        if (liPai && liPai.parentNode) {
+          var liTema = document.createElement("li");
+          liTema.className = "t-NavigationBar-item " + ITEM_CLASS;
+          liTema.setAttribute("role", "none");
+          liTema.appendChild(btn);
+          liPai.parentNode.insertBefore(liTema, liPai);
+        } else if (btnUsuario.parentNode) {
+          btnUsuario.parentNode.insertBefore(btn, btnUsuario);
+        }
+      } else {
+        // Fallback para simuladores locais sem menu de usuário (ex.: preview OPME / Configurações)
+        var lista = nav.querySelector(".t-NavigationBar, .a-MenuBar-list");
+        if (lista && lista.tagName === "UL") {
+          var liFallback = document.createElement("li");
+          liFallback.className = "t-NavigationBar-item " + ITEM_CLASS;
+          liFallback.setAttribute("role", "none");
+          liFallback.appendChild(btn);
+          lista.appendChild(liFallback);
+        } else {
+          var cantoDireito =
+            nav.querySelector(".sofia-topbar-right") ||
+            (nav.classList && nav.classList.contains("apex-sim-bar")
+              ? nav.lastElementChild
+              : null) ||
+            nav;
+          if (cantoDireito && cantoDireito.firstChild) {
+            cantoDireito.insertBefore(btn, cantoDireito.firstChild);
+          } else if (cantoDireito) {
+            cantoDireito.appendChild(btn);
+          }
+        }
+      }
+
+      igualarAlturaNavbar(btn);
+      iniciarObservers(nav);
+    } finally {
+      injetando = false;
+    }
+  }
+
+  function iniciarObservers(nav) {
+    var helpers = window.SOFIA_NAVBAR_HELPERS;
+    if (helpers) {
+      if (typeof helpers.aoReconstruirNavbar === "function") {
+        helpers.aoReconstruirNavbar(function () {
+          if (!document.getElementById(BTN_ID)) {
+            sincronizarBotaoNaNavbar();
+          }
+        });
+      }
+      if (typeof helpers.observarReconstrucaoNavbar === "function") {
+        helpers.observarReconstrucaoNavbar();
+      }
+    }
+
+    if (!navObserverLocal && nav && typeof MutationObserver !== "undefined") {
+      navObserverLocal = true;
+      var obsNav = new MutationObserver(function () {
+        if (!injetando && !document.getElementById(BTN_ID)) {
+          sincronizarBotaoNaNavbar();
+        }
+      });
+      obsNav.observe(nav, { childList: true, subtree: true });
+    }
+
+    if (!htmlObserverAtivo && typeof MutationObserver !== "undefined") {
+      htmlObserverAtivo = true;
+      var obsHtml = new MutationObserver(function () {
+        atualizarEstadoBotao();
+      });
+      obsHtml.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: [
+          "data-sofia-theme",
+          "data-sofia-theme-choice",
+          "data-sofia-painel",
+        ],
+      });
+    }
+  }
+
+  window.addEventListener("sofia:tema-alterado", function () {
+    atualizarEstadoBotao();
+  });
+
+  window.addEventListener("storage", function (ev) {
+    if (!ev || !ev.key || ev.key.indexOf("sofia_prefs_v1") === 0) {
+      setTimeout(function () {
+        atualizarEstadoBotao();
+      }, 20);
+    }
+  });
+
+  window.SOFIA_NAVBAR_TEMA = {
+    sincronizar: sincronizarBotaoNaNavbar,
+    atualizarEstado: atualizarEstadoBotao,
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", sincronizarBotaoNaNavbar);
+  } else {
+    sincronizarBotaoNaNavbar();
+  }
+
+  if (window.jQuery) {
+    window.jQuery(document).on("apexreadyend", function () {
+      sincronizarBotaoNaNavbar();
+    });
+  }
+
+  window.addEventListener("load", function () {
+    sincronizarBotaoNaNavbar();
+  });
 })();
 </script>
   <script>/* ==========================================================================
